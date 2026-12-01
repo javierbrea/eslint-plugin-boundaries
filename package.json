@@ -17,15 +17,15 @@
     "check:spell": "cspell --quiet \"*.*\" \".vscode/*.*\" \".github/**/*.*\" \"docs/**/*.*\" \"scripts/**/*.*\" \".agents/**/*.*\" --exclude \".agents/plans/**\""
   },
   "devDependencies": {
-    "@babel/core": "7.29.13",
+    "@babel/core": "7.29.16",
     "@babel/preset-env": "7.29.14",
-    "@babel/preset-typescript": "7.29.7",
+    "@babel/preset-typescript": "7.29.16",
     "@playwright/test": "1.65.1",
     "@stryker-mutator/api": "10.1.1",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/jest-runner": "10.1.1",
     "@types/jest": "30.0.0",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.4",
     "@typescript-eslint/parser": "8.73.0",
     "cross-env": "10.1.0",
     "cspell": "10.5.2",
@@ -34,7 +34,7 @@
     "is-ci": "4.1.0",
     "jest": "30.5.2",
     "lint-staged": "17.6.2",
-    "nx": "24.0.6",
+    "nx": "24.0.7",
     "serve": "14.2.8",
     "typescript": "5.9.3"
   },
