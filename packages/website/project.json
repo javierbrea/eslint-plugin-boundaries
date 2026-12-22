@@ -54,6 +54,15 @@
         {
           "target": "build:playwright",
           "projects": ["playground"]
+        },
+        // The type check covers eslint.config.mjs and cspell.config.js, and the shared configs that they import
+        {
+          "target": "eslint:config",
+          "projects": ["eslint-config"]
+        },
+        {
+          "target": "cspell:config",
+          "projects": ["cspell-config"]
         }
       ]
     },

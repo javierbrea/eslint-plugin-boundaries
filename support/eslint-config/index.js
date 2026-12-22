@@ -529,7 +529,11 @@ export const UI_TYPES = [
   "ui-provider",
 ];
 
-// An entry of @boundaries/ui-kit, by its internal path, which is null for the main one. A selector with the source alone matches them all
+/**
+ * An entry of @boundaries/ui-kit, by its internal path, which is null for the main one. A selector with the source alone matches them all.
+ * @param {string | null} internalPath The path of the entry inside the package, such as `testing`, or null for the main one.
+ * @returns {object} The selector of the entry.
+ */
 const uiKitEntry = (internalPath) => ({
   module: { origin: "external", source: "@boundaries/ui-kit", internalPath },
 });
@@ -554,7 +558,11 @@ const UI_KIT_MOLECULES = [
 // Its providers. Add here each new provider of packages/ui-kit/src/providers, or every ui layer above ui-context can import it
 const UI_KIT_PROVIDERS = ["ThemeRoot"];
 
-// A component and the types named after it, such as NoteProps
+/**
+ * A component and the types named after it, such as NoteProps.
+ * @param {string} component The name of the component.
+ * @returns {string} The pattern that matches those names.
+ */
 const withTypes = (component) => `${component}*`;
 
 // What the layers may not take from @boundaries/ui-kit. The package has one entry, so the limits that its own layers would set go by name
@@ -620,7 +628,7 @@ export function createUiKitPolicies() {
           to: UI_KIT_TESTING,
           dependency: {
             specifiers:
-              "!(Pom|FixturePom|PomOptions|OWN_CLASS|renderInRoot|get*)",
+              "!(Pom|FixturePom|PomOptions|ContainerStyle|OWN_CLASS|renderInRoot|get*)",
           },
         },
         message:
