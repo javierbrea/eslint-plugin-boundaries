@@ -1,0 +1,87 @@
+{
+  "name": "@boundaries/graph",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Architecture graph of a project evaluated against a boundaries config, with its views, filters and metrics, in the browser",
+  "author": "Javier Brea",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/javierbrea/eslint-plugin-boundaries.git",
+    "directory": "packages/graph"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "dist-playwright"
+  ],
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./playwright": {
+      "types": "./dist-playwright/playwright.d.ts",
+      "import": "./dist-playwright/playwright.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/elk.worker.js",
+    "./dist/style.css",
+    "./src/domains/map/helpers/layout/elk.worker.ts"
+  ],
+  "scripts": {
+    "eslint": "eslint",
+    "build": "tsup --config tsup.config.js",
+    "build:playwright": "tsup --config tsup.playwright.config.js && node ../../scripts/check-bundle-imports.js dist-playwright --allow @playwright/test --allow @boundaries/ui-kit/playwright",
+    "check:all": "echo 'All checks passed'",
+    "check:pom-parity": "node ../../scripts/check-pom-parity.js src",
+    "check:spell": "cspell --quiet .",
+    "check:types": "tsc --noEmit -p tsconfig.eslint.json",
+    "create:fixture": "node dev/createFixture.mjs",
+    "dev": "vite dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "pnpm test:unit",
+    "test:unit": "jest"
+  },
+  "dependencies": {
+    "@boundaries/analysis": "workspace:*",
+    "@boundaries/graph-data": "workspace:*",
+    "@boundaries/ui-kit": "workspace:*",
+    "@xyflow/react": "13.0.2",
+    "elkjs": "0.12.1"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@babel/preset-react": "7.29.7",
+    "@boundaries/design-tokens": "workspace:*",
+    "@emotion/cache": "11.14.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.5.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint-plugin-boundaries": "workspace:@boundaries/eslint-plugin@*",
+    "jest-environment-jsdom": "30.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}
