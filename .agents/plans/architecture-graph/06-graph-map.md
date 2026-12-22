@@ -20,8 +20,8 @@ A new private package, `packages/graph` (`@boundaries/graph`, Nx project `graph`
 - `browser-cost.md`: the edge counts of `packages/playground` by type and by element, and the layout times known so far.
 - `mockup/react-flow/src/main.jsx` and `mockup/react-flow/src/template.html`: the model of the Map. `00-shared.md`, "Mockups", says what the maintainer liked and what is still not liked.
 - `packages/graph-data/src/index.ts` and its `README.md`, which phase 5 creates: the aggregation the component calls.
-- `packages/ui-kit/`, which phase 3 creates, and its `AGENTS.md`: the theme, the theme root and the components to build the frame with.
-- `packages/playground/AGENTS.md`: "Host contract", "Layering", "Stack" and "Harness" are the model of this package. Its `eslint.config.mjs`, `package.json`, `project.json`, `tsup.config.js`, `tsup.playwright.config.js`, `jest.config.cjs`, `jest.setup.cjs` and `dev/` are the files to copy from.
+- `packages/ui-kit/AGENTS.md`, `README.md` and the three entries of `src/`: the theme, the theme root and the components to build the frame with, what a host provides, and the page object base with the test support.
+- `packages/playground/AGENTS.md`: "Host contract", "Layering", "Stack" and "Harness" are the model of this package, whose theme rules are in "Theme" of `packages/ui-kit/AGENTS.md`. Its `eslint.config.mjs`, `package.json`, `project.json`, `tsup.config.js`, `tsup.playwright.config.js`, `jest.config.cjs`, `jest.setup.cjs` and `dev/` are the files to copy from.
 - `packages/playground/src/domains/evaluation/helpers/evaluator/spawnWorker.ts` and its TSDoc: how a package creates a worker that the bundler of each host finds.
 - `.agents/rules/playground-components.md`, `playground-testing.md`, `playwright-testing.md`, `typescript-conventions.md`, `unit-testing.md` and `nx-project-config.md`.
 
@@ -55,8 +55,9 @@ Every change goes through the `implement-change` skill. The package, its entries
 
 - Create `packages/graph` after `packages/playground`: a library build with tsup that keeps dependencies and peers as imports, `private: true`, the peers and their exact devDependency versions as "Stack" of `packages/playground/AGENTS.md` gives them, `@boundaries/graph-data` and `@boundaries/ui-kit` with `workspace:*`, and the types of `@boundaries/analysis`.
 - Add `@xyflow/react` 13.0.2 and `elkjs` 0.12.1 at exact versions. `elkjs` stays an import in `dist`: no code of it is copied into the build (decision 19).
-- Entries: the component, and a `./playwright` entry with the Playwright page objects, built by `build:playwright` and checked by `scripts/check-bundle-imports.js` and `check:pom-parity`, as in the playground.
-- `eslint.config.mjs` classifies every source file and enforces the layering with the workspace plugin. The layers are those of the playground unless the design says otherwise. It also holds: no import from a host; `@xyflow/react` only in the elements of the Map; `elkjs` only in the layout adapter and its worker script; `@boundaries/analysis` as types only.
+- One `ThemeRoot` of `@boundaries/ui-kit` wraps the component, as `Playground` does. Two roots on one page share the Emotion cache, even from two lazy chunks.
+- Entries: the component, and a `./playwright` entry with the Playwright page objects, built by `build:playwright` and checked by `scripts/check-bundle-imports.js` and `check:pom-parity`, as in the playground. Its page objects extend the `Pom` of `@boundaries/ui-kit/playwright`, which stays an import of the bundle (`external` in `tsup.playwright.config.js` and `--allow` in the script), so that every page object of a spec extends one class. The jsdom ones take `Pom`, `renderInRoot` and the page objects of the ui-kit from `@boundaries/ui-kit/testing`.
+- `eslint.config.mjs` classifies every source file and enforces the layering with the workspace plugin. The layers are those of the playground unless the design says otherwise. It also holds: no import from a host; `@xyflow/react` only in the elements of the Map; `elkjs` only in the layout adapter and its worker script; `@boundaries/analysis` as types only; and the limits by name of `@boundaries/ui-kit`, after `UI_KIT_LIMITS` of `packages/playground/eslint.config.mjs`, with the list of molecules and providers in one place for both packages. The syntax guards of the components come from `support/eslint-config` (`createComponentImportsConfig` and the functions beside it).
 - A Vite harness in `dev/`, started by `pnpm nx dev graph`, after `packages/playground/dev/`: the tokens and fonts of `@boundaries/design-tokens`, a theme toggle, and a choice of analyses that covers a sketch-sized one, one of the size of `packages/playground`, a stale one and an invalid config.
 
 ### The host contract
@@ -73,7 +74,7 @@ Every change goes through the `implement-change` skill. The package, its entries
 - The "group by" and every filter of `00-shared.md` ("Views") are controls of the frame, and their state is the options of `@boundaries/graph-data`. A change aggregates again and never asks for an evaluation.
 - The metrics of the aggregation are on screen at all times.
 - The inspector lists the dependencies behind the selected node or edge, each with its verdict and its deciding policy, shown by its name when it has one and by its position when it has none (decision 39). Activating a row calls the callback of the host. The list is complete, so that it is the keyboard and screen reader reading of what the Map draws (decision 33).
-- The frame and the inspector are `@boundaries/ui-kit` and MUI components, not the plain HTML of the mockups.
+- The frame and the inspector are `@boundaries/ui-kit` and MUI components, not the plain HTML of the mockups. A domain-free component that the ui-kit lacks is added there, not in this package.
 
 ### The Map
 
@@ -93,7 +94,7 @@ Every change goes through the `implement-change` skill. The package, its entries
 ### The repository
 
 - `packages/graph/AGENTS.md` (host contract, layering, stack, harness) and `README.md` (usage for a host), under `.agents/rules/agents-md.md`.
-- The `paths` of the rules `playground-components`, `playground-testing`, `typescript-conventions` and the placement table of `unit-testing` cover `packages/graph`, with their text reworded where it names only the playground.
+- The `paths` of the rules `playground-components`, `playground-testing`, `typescript-conventions` and the placement table of `unit-testing` cover `packages/graph`, with their text reworded where it names only the playground and the ui-kit.
 - The root `AGENTS.md` overview and the `repo-architecture` skill (component map, `graph → graph-data, ui-kit`).
 - `scripts/check-changelogs.js`: `packages/graph/` joins the paths of the website changelog, and its `README.md`, `dev/` and Playwright entry join the unpublished files, as those of the playground.
 
@@ -134,7 +135,7 @@ Also checked:
 
 - **The name of the component and of its props.** Default: `Graph`, as `Playground` in its package, with the names the design step gives the props.
 - **The third status when #688 is not merged.** Default: `{ status: "invalid"; problems }`, each problem with a title and a detail as text, after the sketch of `engine-cut.md` ("What the playground emits"), and a hand-off to phase 8 to match it with what the playground emits.
-- **The page object base.** It lives in `packages/playground/src/shared/testing/pom` today, and this package cannot import the playground. Phase 3 decides whether the base, `renderInRoot` and `emittedStyle` move to `@boundaries/ui-kit` and through which entries: read `packages/ui-kit/AGENTS.md` and its `package.json`. Default when they are still in the playground: ask the maintainer before starting, and propose moving them to `@boundaries/ui-kit` in a pull request into `release` of its own.
+- **Where the names of the ui-kit molecules live.** `UI_KIT_MOLECULES` and `UI_KIT_PROVIDERS` are constants of `packages/playground/eslint.config.mjs`, and a second consumer needs them. Default: move them to `support/eslint-config`, with the policies built from them when the layers of both packages have the same names.
 - **The React Flow stylesheet.** The playground exports no CSS file and adds no global style, and React Flow ships `dist/style.css`. Default: the host imports the stylesheet inside the chunk that loads the graph, the README says so as part of the host contract, and the harness does the same.
 - **The script of the ELK worker.** `elkjs` ships it as `elkjs/lib/elk-worker.min.js`, used with `elkjs/lib/elk-api.js` on the page. Default: a `*.worker.ts` file of the adapter element that imports it, built as a separate entry as `evaluation.worker` is in `packages/playground/tsup.config.js`, with `elkjs` external. Check it in the harness and with the bundler of the website before settling.
 - **The time limit of a layout.** Default: the 30 s of the mockup, lowered if the measurement between 600 and 5000 edges supports it.

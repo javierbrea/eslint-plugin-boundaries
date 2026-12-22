@@ -1,6 +1,6 @@
 # Architecture graph plan
 
-**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is starting. Phases 4, 5 and 10 can start too; phase 4 changes the playground as phase 3 does, so it goes after it. The others wait for their blockers.
+**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is #703, into `release`. Phase 5 is the next one of the graph, and starts once #703 is merged and `release` is merged into this branch, since both phases change the same lists of the repository. Phase 4 starts once #703 is merged, since both change the playground. Phase 10 can start at any time. The others wait for their blockers.
 
 ## Where it lives
 
@@ -11,7 +11,6 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | File | Read it when |
 | --- | --- |
 | `architecture-graph/00-shared.md` | Working on any phase: the design of the graph, its acceptance and what the mockups are |
-| `architecture-graph/03-ui-kit-package.md` | Working on phase 3, #687 |
 | `architecture-graph/04-playground-emits-evaluation.md` | Working on phase 4, #688 |
 | `architecture-graph/05-graph-data.md` | Working on phase 5, #690 |
 | `architecture-graph/06-graph-map.md` | Working on phase 6, #691 |
@@ -31,8 +30,8 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | --- | --- | --- | --- | --- | --- | --- |
 | 1. Finish the design and file the issues | #685, the tracking issue it created | `feat/architecture-graph` | nothing | none | none | none: done on 2026-11-22 with commits on the branch |
 | 2. Extract `@boundaries/analysis` | #686 | `refactor/686/analysis-package` | nothing | `release` | `refactor(analysis): Extract the evaluation of a project from the playground` | #695 |
-| 3. Extract `@boundaries/ui-kit` | #687 | `refactor/687/ui-kit-package` | nothing | `release` | `refactor(ui-kit): extract the theme and the ui-kit from the playground` | none |
-| 4. The playground talks to the graph: `onEvaluationChange`, both forms in the reply of the worker, the input that opens a target | #688 | `feat/688/playground-emits-evaluation` | 2 | `release` | `feat(playground): emit the evaluation and open a target` | none |
+| 3. Extract `@boundaries/ui-kit` | #687 | `refactor/687/ui-kit-package` | nothing | `release` | `refactor(ui-kit): extract the theme and the ui-kit from the playground` | #703 |
+| 4. The playground talks to the graph: `onEvaluationChange`, both forms in the reply of the worker, the input that opens a target | #688 | `feat/688/playground-emits-evaluation` | 2, 3 | `release` | `feat(playground): emit the evaluation and open a target` | none |
 | 5. `@boundaries/graph-data` | #690 | `feat/690/graph-data` | 2 | `feat/architecture-graph` | `feat(graph-data): aggregate an evaluated project into a graph` | none |
 | 6. `@boundaries/graph`: the frame, the filters, the inspector and the Map | #691 | `feat/691/graph-map` | 3, 5 | `feat/architecture-graph` | `feat(graph): add the graph component with the Map` | none |
 | 7. The Focus, Matrix and Composition views, in one pull request | #692 | `feat/692/graph-views` | 6 | `feat/architecture-graph` | `feat(graph): add the Focus, Matrix and Composition views` | none |

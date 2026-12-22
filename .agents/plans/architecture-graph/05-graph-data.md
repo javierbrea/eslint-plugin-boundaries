@@ -27,7 +27,8 @@ A new published package, `packages/graph-data` (`@boundaries/graph-data`, Nx pro
 
 ## Preconditions
 
-None. `packages/analysis` is on `feat/architecture-graph` and exports `ProjectAnalysis`.
+- `packages/analysis` is on `feat/architecture-graph` and exports `ProjectAnalysis`.
+- #703 (phase 3) is merged into `release`, and `release` is merged into `feat/architecture-graph`. This phase does not use `packages/ui-kit`, but both change the root `AGENTS.md`, the `repo-architecture` skill, the rules `typescript-conventions` and `unit-testing`, `scripts/check-changelogs.js` and `.github/CONTRIBUTING.md`.
 
 ## Scope
 

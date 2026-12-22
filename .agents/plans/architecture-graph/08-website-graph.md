@@ -79,6 +79,7 @@ Every change goes through the `implement-change` skill. A new dependency between
   - A disallowed dependency of a sketch shows as disallowed in the graph, and selecting it in the inspector shows the playground tab with its file open.
   - A stale analysis: while the evaluation is behind the sketch, the graph keeps its last drawing and says that it is out of date, and it becomes current again.
   - The chunk: `/` and `/playground/` before the graph tab is opened request no script that holds the marker of the graph and start no layout worker; opening the tab requests it. The narrow project requests neither chunk.
+  - The marker of the playground chunk changes: `PLAYGROUND_CHUNK_MARKER` of `test/website-e2e/test/support/script-responses.ts` is `jsb-play-root`, the class of the `ThemeRoot` of `@boundaries/ui-kit`, which the graph chunk holds too. A string that only the playground has, such as `playground-evaluation` (`WORKER_NAME` in `packages/playground/src/domains/evaluation/helpers/evaluator/spawnWorker.ts`), takes its place, checked on the built site.
   - The keyboard on the Map, for what phase 6 could not cover in jsdom.
 - `test/website-e2e/README.md` gets the rows of the new specs, and `test/website-e2e/AGENTS.md` the marker of the graph chunk.
 
@@ -105,6 +106,7 @@ Also checked:
 
 - `pnpm nx build website` logs no warning about the worker of the graph, and the built site serves its script.
 - With the graph tab open, an edit made after coming back to the playground reaches the graph on the next switch without a reload.
+- How much of `@boundaries/ui-kit` the two lazy chunks download twice, on the built site, with the number in the pull request description. Splitting it into a chunk of its own is proposed only if the number is worth it.
 - The `pageErrors` fixture stays clean with the graph open: no console error from React Flow or the worker.
 
 ## Hand-offs

@@ -23,7 +23,7 @@ The view is a tool to analyze an architecture, so each of its parts answers a qu
 | `@boundaries/analysis` | Evaluates a whole project: the config as an object, the files and the dependencies in, the description of each file and the verdict of each dependency out. Extracted from the engine of the playground. | `config`, `policies`, `elements` |
 | `@boundaries/graph-data` | Aggregates an evaluated project into nodes and edges, by a "group by" and filters, with its metrics. Pure, no React. | the types of `analysis` |
 | `@boundaries/graph` | The React component: the views, the filters and the inspector. | `graph-data`, `ui-kit`, the types of `analysis` |
-| `@boundaries/ui-kit` | The MUI theme, the theme root and the domain-free components that the playground has today. | nothing at run time: its components read the `--jsb-*` custom properties that `design-tokens` defines and the host loads |
+| `@boundaries/ui-kit` | The MUI theme, the theme root and the domain-free components that the playground is built with, and the base of the page objects of every React package. | nothing at run time: its components read the `--jsb-*` custom properties that `design-tokens` defines and the host loads |
 
 `analysis` and `graph-data` are published; `graph` and `ui-kit` are private. The extractions of `analysis` and `ui-kit` go straight into `release`, before the graph (decisions 21, 23 and 24).
 
