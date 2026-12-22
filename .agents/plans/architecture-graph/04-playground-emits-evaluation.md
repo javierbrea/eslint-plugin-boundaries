@@ -8,7 +8,7 @@ The host contract of `@boundaries/playground` has two additions. A new optional 
 
 - Closes #688. Branch `feat/688/playground-emits-evaluation`, from `release`. PR into `release`, titled `feat(playground): emit the evaluation and open a target` (decision 36: nothing reads what it emits until the graph does).
 - The PR commits no plan file (`write-plan` skill, "Where it lives", point 4). The session reads the plan with `git show origin/feat/architecture-graph:.agents/plans/architecture-graph.md`, and the same for `architecture-graph/00-shared.md`, `architecture-graph/engine-cut.md`, `architecture-graph/browser-cost.md` and this file. Its plan edits are commits on `feat/architecture-graph`, pushed once the maintainer approves them.
-- Changelog entries, by `.agents/rules/changelog-and-versioning.md`: one entry in `packages/website/CHANGELOG.md`, under `## [Unreleased]`, because the website deploys the playground. It is a `chore(#688)` entry: a visitor of the site sees nothing new. `packages/analysis/CHANGELOG.md` gets none unless the package changes; if it does before its first release, its first entry is corrected instead.
+- Changelog entries, by `.agents/rules/changelog-and-versioning.md`: one entry in `packages/website/CHANGELOG.md`, under `## [Unreleased]`, because the website deploys the playground. It is a `chore(#688)` entry: a visitor of the site sees nothing new. `packages/analysis/CHANGELOG.md` gets none unless the package changes.
 - The PR description shows:
   - The two additions to the contract, with the type of each.
   - The cost table: the round trip of the evaluation of `packages/playground` with the reply of today and with both forms, measured as `browser-cost.md` did, and the percentage added.
@@ -28,7 +28,7 @@ The host contract of `@boundaries/playground` has two additions. A new optional 
 
 ## Preconditions
 
-- #686 is merged into `release` (phase 2, #695): the emitted type is the `ProjectAnalysis` of `packages/analysis/src/index.ts`.
+- #687 is merged into `release` (phase 3): both phases change the playground, and this one is the smaller to write over the other. The emitted type is the `ProjectAnalysis` of `packages/analysis/src/index.ts`, on `release` since #695.
 - Decisions 6, 8, 13, 14, 29 and 36 of the index are taken.
 
 ## Scope

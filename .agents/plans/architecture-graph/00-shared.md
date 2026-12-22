@@ -29,7 +29,7 @@ The view is a tool to analyze an architecture, so each of its parts answers a qu
 
 ### The interface of `@boundaries/analysis`
 
-`packages/analysis/src/index.ts` is the interface, and its types and their TSDoc win over this summary of them, which is what #695 implements. `E/` is `packages/playground/src/domains/evaluation/helpers/engine/`, the engine that the package was cut from and that is now an adapter over it. The description types (`EntityDescription`, `DependencyDescription`), `SkipReason` and the summaries are the ones the engine had.
+`packages/analysis/src/index.ts` is the interface, and its types and their TSDoc win over this summary of them. `E/` is `packages/playground/src/domains/evaluation/helpers/engine/`, the engine that the package was cut from and that is now an adapter over it. The description types (`EntityDescription`, `DependencyDescription`), `SkipReason` and the summaries are the ones the engine had.
 
 ```ts
 // Input

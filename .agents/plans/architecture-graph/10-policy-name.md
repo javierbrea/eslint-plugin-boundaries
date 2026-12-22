@@ -13,7 +13,7 @@ A policy of `boundaries/dependencies` takes an optional `name`, a short string (
   - `packages/policies/CHANGELOG.md`: `feat(#689)`, the default message names the policy and custom messages get `{{policy.name}}`.
   - `packages/eslint-plugin/CHANGELOG.md`: `feat(#689)`, what a user of the plugin writes and reads.
   - `packages/website/CHANGELOG.md`, under `## [Unreleased]`: a `feat(#689)` entry for the playground and a `docs` entry for the pages.
-  - `packages/analysis/CHANGELOG.md`, only if #686 is merged: no new entry while the package is unreleased, its first entry describes it as released; a `feat(#689)` entry if it was released.
+  - `packages/analysis/CHANGELOG.md`: `feat(#689)`, the name of a policy in its summary.
   - The entries go under `## [Unreleased]`, or under the unreleased version section when the PR bumps the versions. The PR does not have to bump them; the release does (`release` skill).
 - The PR description shows the message with and without a name, the warning as the plugin prints it, and a screenshot of the playground with a named policy.
 
@@ -32,12 +32,12 @@ A policy of `boundaries/dependencies` takes an optional `name`, a short string (
 
 ## Preconditions
 
-None. It can run before or after any other phase. "Steps", point 5, says what changes with #686.
+None. It can run before or after any other phase.
 
 ## Scope
 
 - In: the type, the schema, the normalization and the duplicate warning in `@boundaries/config`; the default message and the template variable in `@boundaries/policies`; the tests of the plugin; the name in the policy summaries and in the playground; the docs.
-- Out: a `description` of a policy; the deprecated rules, which do not take the property (decision 39); functions for custom messages (#315); the graph, which reads the name in phase 7.
+- Out: a `description` of a policy; anything done for the deprecated rules (decision 39); functions for custom messages (#315); the graph, which reads the name in phase 7.
 - Handed on: the `name` of the policy summaries, to phase 7.
 
 ## Steps
@@ -46,7 +46,7 @@ Every change goes through the `implement-change` skill; this one adds to a publi
 
 1. **`@boundaries/config`.**
    - `DependenciesPolicy` and `DependenciesPolicyNormalized` gain `name?: string`, with TSDoc, and `normalizeDependenciesPolicy` carries it.
-   - The schema of a policy of `boundaries/dependencies` accepts `name` as a string. The schemas of the deprecated rules stay as they are; "Open points" says what that means for `boundaries/element-types`, which shares the schema object today.
+   - The schema of a policy of `boundaries/dependencies` accepts `name` as a string. `boundaries/element-types` and the `rules` alias accept it too, only because they share that schema and the type, which are not split to prevent it (decision 39).
    - Two policies of one rule with the same `name` give one diagnostic of level `warning`, with the paths of every policy that repeats the name, and both policies still apply. It is added where the options of the rule are validated, through `DiagnosticsBuilder`. Its title and detail follow the ones the package has, with the docs link built in `packages/config/src/Docs/`.
 2. **`@boundaries/policies`.**
    - The default message of a denied dependency ends with `Denied by policy "<name>" (index N)` when the policy that decided has a name, and with `Denied by policy at index N` when it has none, as today.
@@ -54,8 +54,8 @@ Every change goes through the `implement-change` skill; this one adds to a publi
 3. **`eslint-plugin`.** No code is expected to change: the rule takes the schema and the messages from the two packages. Its rule specs and `test/eslint-plugin-e2e` get cases with a named policy, and `packages/eslint-plugin/src/Shared/Settings.types.ts` and `src/Public/Rules.types.ts`, which name `DependenciesPolicy`, are checked for a type of their own that needs the property.
 4. **The docs.** `packages/website/docs/rules/dependencies.md`: `name` in the properties of a policy under "Options", and the named form of the message under "Error Messages". `packages/website/docs/policies/policies.mdx`: a `name` section under "Policy Properties", and `{{policy.name}}` in the table of template variables. `packages/website/docs/guides/playground.md` describes `✓ policy N` as the policy at index `N`: it follows what the playground shows. The docs change only under `packages/website/docs/`, the unreleased version; `packages/website/AGENTS.md` says when a snapshot changes too.
 5. **The summaries and the playground.**
-   - `PolicySummary` gains the name of its policy. If #686 is merged (#695), the type is in `packages/analysis/src/Config/Config.types.ts` and `summarizePolicies` of `src/Config/Policies.ts` builds the part that depends on the config only, the name included (decision 41). The adapter of the playground (`E/evaluate.ts` in `packages/playground/src/domains/evaluation/helpers/engine/`) copies every field of a summary but its `path`, so the name reaches the `PolicySummary` of `E/engine.types.ts`, which gains the field too. If it is not merged, they are in `E/` (`engine.types.ts`, `policies.ts`), and #695 moves them with the name.
-   - The playground shows the name in place of the position wherever it names a policy. `getPolicyName` of `packages/playground/src/domains/evaluation/ui/helpers/verdictText/verdictText.ts` returns `policy 2` today, and `explainEmptyMessage` of `packages/analysis/src/Evaluation/Dependencies.ts` (of the engine's `dependencies.ts` before #695 merges) writes `the policy at index N`. A search for the callers of `getPolicyName` and for `policy.index` and `PolicySummary` gives the rest. A policy with no name reads as today.
+   - `PolicySummary` gains the name of its policy. The type is in `packages/analysis/src/Config/Config.types.ts` and `summarizePolicies` of `src/Config/Policies.ts` builds the part that depends on the config only, the name included (decision 41). The adapter of the playground (`E/evaluate.ts` in `packages/playground/src/domains/evaluation/helpers/engine/`) copies every field of a summary but its `path`, so the name reaches the `PolicySummary` of `E/engine.types.ts`, which gains the field too.
+   - The playground shows the name in place of the position wherever it names a policy. `getPolicyName` of `packages/playground/src/domains/evaluation/ui/helpers/verdictText/verdictText.ts` returns `policy 2` today, and `explainEmptyMessage` of `packages/analysis/src/Evaluation/Dependencies.ts` writes `the policy at index N`. A search for the callers of `getPolicyName` and for `policy.index` and `PolicySummary` gives the rest. A policy with no name reads as today.
 
 ## Verification
 
@@ -64,18 +64,16 @@ Every change goes through the `implement-change` skill; this one adds to a publi
 - Criterion 2: unit tests in `packages/policies/src/Messages/` for the default message with a name and for `{{policy.name}}` with and without a name, and in `packages/config/src/RuleOptions/` or `src/Config/` for the warning: its level, its paths, that two unnamed policies give none, and that the same name in two different rules gives none. `pnpm nx test:mutation config` and `pnpm nx test:mutation policies` stay over their thresholds.
 - A spec of the schema shows that `name` passes in `boundaries/dependencies` and that a non-string `name` fails, and states what each deprecated rule does with it.
 - Criterion 3: a spec of the playground shows the name of a named policy where an unnamed one shows its position, and the PR has the screenshot.
-- Criterion 4: the three changelogs have their `feat(#689)` entry, and `node scripts/check-changelogs.js origin/release HEAD origin/master` passes.
+- Criterion 4: the changelogs of `config`, `policies`, `eslint-plugin` and `analysis` have their `feat(#689)` entry, and `node scripts/check-changelogs.js origin/release HEAD origin/master` passes.
 - `pnpm nx build website` passes with the docs changed, and every heading that a docs link of `packages/config/src/Docs/` points to keeps its anchor.
 
 ## Hand-offs
 
 - To phase 7 (`07-graph-views.md`): the name of the field of `PolicySummary` that holds the name, and that it is `undefined` for a policy with none and for the default, so that the graph falls back to the position (`00-shared.md`, "Views").
-- To phase 2 (#695), when this phase merges first: `PolicySummary` and `summarizePolicies` of the engine carry the name, and #695 moves them with it into `src/Config/Config.types.ts` and `src/Config/Policies.ts` of `packages/analysis`. When #695 merges first, this phase adds the name there and corrects `00-shared.md` if the interface there lists the fields.
+- To `00-shared.md`: the field, if the interface there lists the ones of `PolicySummary`.
 
 ## Open points
 
-- **`boundaries/element-types`.** Decision 39 says the deprecated rules do not take the property, and `boundaries/element-types` shares the schema object and the `DependenciesPolicy` type of `boundaries/dependencies`. Default: the decision applies to it, so `rulesOptionsSchema` builds a second schema without `name` for `RULE_NAMES_MAP.ELEMENT_TYPES`, a config with `name` there fails its schema as today, and the shared type documents that only `boundaries/dependencies` reads it. Ask the maintainer before the split if it costs more than one option of `rulesOptionsSchema`.
-- **The deprecated `rules` alias of `policies`.** It is an option name of `boundaries/dependencies`, not a deprecated rule, and uses the same `policyEntrySchema`. Default: it takes `name`.
 - **"Short".** Decision 39 says a short string and gives no limit. Default: any string, with no maximum length in the schema, and the docs say it is meant to be short. An empty `name` is treated as no name unless the maintainer prefers a schema error.
 - **Where the duplicate warning is computed.** `normalizeDependenciesRuleOptions` reports no problem by contract and `validateRuleOptions` does. Whether `validateRuleOptions` sees the policies of each rule in a place that fits the check was not read. Default: there, and never in the normalization.
 - **The debug output of the plugin.** `packages/eslint-plugin/src/Debug/Debug.ts` prints `Policy at index N reported a violation`. #689 does not list it. Default: it names the policy the same way as the default message, since it is the same reference, and the PR says so.

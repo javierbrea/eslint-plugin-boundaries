@@ -27,8 +27,7 @@ A new published package, `packages/graph-data` (`@boundaries/graph-data`, Nx pro
 
 ## Preconditions
 
-- #686 is merged into `release`, and `release` is merged into `feat/architecture-graph`, so that `packages/analysis` exists on the branch and exports `ProjectAnalysis`.
-- The `status: blocked` label is off #690.
+None. `packages/analysis` is on `feat/architecture-graph` and exports `ProjectAnalysis`.
 
 ## Scope
 
@@ -109,7 +108,7 @@ Also measured, for the pull request description: aggregating the analysis of `pa
 - To phases 6 and 7 (`06-graph-map.md`, `07-graph-views.md`): the public interface as merged, by pointing to `packages/graph-data/src/index.ts` and its `README.md`, and how each open point below was settled.
 - To phase 6: the name of the field that holds the number of visible edges, which the notice of decision 31 reads.
 - To phase 7: the names of the breakdowns and of the metric of the policies that decide nothing.
-- To the release: the first version of a new package is published from the maintainer's machine before its trusted publisher is added (`.github/CONTRIBUTING.md`, "Trusted publishing"). It goes in the pull request description, and in the tracking issue #685 when phase 9 closes the plan.
+- To the release: before it, the maintainer creates the package on npm with placeholder versions and adds its trusted publisher, and the release publishes the first version (`.github/CONTRIBUTING.md`, "Trusted publishing"). It goes in the pull request description, and in the tracking issue #685 when phase 9 closes the plan.
 
 ## Open points
 

@@ -26,7 +26,7 @@
 
 ## Preconditions
 
-None. Decisions 5, 21, 23 and 24 of the index are taken. It does not depend on phase 2; when both are open, the second to merge resolves the conflicts in `packages/playground/package.json`, `project.json` and `AGENTS.md`.
+None. Decisions 5, 21, 23 and 24 of the index are taken, and phase 2 is merged.
 
 ## Scope
 
@@ -50,9 +50,9 @@ Every change goes through the `implement-change` skill; this one is "architectur
 5. **Update the playground.**
    - Every `@/ui-kit/...` import becomes an import of the package. The folder `packages/playground/src/ui-kit` is deleted.
    - `eslint.config.mjs`: the `ui-kit-*` element types, descriptors and rows go, the `ui-kit` segment leaves the `files` globs, and each layer that listed a `ui-kit-*` type is allowed the external module `@boundaries/ui-kit` instead, so that `helper`, `data` and `contract` still cannot import it. The policy "shared and ui-kit never depend on a domain" keeps `shared`.
-   - `package.json`: `@boundaries/ui-kit` with `workspace:*`. `project.json`: the lists of builds that `check:types`, `test:unit`, `dev` and `build` depend on gain `ui-kit`, and `build:playwright` and `check:pom-parity` follow what step 1 decides.
-   - `src/playwright.ts` keeps exporting `Pom` and the four page objects, so that `packages/website` and `test/website-e2e` change nothing.
-6. **Update the agent docs.** `packages/playground/AGENTS.md` (the tree, the `ui-kit-*` rows, "Stack", the `ThemeRoot` path in "Host contract"), a new `packages/ui-kit/AGENTS.md` with its `CLAUDE.md` that takes the facts of "Stack" about the theme, the root `AGENTS.md` (the list of packages), the `repo-architecture` skill (component map and dependency graph), the `paths` and the text of `.agents/rules/playground-components.md`, `playground-testing.md`, `typescript-conventions.md` and `unit-testing.md`, and a `README.md` for the package.
+   - `package.json`: `@boundaries/ui-kit` with `workspace:*`, and `@babel/core` as a devDependency at the version of the root. The playground declares `@babel/preset-react` without it, so pnpm gives the preset the `@babel/core` 8 that Stryker brings, and a plain `pnpm install` on `release` rewrites `pnpm-lock.yaml`. The new package declares both for the same reason. `project.json`: the lists of builds that `check:types`, `test:unit`, `dev` and `build` depend on gain `ui-kit`, and `build:playwright` and `check:pom-parity` follow what step 1 decides.
+   - `src/playwright.ts` keeps exporting `Pom` and the four page objects, so that `packages/website` and `test/website-e2e` change no import. The TSDoc of `PLAYGROUND_CHUNK_MARKER` in `test/website-e2e/test/support/script-responses.ts` names the path of `ROOT_CLASS`, which moves.
+6. **Update the agent docs.** `packages/playground/AGENTS.md` (the tree, the `ui-kit-*` rows, "Stack", the `ThemeRoot` path in "Host contract"), a new `packages/ui-kit/AGENTS.md` with its `CLAUDE.md` that takes the facts of "Stack" about the theme, the root `AGENTS.md` (the list of packages), the `repo-architecture` skill (component map and dependency graph), the `paths` and the text of `.agents/rules/playground-components.md`, `playground-testing.md`, `playwright-testing.md`, `typescript-conventions.md` and `unit-testing.md`, and a `README.md` for the package.
 
 ## Verification
 
