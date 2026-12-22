@@ -66,6 +66,26 @@ describe("EvaluationNote", () => {
     expect(overflowWrap).toBe("anywhere");
   });
 
+  it.each([
+    ["is being evaluated for the first time", undefined],
+    ["has a config that cannot be read", [SYNTAX]],
+  ])(
+    "should show inside it the ring of the focus while the project %s",
+    (_case, problems) => {
+      // Arrange
+      renderInRoot(<EvaluationNote problems={problems} />);
+
+      // Act
+      const { focusStyle } = new EvaluationNotePom();
+
+      // Assert
+      expect(focusStyle).toStrictEqual({
+        outline: "2px solid var(--jsb-accent)",
+        "outline-offset": "-2px",
+      });
+    }
+  );
+
   it("should be a new element when the config turns out to be invalid, so that the alert is announced", () => {
     // Arrange
     const { rerender } = render(

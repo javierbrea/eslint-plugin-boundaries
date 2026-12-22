@@ -1,4 +1,9 @@
-import { Pom, getContainerStyles, getStyle } from "@boundaries/ui-kit/testing";
+import {
+  OWN_CLASS,
+  Pom,
+  getContainerStyles,
+  getStyle,
+} from "@boundaries/ui-kit/testing";
 import type { ContainerStyle } from "@boundaries/ui-kit/testing";
 
 import {
@@ -57,6 +62,30 @@ export class FrameLayoutPom extends Pom {
    */
   get panelId(): string {
     return this.panel.id;
+  }
+
+  /**
+   * Whether the panel of the view, and not something inside it, has the keyboard focus.
+   * @returns True when the panel is the active element of the page.
+   */
+  get isPanelFocused(): boolean {
+    return document.activeElement === this.panel;
+  }
+
+  /**
+   * What the Tab key would skip of the panel of the view.
+   * @returns The `tabIndex` of the panel, which is -1 when the focus only reaches it from the code.
+   */
+  get panelTabIndex(): number {
+    return this.panel.tabIndex;
+  }
+
+  /**
+   * What the panel of the view looks like while it has the keyboard focus, which jsdom cannot compute: it is read from the rule that applies then.
+   * @returns The declarations of that rule.
+   */
+  get panelFocusStyle(): Record<string, string> {
+    return getStyle(this.panel, `${OWN_CLASS}:focus-visible`);
   }
 
   /**

@@ -1,3 +1,4 @@
+import { FOCUS_RING } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
@@ -25,6 +26,8 @@ const Frame = styled("div")(({ theme }) => ({
     ...theme.typography.title,
   },
   "& p": { margin: 0, maxWidth: "52ch" },
+  // The Tab key stops at a note that scrolls in the browsers that let the keyboard scroll it
+  "&:focus-visible": { outline: FOCUS_RING, outlineOffset: -2 },
 }));
 
 const Problems = styled("ul")({

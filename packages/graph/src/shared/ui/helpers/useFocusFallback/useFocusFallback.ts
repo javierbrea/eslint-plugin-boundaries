@@ -1,6 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
 
-import type { FocusCheck, FocusHandlers } from "./useFocusFallback.types";
+import type {
+  FocusCheck,
+  FocusHandlers,
+  FocusedPart,
+} from "./useFocusFallback.types";
 
 /**
  * Gives the focus to another element when the one that has it inside a container leaves the page, as {@link useFocusFallback} does, for a container that has parts that render without it. A library that keeps its own state has them, and the container cannot see what they remove.
@@ -8,13 +12,28 @@ import type { FocusCheck, FocusHandlers } from "./useFocusFallback.types";
  * @returns The handlers of the container, and the function that those parts call after they render.
  */
 export function useFocusCheck(focusFallback: () => void): FocusCheck {
-  const focusedRef = useRef<Element | null>(null);
+  const focusedRef = useRef<FocusedPart | null>(null);
 
   /** Gives the focus to the other element once for each one that leaves with it, so that a later render takes it from nobody */
   function checkFocus(): void {
-    if (focusedRef.current?.isConnected === false) {
-      focusedRef.current = null;
+    const focused = focusedRef.current;
+
+    if (focused === null || focused.element.isConnected) {
+      return;
+    }
+
+    focusedRef.current = null;
+    // What is inside the container may have given it to something of its own, or the page to something out of it
+    if (document.activeElement === document.body) {
       focusFallback();
+    }
+
+    // The browser tells nobody what takes the focus while its window does not have it, so what took it inside the container is read here
+    const { activeElement } = document;
+    const { container } = focused;
+
+    if (activeElement !== null && container.contains(activeElement)) {
+      focusedRef.current = { element: activeElement, container };
     }
   }
 
@@ -23,11 +42,14 @@ export function useFocusCheck(focusFallback: () => void): FocusCheck {
 
   return {
     focusHandlers: {
-      onFocus: ({ target }) => {
-        focusedRef.current = target;
+      onFocus: ({ target, currentTarget }) => {
+        focusedRef.current = { element: target, container: currentTarget };
       },
-      onBlur: () => {
-        focusedRef.current = null;
+      onBlur: ({ target }) => {
+        // An element that loses the focus to another one, or to none, is no longer the active one when the browser tells it. It still is when the window loses the focus, and gets it back with the window
+        if (document.activeElement !== target) {
+          focusedRef.current = null;
+        }
       },
     },
     checkFocus,

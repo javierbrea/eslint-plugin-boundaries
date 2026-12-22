@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import type { FunctionComponent } from "react";
 
 import type { GraphEvaluation, GraphTarget } from "@/contract";
@@ -14,6 +14,45 @@ const CURRENT: GraphEvaluation = {
   status: "current",
   analysis: SMALL_ANALYSIS,
 };
+
+const INVALID: GraphEvaluation = {
+  status: "invalid",
+  problems: [{ title: "No" }],
+};
+
+/** A page with two graphs */
+type Page = {
+  /** The page object of the graph that receives the evaluations */
+  readonly graph: GraphPom;
+  /** The page object of the other graph, which is out of the first one */
+  readonly other: GraphPom;
+  /** Passes an evaluation to the first graph */
+  readonly receive: (evaluation: GraphEvaluation) => void;
+};
+
+/**
+ * Renders two graphs, and waits until the nodes of the first one are in the page.
+ * @returns The page objects and what passes an evaluation to the first graph.
+ */
+async function renderPage(): Promise<Page> {
+  const draw = (evaluation: GraphEvaluation) => (
+    <>
+      <Graph evaluation={evaluation} />
+      <Graph evaluation={CURRENT} />
+    </>
+  );
+  const { rerender } = render(draw(CURRENT));
+  const graph = new GraphPom();
+
+  await waitFor(() =>
+    expect(graph.map.node(/^Element type app/).isRendered).toBe(true)
+  );
+  return {
+    graph,
+    other: new GraphPom({ index: 1 }),
+    receive: (evaluation) => rerender(draw(evaluation)),
+  };
+}
 
 describe("Graph", () => {
   afterEach(() => {
@@ -116,6 +155,63 @@ describe("Graph", () => {
     expect(hasMap).toBe(true);
     expect(graph.map.isRendered).toBe(false);
     expect(graph.frame.note.problems).toEqual([{ title: "No" }]);
+  });
+
+  describe("the focus, when the graph gives way to why the config is invalid", () => {
+    it.each<[string, (graph: GraphPom) => void]>([
+      ["a node of the Map", ({ map }) => map.node(/^Element type app/).focus()],
+      ["a filter", ({ filters }) => filters.menu("verdicts").focus()],
+      [
+        "the open menu of a filter",
+        ({ filters }) => filters.menu("verdicts").open(),
+      ],
+    ])(
+      "should go from %s to the panel of the view, and stay there when the graph is back",
+      async (_case, giveFocus) => {
+        // Arrange
+        const { graph, receive } = await renderPage();
+        giveFocus(graph);
+
+        // Act
+        receive(INVALID);
+        const { isPanelFocused } = graph.frame.layout;
+        receive(CURRENT);
+
+        // Assert
+        expect(isPanelFocused).toBe(true);
+        expect(graph.map.isRendered).toBe(true);
+        expect(graph.frame.layout.isPanelFocused).toBe(true);
+      }
+    );
+
+    it("should stay where the user has it out of the graph", async () => {
+      // Arrange
+      const { graph, other, receive } = await renderPage();
+      graph.map.node(/^Element type app/).focus();
+      other.filters.menu("verdicts").focus();
+
+      // Act
+      receive(INVALID);
+
+      // Assert
+      expect(graph.map.isRendered).toBe(false);
+      expect(other.filters.menu("verdicts").isFocused).toBe(true);
+    });
+  });
+
+  it("should leave the focus to the filters when the button that had it leaves with the graph on screen", () => {
+    // Arrange
+    render(<Graph evaluation={CURRENT} />);
+    const { filters, frame } = new GraphPom();
+    filters.path.type("src/modules/**");
+    filters.path.pressKey("Enter");
+
+    // Act
+    filters.layout.clearFilters();
+
+    // Assert
+    expect(filters.layout.focusedText).toContain("Group by");
+    expect(frame.layout.isPanelFocused).toBe(false);
   });
 
   it("should accept a host that passes the same analysis in a new object each time it renders", () => {

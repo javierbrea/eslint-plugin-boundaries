@@ -1,4 +1,7 @@
-import { renderInRoot } from "@boundaries/ui-kit/testing";
+import { OptionMenu, ThemeRoot } from "@boundaries/ui-kit";
+import { OptionMenuPom, renderInRoot } from "@boundaries/ui-kit/testing";
+import { render } from "@testing-library/react";
+import type { ReactNode } from "react";
 
 import { FrameLayout } from "./FrameLayout";
 import { FrameLayoutPom } from "./FrameLayout.pom";
@@ -23,6 +26,57 @@ function renderLayout(changes: Partial<FrameLayoutProps> = {}): FrameLayoutPom {
     />
   );
   return new FrameLayoutPom({ testId: changes.testId });
+}
+
+/** What a spec of the focus gets from the page that it renders */
+type FocusPage = {
+  /** The page object of the layout */
+  readonly layout: FrameLayoutPom;
+  /** A control in the slot that the spec chose */
+  readonly inside: OptionMenuPom;
+  /** A control of the page that is out of the frame */
+  readonly outside: OptionMenuPom;
+  /** Renders the layout again with something without controls in that slot */
+  readonly removeInside: () => void;
+};
+
+/**
+ * Renders the layout with a control in one of its slots, next to another control that is out of the frame.
+ * @param slot The slot.
+ * @returns The page objects, and what removes the control of the slot.
+ */
+function renderFocusPage(
+  slot: "tabs" | "filters" | "view" | "inspector" | "metrics"
+): FocusPage {
+  const control = (testId: string): ReactNode => (
+    <OptionMenu
+      label={testId}
+      options={[{ id: "one", label: "One" }]}
+      selected={["one"]}
+      onChange={jest.fn()}
+      testId={testId}
+    />
+  );
+  const draw = (content: ReactNode): ReactNode => (
+    <ThemeRoot>
+      {control("outside")}
+      <FrameLayout
+        tabs={<p>The tabs</p>}
+        view={<p>The view</p>}
+        viewLabel="Map"
+        panelId="panel"
+        {...{ [slot]: content }}
+      />
+    </ThemeRoot>
+  );
+  const { rerender } = render(draw(control("inside")));
+
+  return {
+    layout: new FrameLayoutPom(),
+    inside: new OptionMenuPom({ testId: "inside" }),
+    outside: new OptionMenuPom({ testId: "outside" }),
+    removeInside: () => rerender(draw(<p>Nothing to press</p>)),
+  };
 }
 
 describe("FrameLayout", () => {
@@ -102,6 +156,78 @@ describe("FrameLayout", () => {
       // Assert
       expect(panelLabel).toBe("Map");
       expect(panelId).toBe("panel");
+    });
+
+    it("should be skipped by the Tab key", () => {
+      // Arrange
+      const layout = renderLayout();
+
+      // Act
+      const { panelTabIndex } = layout;
+
+      // Assert
+      expect(panelTabIndex).toBe(-1);
+    });
+
+    it("should show inside it the ring of the focus", () => {
+      // Arrange
+      const layout = renderLayout();
+
+      // Act
+      const { panelFocusStyle } = layout;
+
+      // Assert
+      expect(panelFocusStyle).toStrictEqual({
+        outline: "2px solid var(--jsb-accent)",
+        "outline-offset": "-2px",
+      });
+    });
+  });
+
+  describe("the focus, when what has it leaves the page", () => {
+    it.each(["tabs", "filters", "view", "inspector", "metrics"] as const)(
+      "should go to the panel of the view from the slot of the %s",
+      (slot) => {
+        // Arrange
+        const { layout, inside, removeInside } = renderFocusPage(slot);
+        inside.focus();
+        const { isPanelFocused } = layout;
+
+        // Act
+        removeInside();
+
+        // Assert
+        expect(isPanelFocused).toBe(false);
+        expect(layout.isPanelFocused).toBe(true);
+      }
+    );
+
+    it("should go to the panel of the view from a menu that a control has open", () => {
+      // Arrange
+      const { layout, inside, removeInside } = renderFocusPage("filters");
+      inside.open();
+      const { focusedLabel } = inside;
+
+      // Act
+      removeInside();
+
+      // Assert
+      expect(focusedLabel).toBe("One");
+      expect(layout.isPanelFocused).toBe(true);
+    });
+
+    it("should stay out of the frame when the user had taken it there", () => {
+      // Arrange
+      const { inside, outside, removeInside } = renderFocusPage("filters");
+      inside.focus();
+      outside.focus();
+
+      // Act
+      removeInside();
+
+      // Assert
+      expect(inside.isRendered).toBe(false);
+      expect(outside.isFocused).toBe(true);
     });
   });
 

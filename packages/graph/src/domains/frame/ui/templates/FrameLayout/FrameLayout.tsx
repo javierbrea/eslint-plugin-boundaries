@@ -1,10 +1,13 @@
+import { FOCUS_RING } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
+import { useRef } from "react";
 import type { ReactNode } from "react";
 
 import {
   FRAME_CONTAINER,
   NARROW_FRAME,
 } from "@/domains/frame/ui/helpers/frameContainer";
+import { useFocusFallback } from "@/shared/ui/helpers/useFocusFallback";
 
 import {
   FRAME_LAYOUT_INSPECTOR_TEST_ID,
@@ -44,7 +47,10 @@ const Bench = styled("div", {
 /** What the view and the inspector share. Each one scrolls by itself, so what does not fit never covers the metrics or leaves the graph */
 const SLOT = { minWidth: 0, minHeight: 0, overflow: "hidden" } as const;
 
-const ViewPanel = styled("div")(SLOT);
+const ViewPanel = styled("div")({
+  ...SLOT,
+  "&:focus-visible": { outline: FOCUS_RING, outlineOffset: -2 },
+});
 
 const InspectorSlot = styled("div")({
   ...SLOT,
@@ -56,7 +62,7 @@ const InspectorSlot = styled("div")({
 });
 
 /**
- * The frame that every view shares: its landmark, with the tabs, the filters, the view next to the inspector, and the metrics. The inspector goes under the view when the frame is narrow.
+ * The frame that every view shares: its landmark, with the tabs, the filters, the view next to the inspector, and the metrics. The inspector goes under the view when the frame is narrow. When what has the focus leaves the page, such as a filter when the filters give way to why there is no graph, the focus goes to the panel of the view, which is the same element whatever it holds.
  * @param props FrameLayout props.
  * @param props.tabs The tabs that choose the view.
  * @param props.filters The filters.
@@ -78,14 +84,30 @@ export function FrameLayout({
   metrics,
   testId = FRAME_LAYOUT_TEST_ID,
 }: Readonly<FrameLayoutProps>): ReactNode {
+  const panelRef = useRef<HTMLDivElement>(null);
   const hasInspector = inspector !== undefined && inspector !== null;
 
+  // The filters, the inspector and the view give the focus to something of their own while they are there, and they do it first. The page does not scroll, because the user is already looking at the graph
+  const focusHandlers = useFocusFallback(() =>
+    panelRef.current?.focus({ preventScroll: true })
+  );
+
   return (
-    <Frame aria-label={FRAME_LAYOUT_LABEL} data-testid={testId}>
+    <Frame
+      aria-label={FRAME_LAYOUT_LABEL}
+      {...focusHandlers}
+      data-testid={testId}
+    >
       {tabs}
       {filters}
       <Bench split={hasInspector}>
-        <ViewPanel role="tabpanel" id={panelId} aria-label={viewLabel}>
+        <ViewPanel
+          ref={panelRef}
+          role="tabpanel"
+          id={panelId}
+          aria-label={viewLabel}
+          tabIndex={-1}
+        >
           {view}
         </ViewPanel>
         {hasInspector ? (

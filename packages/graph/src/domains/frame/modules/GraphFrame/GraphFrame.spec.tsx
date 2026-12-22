@@ -259,6 +259,45 @@ describe("GraphFrame", () => {
     });
   });
 
+  describe("the focus", () => {
+    it.each([
+      ["the project is evaluated for the first time", STALE],
+      ["the config is invalid", INVALID],
+    ])(
+      "should go from the note that says that %s to the panel of the view when the graph takes its place",
+      (_case, first) => {
+        // Arrange
+        const { frame, receive } = renderFrame(first);
+        frame.note.focus();
+        const { isFocused } = frame.note;
+
+        // Act
+        receive(SMALL_EVALUATION);
+
+        // Assert
+        expect(isFocused).toBe(true);
+        expect(frame.note.isRendered).toBe(false);
+        expect(frame.layout.isPanelFocused).toBe(true);
+      }
+    );
+
+    it.each([
+      ["the graph gives way to why the config is invalid", undefined, INVALID],
+      ["the graph takes the place of the note", INVALID, SMALL_EVALUATION],
+    ])("should stay in a tab when %s", (_case, first, next) => {
+      // Arrange
+      const { frame, receive } = renderFrame(first);
+      frame.tabs.focus("Map");
+
+      // Act
+      receive(next);
+
+      // Assert
+      expect(frame.note.isRendered).toBe(next === INVALID);
+      expect(frame.tabs.focusedLabel).toBe("Map");
+    });
+  });
+
   describe("the mark of what is out of date", () => {
     it("should not be there while the project is evaluated for the first time, which the note says", () => {
       // Arrange

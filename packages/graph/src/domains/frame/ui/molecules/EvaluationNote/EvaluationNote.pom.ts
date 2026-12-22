@@ -1,5 +1,5 @@
-import { Pom } from "@boundaries/ui-kit/testing";
-import { within } from "@testing-library/react";
+import { OWN_CLASS, Pom, getStyle } from "@boundaries/ui-kit/testing";
+import { act, within } from "@testing-library/react";
 
 import type { GraphConfigProblem } from "@/contract";
 
@@ -71,5 +71,29 @@ export class EvaluationNotePom extends Pom {
    */
   get overflowWrap(): string {
     return getComputedStyle(this.root).overflowWrap;
+  }
+
+  /**
+   * What the note looks like while it has the keyboard focus, which jsdom cannot compute: it is read from the rule that applies then.
+   * @returns The declarations of that rule.
+   */
+  get focusStyle(): Record<string, string> {
+    return getStyle(this.root, `${OWN_CLASS}:focus-visible`);
+  }
+
+  /** Gives the note the keyboard focus, as the Tab key does in a browser that stops at what scrolls. jsdom scrolls nothing, so it needs a `tabindex` for it */
+  focus(): void {
+    const { root } = this;
+
+    root.tabIndex = 0;
+    act(() => root.focus());
+  }
+
+  /**
+   * Whether the note has the keyboard focus.
+   * @returns True when it is the active element of the page.
+   */
+  get isFocused(): boolean {
+    return document.activeElement === this.root;
   }
 }
