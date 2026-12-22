@@ -1,6 +1,6 @@
 # @boundaries/ui-kit
 
-The MUI theme, the theme root and the domain-free React components of JS Boundaries. It is private: the [playground](../playground) is built with it, and the [website](../website) bundles it with the playground.
+The MUI theme, the theme root and the domain-free React components of JS Boundaries. It is private: the [playground](../playground) and the [graph](../graph) are built with it, and the [website](../website) bundles it with the components that it renders.
 
 ## Usage
 
@@ -45,4 +45,4 @@ pnpm nx check:all ui-kit                                      # lint, types, spe
 pnpm --filter @boundaries/ui-kit build --watch src --no-clean # build again on every change
 ```
 
-A consumer loads the built package. To see a change in the harness of the playground, run `pnpm nx dev playground` in one terminal and the second command above in another: the page updates without a reload.
+A consumer loads the built package. To see a change in the harness of the playground or of the graph, run `pnpm nx dev playground` or `pnpm nx dev graph` in one terminal and the second command above in another: the page updates without a reload.

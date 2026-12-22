@@ -24,6 +24,12 @@ type OptionMenuFrame = {
   readonly backgroundColor: string;
 };
 
+/** What the button does with a choice that does not fit in it, which jsdom cannot measure. */
+type OptionMenuFit = Record<"minWidth" | "overflow" | "textOverflow", string>;
+
+/** What an option of the menu does with a label that does not fit in a line. */
+type OptionWrap = Record<"whiteSpace" | "overflowWrap", string>;
+
 /** Page object of an option of the menu, a part of the menu: the page object of the menu builds it, so it is not exported. It has no test id: it is the option at the `index` option, or the one with the accessible name of the `name` option. */
 class OptionItemPom extends Pom {
   protected readonly defaultTestId = "";
@@ -91,6 +97,16 @@ class OptionItemPom extends Pom {
     );
 
     return { iconPath: icon.isRendered ? icon.pathData : null, width, color };
+  }
+
+  /**
+   * What the option does with a label that does not fit in a line.
+   * @returns The computed `white-space` and `overflow-wrap`.
+   */
+  get wrap(): OptionWrap {
+    const { whiteSpace, overflowWrap } = getComputedStyle(this.root);
+
+    return { whiteSpace, overflowWrap };
   }
 
   /**
@@ -178,6 +194,14 @@ export class OptionMenuPom extends Pom {
   }
 
   /**
+   * The element of what is chosen, which is the one of the button that has a tooltip.
+   * @returns The element, or null when the label stands alone.
+   */
+  private get choiceElement(): HTMLElement | null {
+    return this.scope.queryByTitle(/./);
+  }
+
+  /**
    * The list of options, which is not rendered until the button opens it.
    * @returns The page object of the list.
    */
@@ -207,6 +231,47 @@ export class OptionMenuPom extends Pom {
    */
   get choice(): string {
     return this.text.slice(this.label.length).trim();
+  }
+
+  /**
+   * What the tooltip of what is chosen says.
+   * @returns Its `title`, or null when the label stands alone.
+   */
+  get choiceTitle(): string | null {
+    return this.choiceElement?.getAttribute("title") ?? null;
+  }
+
+  /**
+   * What the button does with a choice that does not fit in it.
+   * @returns The computed styles of the element of the choice.
+   * @throws When the label stands alone.
+   */
+  get choiceFit(): OptionMenuFit {
+    const { choiceElement } = this;
+
+    if (choiceElement === null) {
+      throw new Error(`${this.constructor.name} found nothing chosen`);
+    }
+    const { minWidth, overflow, textOverflow } =
+      getComputedStyle(choiceElement);
+
+    return { minWidth, overflow, textOverflow };
+  }
+
+  /**
+   * Whether the label gets shorter when the button has no room for all it says.
+   * @returns False when its computed `flex-shrink` is 0.
+   */
+  get canLabelShrink(): boolean {
+    return getComputedStyle(this.labelElement).flexShrink !== "0";
+  }
+
+  /**
+   * How wide the button is at most.
+   * @returns The computed `max-width`.
+   */
+  get maxWidth(): string {
+    return getComputedStyle(this.root).maxWidth;
   }
 
   /**
@@ -269,6 +334,15 @@ export class OptionMenuPom extends Pom {
    */
   get checkColumns(): OptionCheckColumn[] {
     return this.list.items.map((item) => item.checkColumn);
+  }
+
+  /**
+   * What each option of the open menu does with a label that does not fit in a line.
+   * @returns The computed `white-space` and `overflow-wrap` of each option.
+   * @throws When the menu is not open.
+   */
+  get optionWraps(): OptionWrap[] {
+    return this.list.items.map((item) => item.wrap);
   }
 
   /**

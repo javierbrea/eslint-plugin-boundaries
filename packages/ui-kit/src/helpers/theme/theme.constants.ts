@@ -11,6 +11,14 @@ export const FOCUS_RING = "2px solid var(--jsb-accent)";
 export const HOVER_BACKGROUND =
   "color-mix(in srgb, var(--jsb-accent-soft) 60%, transparent)";
 
+/** The look of a control that stands out because its value is not the default one, which has a `data-highlighted` attribute then. It goes after the hover style of the control, so that it wins while the pointer is over it. */
+export const HIGHLIGHTED = {
+  "&[data-highlighted]": {
+    borderColor: "var(--jsb-accent)",
+    backgroundColor: "var(--jsb-accent-soft)",
+  },
+} as const;
+
 /** The style of text that screen readers read and that is never drawn, such as a live region that announces what the screen shows in another way */
 export const VISUALLY_HIDDEN = {
   position: "absolute",

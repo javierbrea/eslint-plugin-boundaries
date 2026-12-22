@@ -31,6 +31,10 @@ const MULTIPLE: OptionMenuProps = {
   onChange: jest.fn(),
 };
 
+/** The name of an option that fits neither in a button nor in a line of a menu. */
+const LONG_LABEL =
+  "Only the application layer and the shell may import the feature modules of the billing area, never the legacy ones or their tests and fixtures";
+
 /**
  * Renders an option menu inside the theme root, where its menu opens.
  * @param base The props of the menu.
@@ -71,6 +75,37 @@ describe("OptionMenu", () => {
       expect(text).toBe("Fruit 2 of 4");
       expect(menu.isButtonNamed("Fruit 2 of 4")).toBe(true);
     });
+
+    it.each([
+      ["a single choice", SINGLE],
+      ["a multiple choice", MULTIPLE],
+    ])(
+      "should cut only what is chosen when it does not fit, never the label, and be no wider than what holds it, in %s",
+      (_kind, props) => {
+        // Arrange
+        const menu = renderMenu(props, {
+          options: [
+            { id: "long", label: LONG_LABEL },
+            { id: "short", label: "Short" },
+          ],
+          selected: ["long"],
+        });
+
+        // Act
+        const { choice, choiceTitle, choiceFit, canLabelShrink, maxWidth } =
+          menu;
+
+        // Assert
+        expect([choice, choiceTitle]).toEqual([LONG_LABEL, LONG_LABEL]);
+        expect(choiceFit).toEqual({
+          minWidth: "0",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        });
+        expect(canLabelShrink).toBe(false);
+        expect(maxWidth).toBe("100%");
+      }
+    );
 
     it("should draw the label muted and what is chosen in ink, in the weight of the body and not of a button", () => {
       // Arrange
@@ -164,6 +199,18 @@ describe("OptionMenu", () => {
 
       // Assert
       expect(menu.optionLabels).toEqual(["Apple", "Banana", "Cherry", "Date"]);
+    });
+
+    it("should give a long option the lines that it needs, and break a word that is longer than one", () => {
+      // Arrange
+      const menu = renderMenu(SINGLE);
+      const wrap = { whiteSpace: "normal", overflowWrap: "anywhere" };
+
+      // Act
+      menu.open();
+
+      // Assert
+      expect(menu.optionWraps).toEqual([wrap, wrap, wrap]);
     });
 
     it("should draw an accent check beside the checked options, in a column as wide beside the others", () => {
@@ -294,6 +341,7 @@ describe("OptionMenu", () => {
         // Assert
         expect(isNamed).toBe(true);
         expect(menu.choice).toBe("");
+        expect(menu.choiceTitle).toBeNull();
         expect(menu.checkedLabels).toEqual([]);
       }
     );

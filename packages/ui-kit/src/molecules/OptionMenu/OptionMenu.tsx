@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import type { ReactNode } from "react";
 
 import { Icon } from "@/atoms/Icon";
+import { HIGHLIGHTED } from "@/helpers/theme";
 
 import {
   OPTION_MENU_ALL_TEXT,
@@ -14,20 +15,32 @@ import {
 } from "./OptionMenu.constants";
 import type { OptionMenuOption, OptionMenuProps } from "./OptionMenu.types";
 
-// The outlined button of the theme, with the weight of the text around it instead of the bold one, since what it says is a value and not an action. The highlight has the specificity of the hover of the theme and comes after it, so it keeps its border while the pointer is over the button
+// The outlined button of the theme, with the weight of the text around it instead of the bold one, since what it says is a value and not an action. The highlight has the specificity of the hover of the theme and comes after it, so it keeps its border while the pointer is over the button. It is never wider than what holds it, whatever is chosen
 const Trigger = styled(Button)(({ theme }) => ({
   ...theme.typography.body2,
   gap: 5,
+  maxWidth: "100%",
   padding: "0 8px 0 10px",
-  "&[data-highlighted]": {
-    borderColor: "var(--jsb-accent)",
-    backgroundColor: "var(--jsb-accent-soft)",
-  },
+  ...HIGHLIGHTED,
 }));
 
-const Label = styled("span")({ color: "var(--jsb-muted)" });
+// It is always whole: in a button with no room for all, only what is chosen gets shorter
+const Label = styled("span")({ flex: "none", color: "var(--jsb-muted)" });
 
-const Item = styled(MenuItem)({ gap: 8 });
+const Choice = styled("span")({
+  minWidth: 0,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+});
+
+// An option takes the lines that it needs, because MUI keeps it in one and the menu cuts what does not fit. An option of one line is as tall as in any other menu
+const Item = styled(MenuItem)({
+  gap: 8,
+  paddingTop: 5,
+  paddingBottom: 5,
+  whiteSpace: "normal",
+  overflowWrap: "anywhere",
+});
 
 // As wide with the check as without it, so that the labels stay aligned
 const CheckColumn = styled("span")({
@@ -62,7 +75,7 @@ function summarize(
 }
 
 /**
- * A button that says what is chosen among some options, and opens a menu to choose again. The label is muted and what is chosen is in ink; in a single choice with no option checked, the label stands alone. Picking an option of a single choice closes the menu, and picking one of a multiple choice checks or unchecks it and leaves the menu open. The owner keeps what is checked.
+ * A button that says what is chosen among some options, and opens a menu to choose again. The label is muted and what is chosen is in ink; in a single choice with no option checked, the label stands alone. What is chosen is cut when it does not fit, and is whole in its tooltip and in the menu. Picking an option of a single choice closes the menu, and picking one of a multiple choice checks or unchecks it and leaves the menu open. The owner keeps what is checked.
  * @param props OptionMenu props.
  * @param props.label What the button chooses, which is also the accessible name of the menu.
  * @param props.options The options to list.
@@ -125,7 +138,12 @@ export function OptionMenu({
       >
         <Label>{label}</Label>
         {/* The space keeps the label and what is chosen as separate words for what reads the text of the button, such as assistive technology; a flex container drops it from the layout */}
-        {choice === undefined ? null : ` ${choice}`}
+        {choice === undefined ? null : (
+          <>
+            {" "}
+            <Choice title={choice}>{choice}</Choice>
+          </>
+        )}
       </Trigger>
       <Menu
         id={menuId}
