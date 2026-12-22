@@ -8,7 +8,7 @@ A new published package, `packages/graph-data` (`@boundaries/graph-data`, Nx pro
 
 - Issue #690, a sub-issue of #685. The release pull request into `master` closes it, so the pull request of the phase links it without waiting for it to close.
 - Branch `feat/690/graph-data`, from `feat/architecture-graph`. Pull request into `feat/architecture-graph`, titled `feat(graph-data): aggregate an evaluated project into a graph`.
-- Changelog: `packages/graph-data/CHANGELOG.md` is created with one entry, `feat(#690): First version. …`, under the section of its first version, with no date. The last section of `packages/policies/CHANGELOG.md` is the model. No other changelog gets an entry: no released package depends on this one.
+- Changelog: `packages/graph-data/CHANGELOG.md` is created with one entry, `feat(#690): First version. …`, under the section of its first version, with no date. `packages/analysis/CHANGELOG.md` is the model. No package depends on this one, so the only other entries are the two of "The repository", for the README and the releases page.
 - The plan edits of "Hand-offs" are commits of this pull request (`write-plan` skill, "Finishing a phase").
 - The pull request description shows the public interface as exported, the mutation score, the timings of "Verification" and every deviation from this file.
 
@@ -17,18 +17,17 @@ A new published package, `packages/graph-data` (`@boundaries/graph-data`, Nx pro
 - `../architecture-graph.md`: decisions 3, 9, 14, 23, 24, 31 and 39.
 - `00-shared.md`, "The interface of `@boundaries/analysis`" and "Views": the input type and what the views ask of the aggregation.
 - `engine-cut.md`, "Input of `@boundaries/graph-data`": the fields of the analysis that the package reads.
-- `browser-cost.md`, "Aggregation and what it gives the layout": the numbers that the package reproduces for `packages/playground`.
+- `browser-cost.md`, "Aggregation and what it gives the layout": the numbers that the package reproduces, and "Method": the commit of `packages/playground` that gives them.
 - `mockup/index.html` (`groupOf`, `aggregate`, `renderComp`) and `mockup/react-flow/src/main.jsx` (`aggregate`): models of the aggregation, of the edges between whatever is visible and of the breakdowns. They read the compact `mockup/data.json`, not a `ProjectAnalysis`, so their field names do not carry over.
 - `packages/analysis/src/index.ts` and `packages/analysis/AGENTS.md` (phase 2, #695): the exported types as they are. They win over the sketch of `00-shared.md`.
-- `packages/policies/`: the model of a published package that runs in browsers, file by file, and its `AGENTS.md`.
+- `packages/analysis/`: also the model of a published package that runs in browsers and lints its own layering, file by file.
 - `.agents/rules/browser-code.md`, `mutation-testing.md`, `sonar.md`, `typescript-conventions.md`, `unit-testing.md`, `nx-project-config.md`, `changelog-and-versioning.md` and `agents-md.md`.
 - `test/browser-e2e/README.md`, "Adding a scenario": how a new package and its scenario are added.
 - The `repo-architecture` skill and `.github/CONTRIBUTING.md`, "Versioning" and "Trusted publishing".
 
 ## Preconditions
 
-- `packages/analysis` is on `feat/architecture-graph` and exports `ProjectAnalysis`.
-- #703 (phase 3) is merged into `release`, and `release` is merged into `feat/architecture-graph`. This phase does not use `packages/ui-kit`, but both change the root `AGENTS.md`, the `repo-architecture` skill, the rules `typescript-conventions` and `unit-testing`, `scripts/check-changelogs.js` and `.github/CONTRIBUTING.md`.
+None pending: `packages/analysis` exports `ProjectAnalysis`, and #703 (phase 3), which changed the same lists of the repository, is on `feat/architecture-graph`.
 
 ## Scope
 
@@ -53,8 +52,8 @@ Every change goes through the `implement-change` skill. The package, its public 
 
 ### The package
 
-- Create `packages/graph-data` after `packages/policies`: `package.json` (`publishConfig.access` public, the `browser`, `node` and `default` export conditions, `engines.node` as `policies` has it, exact versions), `project.json`, `tsup.config.js` with the two builds, the `tsconfig` files, `jest.config.js` (Node.js environment, 100% thresholds), `stryker.config.mjs` (the thresholds of `policies`, dashboard module `graph-data`), `sonar-project.properties`, `eslint.config.mjs` with `createBrowserConfig`, `cspell.config.js`, `babel.config.js`, the two `serve.*.json`, `LICENSE`, `.gitignore`, `CLAUDE.md` and `test/e2e/builds.spec.mjs`.
-- `src/index.ts` is the public interface, as in `policies`: a symbol is public only when it lists it.
+- Create `packages/graph-data` after `packages/analysis`: `package.json` (`publishConfig.access` public, the `browser`, `node` and `default` export conditions, `engines.node` as `analysis` has it, exact versions), `project.json`, `tsup.config.js` with the two builds, the `tsconfig` files, `jest.config.js` (Node.js environment, 100% thresholds), `stryker.config.mjs` (the thresholds of `analysis`, dashboard module `graph-data`), `sonar-project.properties`, `eslint.config.mjs` with `createBrowserConfig`, `cspell.config.js`, `babel.config.js`, the two `serve.*.json`, `LICENSE`, `.gitignore`, `CLAUDE.md` and `test/e2e/builds.spec.mjs`.
+- `src/index.ts` is the public interface, as in `analysis`: a symbol is public only when it lists it.
 - `README.md` documents the interface for a consumer with no React, with one example in Node.js. `AGENTS.md` holds the layering and the hard constraints, under the limits of `.agents/rules/agents-md.md`.
 - The package lints its own layering with the workspace plugin as `packages/analysis` does (decision 44): the devDependency `"eslint-plugin-boundaries": "workspace:@boundaries/eslint-plugin@*"`, a task dependency of `lint` on the `build` of `eslint-plugin` in `project.json`, and no `eslint-plugin` in `implicitDependencies`. `pnpm nx graph` shows no edge to the plugin, and only `lint` builds it.
 
@@ -64,7 +63,7 @@ The names and the shape of the exports come from the design step. Whatever the s
 
 - **Nodes.** One per group of the "group by": element type, element, captured value, file category, module origin or folder. Each has a stable id, the kind and the key of its group, its parent when it has one, how many files it holds, whether it can expand, its fan-in and fan-out, and the dependencies inside it.
 - **Expansion.** A set of expanded nodes is an input. An expanded type gives its elements and an expanded element its files, and the edges are aggregated again between whatever is visible, as `aggregate` of `mockup/react-flow/src/main.jsx` does.
-- **Edges.** One per ordered pair of visible nodes, with how many dependencies it holds by verdict, whether the opposite edge exists, and the `DependencyRef` of each dependency behind it.
+- **Edges.** One per ordered pair of visible nodes, with how many dependencies it holds by verdict (the four statuses of `DependencyVerdict`: `allowed`, `disallowed`, `not-checked` and `not-evaluated`), whether the opposite edge exists, and the `DependencyRef` of each dependency behind it.
 - **Filters.** Verdict, deciding policy, kind (value or type), syntax, relationship, externals (hidden, one node, or one node per module), file category (a list of the categories to hide, among the ones the analysis has; decision 40), minimum weight and path glob. An edge with a disallowed dependency is kept whatever the minimum weight, as in `mockup/index.html`.
 - **Metrics.** The pairs of groups that depend on each other, the fan-in and fan-out of each group, the policies that decide nothing, the unclassified files, and the number of visible nodes and edges.
 - **Breakdowns.** Files by element type, by captured value and by file category, and dependencies by deciding policy, each as sorted counts.
@@ -81,7 +80,7 @@ Constraints:
 
 `policies` and `analysis` are named in each of these. Add `graph-data` the same way:
 
-- `test/browser-e2e`: the dependency in `package.json`, `PACKAGES` in `scripts/build.js`, a scenarios module in `src/scenarios/` listed in `src/scenarios/index.js`, with at least one scenario that aggregates the analysis of the quick-start example.
+- `test/browser-e2e`: the dependency in `package.json`, `PACKAGES` in `scripts/build.js`, a scenarios module in `src/scenarios/` listed in `src/scenarios/index.js`, with at least one scenario that aggregates the analysis of the quick-start example, and its `README.md`, which names the packages and the scenario modules.
 - `.github/workflows/build.yml`: the coverage artifact, the unit tests of `test-node-versions`, Coveralls and the SonarCloud scan. No build artifact: only `build-windows` downloads them, and it runs other packages. `.github/workflows/test-mutation.yml`: the matrix. `.github/workflows/publish.yml`: the two build commands.
 - `scripts/check-changelogs.js`: an entry of `CHANGELOGS`.
 - `.github/CONTRIBUTING.md` ("Publishing", steps 1 and 6, and "Trusted publishing") and the `release` skill, where they list the published packages.
@@ -98,11 +97,11 @@ Each acceptance criterion of #690:
 | Criterion | Check |
 | --- | --- |
 | No React and no browser API, tests in Node.js | `package.json` has no `react` and no DOM library; `createBrowserConfig` lints `src`; `jest.config.js` has `testEnvironment: "node"`; `pnpm nx test:e2e graph-data` runs the browser bundles without Node.js globals |
-| Unit and mutation thresholds of the published packages | The coverage thresholds of `jest.config.js` and the thresholds of `stryker.config.mjs` equal those of `packages/policies` |
+| Unit and mutation thresholds of the published packages | The coverage thresholds of `jest.config.js` and the thresholds of `stryker.config.mjs` equal those of `packages/analysis` |
 | A scenario in the browser e2e suite | `pnpm nx test:e2e browser-e2e` lists a test named `graph-data: …` per browser |
 | `check:all`, `README.md`, `AGENTS.md`, first changelog entry | The command above, and the three files exist |
 
-Also measured, for the pull request description: aggregating the analysis of `packages/playground` by element type and by element takes the order of the times of `browser-cost.md`, and gives its node and edge counts or the difference is explained.
+Also measured, for the pull request description: aggregating the analysis of `packages/playground` at the commit that `browser-cost.md` ("Method") names, by element type and by element, takes the order of its times and gives its node and edge counts, 18 and 97 by type and 119 and 604 by element.
 
 ## Hand-offs
 
@@ -114,9 +113,13 @@ Also measured, for the pull request description: aggregating the analysis of `pa
 ## Open points
 
 - **The first version.** Default: `1.0.0`, as `config` and `policies` started.
-- **How `@boundaries/analysis` is declared.** Its types appear in the published declarations. Default: a `dependency` with `workspace:*`, imported with `import type` only, and a check that the browser bundle of `test/browser-e2e` holds no code of it beyond what the scenario itself calls.
+- **How `@boundaries/analysis` is declared.** Its types appear in the published declarations. Default: a `dependency` with `workspace:*`, imported with `import type` only, and a check that no built JavaScript file of `dist` imports it. The bundle of `test/browser-e2e` cannot show it, since the scenario calls `@boundaries/analysis` to get its input.
 - **Which captured value groups.** The mockup hard-codes `domain` and `scope`. Default: the "group by" takes the name of the captured key, and the result lists the keys that the analysis has, for the frame to offer.
 - **A file with several file categories.** Default: its first category, as the mockup does, said in the TSDoc.
+- **A file with several element types.** `types` is a list, which holds more than one when `boundaries/elements-single-match` is `false`. Default: the first type, as for the categories. The breakdown by type then differs from `ElementTypeSummary.files`, which counts such a file once per type.
+- **A file with no group.** Its element type, captured value or category is missing, or the settings ignore the file. Default: one group per "group by" for all of them, marked as such with no text, and the ignored files counted apart from the unclassified ones in the metrics.
+- **An element inside another element.** `parents` lists the elements that contain it. Default: every element is a child of its type, whatever contains it, so the tree has three levels: type, element and file.
+- **A dependency whose target is not a file of the analysis.** The target can be a path that `files` does not have, or an unknown local module, whose `origin` is `local` with no file. Default: neither is dropped in silence; the design says which node each one goes to.
 - **The depth of the folder grouping.** Default: an option in path segments, 2 when it is not given.
 - **The matcher of the path glob.** Default: `picomatch`, at the exact version that `packages/elements/package.json` has, as a dependency; it has to pass the browser bundles.
 - **SonarCloud.** The scan needs a project and a token secret that only the maintainer can create. Default: add `sonar-project.properties` and the workflow step guarded by its secret, as the other packages have it, and ask the maintainer to create the project before the branch reaches `release`.

@@ -13,7 +13,7 @@ Measured on 2026-11-22 in headless Chromium 159 (playwright-core 1.65.1), on one
 ## Method
 
 - The worker is the built `packages/playground/dist/evaluation.worker.js`, with its bare imports bundled by esbuild as a host does, not minified. A wrapper times the real handler, from its call until it posts the reply.
-- The sketch is `packages/playground` itself, read as `spike/read-project.mjs` does: one boundaries config (31 element descriptors, 57 policies), 2209 dependencies to files and 531 to external modules, all allowed.
+- The sketch is `packages/playground` at commit `f15f3640`, read as `spike/read-project.mjs` does. The extractions of #695 and #703 moved files out of it, so the numbers are reproduced from that commit (`git archive f15f3640 packages/playground support`, with the `node_modules` of the repository linked), not from the current tree. It has one boundaries config (31 element descriptors, 57 policies), 2209 dependencies to files and 531 to external modules, all allowed.
 - A bigger project is N copies of it under `c1/` to `cN/`, with the patterns of the config prefixed so that the copies classify. One copy gives the same verdicts and edges as the real one.
 - The second form is simulated in the worker from the real `Evaluation`, after the type sketch of `00-shared.md`, "The interface of `@boundaries/analysis`". "Thin" shares the dependency objects; "thick" also builds each dependency again, as the adapter does to add its source.
 - The aggregation is a function modeled on `aggregate` of `mockup/react-flow/src/main.jsx`.

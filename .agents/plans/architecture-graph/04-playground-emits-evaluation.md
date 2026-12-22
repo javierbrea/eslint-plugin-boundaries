@@ -67,7 +67,7 @@ Every change goes through the `implement-change` skill; this one adds public exp
 - Criterion 3: a spec opens a file and a dependency through the input and reads the focus through the page objects, and shows that the same request rendered twice opens once.
 - Criterion 4: after `pnpm nx build playground`, `grep -c "@boundaries/analysis" packages/playground/dist/index.js packages/playground/dist/share.js` prints 0 for both, and the lint of the playground fails on a temporary value import of `@boundaries/analysis` in the contract. On the built website, the chunks that load before the worker starts contain no code of the package; `test/website-e2e/test/playground-chunk.spec.ts` is where a check on chunks lives today.
 - Criterion 5: `packages/playground/AGENTS.md` describes both additions.
-- The cost (`00-shared.md`, "Acceptance"): the scripts of `browser-cost.md` run again with the built worker of this branch, with the sketch of `packages/playground` (725 files, 2740 dependencies). The reply with both forms adds under 1% to the warm round trip, which `browser-cost.md` measured at 380 ms, with 3 ms for the second form. The PR shows the table and the machine.
+- The cost (`00-shared.md`, "Acceptance"): the scripts of `browser-cost.md` run again with the built worker of this branch, with the sketch of `packages/playground` at the commit that its "Method" names (725 files, 2740 dependencies). The reply with both forms adds under 1% to the warm round trip, which `browser-cost.md` measured at 380 ms, with 3 ms for the second form. The PR shows the table and the machine.
 
 ## Hand-offs
 

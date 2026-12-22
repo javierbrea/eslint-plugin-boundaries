@@ -1,6 +1,6 @@
 # Architecture graph plan
 
-**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is #703, into `release`. Phase 5 is the next one of the graph, and starts once #703 is merged and `release` is merged into this branch, since both phases change the same lists of the repository. Phase 4 starts once #703 is merged, since both change the playground. Phase 10 can start at any time. The others wait for their blockers.
+**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is in progress. Phases 4 and 10 can start at any time, both into `release`. The others wait for their blockers.
 
 ## Where it lives
 
