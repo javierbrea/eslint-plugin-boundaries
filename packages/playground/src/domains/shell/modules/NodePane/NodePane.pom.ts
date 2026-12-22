@@ -1,12 +1,12 @@
+import { PaneFramePom, Pom } from "@boundaries/ui-kit/testing";
+import type { PomOptions } from "@boundaries/ui-kit/testing";
+
 import { CONFIG_NODE_TEST_ID } from "@/domains/config/modules/ConfigNode/ConfigNode.constants";
 import { ConfigNodePom } from "@/domains/config/modules/ConfigNode/ConfigNode.pom";
 import { FILE_NODE_TEST_ID } from "@/domains/files/modules/FileNode/FileNode.constants";
 import { FileNodePom } from "@/domains/files/modules/FileNode/FileNode.pom";
 import { EMPTY_NODE_PANE_TEST_ID } from "@/domains/shell/modules/EmptyNodePane/EmptyNodePane.constants";
 import { EmptyNodePanePom } from "@/domains/shell/modules/EmptyNodePane/EmptyNodePane.pom";
-import { Pom } from "@/shared/testing/pom";
-import type { PomOptions } from "@/shared/testing/pom";
-import { PaneFramePom } from "@/ui-kit/atoms/PaneFrame/PaneFrame.pom";
 
 import type { NodePaneShown } from "./NodePane.types";
 

@@ -1,9 +1,10 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { ExamplePickerPom } from "@/domains/examples/ui/atoms/ExamplePicker/ExamplePicker.pom.playwright";
 import { HELP_DIALOG_TITLE } from "@/domains/shell/ui/atoms/HelpDialog/HelpDialog.constants";
 import { HelpDialogPom } from "@/domains/shell/ui/atoms/HelpDialog/HelpDialog.pom.playwright";
 import { TopBarActionsPom } from "@/domains/shell/ui/molecules/TopBarActions/TopBarActions.pom.playwright";
 import { TopBarPom } from "@/domains/shell/ui/templates/TopBar/TopBar.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { SHELL_TOP_BAR_TEST_ID } from "./ShellTopBar.constants";
 

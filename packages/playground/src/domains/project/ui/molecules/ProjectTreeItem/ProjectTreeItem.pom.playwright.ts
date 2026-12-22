@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
 import type { Locator } from "@playwright/test";
-
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { PROJECT_TREE_ITEM_TEST_ID } from "./ProjectTreeItem.constants";
 

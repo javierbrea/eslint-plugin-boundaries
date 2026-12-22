@@ -1,3 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import type { ProblemsPanePom } from "@/domains/problems/modules/ProblemsPane/ProblemsPane.pom.playwright";
 import type { ProjectPanePom } from "@/domains/project/modules/ProjectPane/ProjectPane.pom.playwright";
 import type { InspectorPanePom } from "@/domains/shell/modules/InspectorPane/InspectorPane.pom.playwright";
@@ -5,7 +7,6 @@ import type { NodePanePom } from "@/domains/shell/modules/NodePane/NodePane.pom.
 import { ShellPanesPom } from "@/domains/shell/modules/ShellPanes/ShellPanes.pom.playwright";
 import { ShellTopBarPom } from "@/domains/shell/modules/ShellTopBar/ShellTopBar.pom.playwright";
 import { ShellLayoutPom } from "@/domains/shell/ui/templates/ShellLayout/ShellLayout.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { SHELL_TEST_ID } from "./Shell.constants";
 

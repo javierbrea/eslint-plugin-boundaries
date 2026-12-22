@@ -1,4 +1,5 @@
 /* global jest -- the page object is for specs, which run in Jest, and its recordings spy on CodeMirror */
+import { Pom } from "@boundaries/ui-kit/testing";
 import { insertNewlineAndIndent, undo as undoEdit } from "@codemirror/commands";
 import { forEachDiagnostic } from "@codemirror/lint";
 import { EditorSelection } from "@codemirror/state";
@@ -11,7 +12,6 @@ import type { ConfigEditorSnapshot } from "@/domains/config/ui/contexts/ConfigEd
 import { highlightField } from "@/domains/config/ui/helpers/editorHighlight";
 import { HIGHLIGHT_CLASS } from "@/domains/config/ui/helpers/editorHighlight/editorHighlight.constants";
 import { highlightStyle } from "@/domains/config/ui/helpers/editorTheme";
-import { Pom } from "@/shared/testing/pom";
 
 import type {
   ConfigEditorDestroyRecording,

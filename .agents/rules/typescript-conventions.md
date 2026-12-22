@@ -12,11 +12,13 @@ paths:
   - "packages/eslint-plugin/**/*.tsx"
   - "packages/playground/**/*.ts"
   - "packages/playground/**/*.tsx"
+  - "packages/ui-kit/**/*.ts"
+  - "packages/ui-kit/**/*.tsx"
 ---
 
 # TypeScript conventions
 
-These apply to every `.ts`/`.tsx` file across `packages/elements`, `packages/config`, `packages/policies`, `packages/analysis`, `packages/eslint-plugin` and `packages/playground`.
+These apply to every `.ts`/`.tsx` file across `packages/elements`, `packages/config`, `packages/policies`, `packages/analysis`, `packages/eslint-plugin`, `packages/playground` and `packages/ui-kit`.
 
 ## `type` vs `interface`
 

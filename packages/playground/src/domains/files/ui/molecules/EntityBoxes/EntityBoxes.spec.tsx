@@ -1,10 +1,11 @@
+import { renderInRoot } from "@boundaries/ui-kit/testing";
+
 import { createEntityDescription } from "@/domains/evaluation/helpers/engine/entityDescription.mock";
 import { getOpenPlaces } from "@/domains/files/ui/helpers/inspectorPlaces";
 import type {
   InspectorChoices,
   InspectorPlace,
 } from "@/domains/files/ui/helpers/inspectorPlaces";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
 
 import { EntityBoxes } from "./EntityBoxes";
 import { EntityBoxesPom } from "./EntityBoxes.pom";

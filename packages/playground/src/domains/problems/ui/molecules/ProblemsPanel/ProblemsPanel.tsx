@@ -1,3 +1,12 @@
+import {
+  CountBadge,
+  DIMMED,
+  FOCUS_RING,
+  Icon,
+  PaneHead,
+  TONE_COLORS,
+  UNDIMMED,
+} from "@boundaries/ui-kit";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
 import Tab from "@mui/material/Tab";
@@ -7,11 +16,6 @@ import { useId } from "react";
 import type { ReactNode } from "react";
 
 import { formatCount } from "@/shared/helpers/formatCount";
-import { CountBadge } from "@/ui-kit/atoms/CountBadge";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { PaneHead } from "@/ui-kit/atoms/PaneHead";
-import { DIMMED, FOCUS_RING, UNDIMMED } from "@/ui-kit/helpers/theme";
-import { TONE_COLORS } from "@/ui-kit/helpers/tone";
 
 import {
   COLLAPSE_PROBLEMS_LABEL,

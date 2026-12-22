@@ -1,5 +1,6 @@
+import type { StateTone } from "@boundaries/ui-kit";
+
 import type { VerdictIcon } from "@/domains/evaluation/ui/helpers/verdictText";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 /** What the status of the top bar says about the evaluation, in place of the problems. */
 export type EvaluationStatusText = {

@@ -1,7 +1,6 @@
+import { PaneHead } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
-
-import { PaneHead } from "@/ui-kit/atoms/PaneHead";
 
 import {
   PROJECT_PANE_LAYOUT_LABEL,

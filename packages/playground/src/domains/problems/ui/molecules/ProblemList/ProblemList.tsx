@@ -1,3 +1,5 @@
+import { Icon, TONE_COLORS } from "@boundaries/ui-kit";
+import type { IconName, Tone } from "@boundaries/ui-kit";
 import ButtonBase from "@mui/material/ButtonBase";
 import { styled } from "@mui/material/styles";
 import type { CSSObject, Theme } from "@mui/material/styles";
@@ -5,10 +7,6 @@ import type { ReactNode } from "react";
 
 import type { ProblemLevel } from "@/domains/evaluation/helpers/engine";
 import type { ProblemItem } from "@/domains/problems/ui/helpers/problemItems";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import type { IconName } from "@/ui-kit/atoms/Icon";
-import type { Tone } from "@/ui-kit/helpers/tone";
-import { TONE_COLORS } from "@/ui-kit/helpers/tone";
 
 import { PROBLEM_LIST_TEST_ID } from "./ProblemList.constants";
 import type { ProblemListProps } from "./ProblemList.types";

@@ -1,3 +1,10 @@
+import { FOCUS_RING, Note } from "@boundaries/ui-kit";
+import {
+  COUNT_BADGE_TEXT_COLORS,
+  ICON_PATHS,
+  NotePom,
+  renderInRoot,
+} from "@boundaries/ui-kit/testing";
 import { render } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactNode } from "react";
@@ -5,12 +12,6 @@ import type { ReactNode } from "react";
 import type { ProblemItem } from "@/domains/problems/ui/helpers/problemItems";
 import { ProblemList } from "@/domains/problems/ui/molecules/ProblemList";
 import { ProblemListPom } from "@/domains/problems/ui/molecules/ProblemList/ProblemList.pom";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
-import { COUNT_BADGE_TEXT_COLORS } from "@/ui-kit/atoms/CountBadge/CountBadge.constants";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { FOCUS_RING } from "@/ui-kit/helpers/theme";
-import { Note } from "@/ui-kit/molecules/Note";
-import { NotePom } from "@/ui-kit/molecules/Note/Note.pom";
 
 import { ProblemsPanel } from "./ProblemsPanel";
 import { ProblemsPanelPom } from "./ProblemsPanel.pom";

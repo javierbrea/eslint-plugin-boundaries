@@ -1,7 +1,5 @@
+import { CountBadgePom, Pom } from "@boundaries/ui-kit/playwright";
 import type { Locator } from "@playwright/test";
-
-import { Pom } from "@/shared/testing/pom/pom.playwright";
-import { CountBadgePom } from "@/ui-kit/atoms/CountBadge/CountBadge.pom.playwright";
 
 import { PROBLEMS_PANEL_TEST_ID } from "./ProblemsPanel.constants";
 

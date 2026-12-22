@@ -1,6 +1,5 @@
+import { renderInRoot } from "@boundaries/ui-kit/testing";
 import { render } from "@testing-library/react";
-
-import { renderInRoot } from "@/shared/testing/renderInRoot";
 
 import { EmptyNode } from "./EmptyNode";
 import { EmptyNodePom } from "./EmptyNode.pom";

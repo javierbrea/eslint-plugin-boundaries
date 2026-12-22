@@ -47,3 +47,5 @@ The host bundles the package and provides its peer dependencies (`react`, `react
 pnpm nx dev playground          # the dev harness, with the tokens and fonts of @boundaries/design-tokens, the Quick start example and a theme toggle
 pnpm nx check:all playground    # lint, types, spelling, tests and build
 ```
+
+The theme and the base components come from [`@boundaries/ui-kit`](../ui-kit), whose README says how to see a change of it in the harness.

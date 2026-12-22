@@ -1,10 +1,11 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import { ExamplePickerPom } from "@/domains/examples/ui/atoms/ExamplePicker/ExamplePicker.pom";
 import { ShareDialogPom } from "@/domains/share/ui/molecules/ShareDialog/ShareDialog.pom";
 import { HELP_DIALOG_TITLE } from "@/domains/shell/ui/atoms/HelpDialog/HelpDialog.constants";
 import { HelpDialogPom } from "@/domains/shell/ui/atoms/HelpDialog/HelpDialog.pom";
 import { TopBarActionsPom } from "@/domains/shell/ui/molecules/TopBarActions/TopBarActions.pom";
 import { TopBarPom } from "@/domains/shell/ui/templates/TopBar/TopBar.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { SHELL_TOP_BAR_TEST_ID } from "./ShellTopBar.constants";
 

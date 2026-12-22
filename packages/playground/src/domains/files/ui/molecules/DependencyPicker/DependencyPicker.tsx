@@ -1,3 +1,4 @@
+import { Icon, STATE_TEXT } from "@boundaries/ui-kit";
 import Autocomplete from "@mui/material/Autocomplete";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -32,8 +33,6 @@ import {
   getFiles,
   getSyntaxFacts,
 } from "@/domains/project/helpers/sketch";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { STATE_TEXT } from "@/ui-kit/helpers/tone";
 
 import {
   ADD_LABEL,

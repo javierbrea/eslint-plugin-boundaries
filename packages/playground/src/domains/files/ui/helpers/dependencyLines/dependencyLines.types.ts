@@ -1,6 +1,7 @@
+import type { StateTone } from "@boundaries/ui-kit";
+
 import type { VerdictIcon } from "@/domains/evaluation/ui/helpers/verdictText";
 import type { StatementToken } from "@/domains/project/helpers/sketch";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 /** A line of the dependency list of a file: its statement and what the engine says about it. */
 export type DependencyLine = {

@@ -1,8 +1,8 @@
+import { ICON_PATHS, renderInRoot } from "@boundaries/ui-kit/testing";
+
 import { createEngine } from "@/domains/evaluation/helpers/engine";
 import { QUICK_START_EXAMPLE } from "@/domains/examples/data/examples";
 import { getDependencyLines } from "@/domains/files/ui/helpers/dependencyLines";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
 
 import { FilePane } from "./FilePane";
 import { FilePanePom } from "./FilePane.pom";

@@ -1,3 +1,13 @@
+import {
+  CountBadge,
+  FOCUS_RING,
+  HOVER_BACKGROUND,
+  Icon,
+  STATE_TEXT,
+  TONE_COLORS,
+  getCountTone,
+} from "@boundaries/ui-kit";
+import type { IconName, Tone } from "@boundaries/ui-kit";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
 import Tooltip from "@mui/material/Tooltip";
@@ -17,12 +27,6 @@ import { useProjectTreeContext } from "@/domains/project/ui/contexts/ProjectTree
 import type { ProjectItem } from "@/domains/project/ui/helpers/projectItems";
 import type { MenuPosition } from "@/domains/project/ui/helpers/projectMenu";
 import { formatCount } from "@/shared/helpers/formatCount";
-import { CountBadge } from "@/ui-kit/atoms/CountBadge";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import type { IconName } from "@/ui-kit/atoms/Icon";
-import { FOCUS_RING, HOVER_BACKGROUND } from "@/ui-kit/helpers/theme";
-import { STATE_TEXT, TONE_COLORS, getCountTone } from "@/ui-kit/helpers/tone";
-import type { Tone } from "@/ui-kit/helpers/tone";
 
 import {
   CONFIG_GLYPH,

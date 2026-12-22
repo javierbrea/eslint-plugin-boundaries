@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { within } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
 
 import { TOP_BAR_TEST_ID } from "./TopBar.constants";
 import type { TopBarCounts } from "./TopBar.types";

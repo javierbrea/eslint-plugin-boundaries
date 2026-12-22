@@ -1,4 +1,4 @@
-import { renderInRoot } from "@/shared/testing/renderInRoot";
+import { renderInRoot } from "@boundaries/ui-kit/testing";
 
 import { PropertyList } from "./PropertyList";
 import { PropertyListPom } from "./PropertyList.pom";

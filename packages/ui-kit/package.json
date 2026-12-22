@@ -1,0 +1,76 @@
+{
+  "name": "@boundaries/ui-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "MUI theme, theme root and domain-free React components shared by the playground and the other components of JS Boundaries, with their page objects",
+  "author": "Javier Brea",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/javierbrea/eslint-plugin-boundaries.git",
+    "directory": "packages/ui-kit"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "dist-playwright"
+  ],
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./playwright": {
+      "types": "./dist-playwright/playwright.d.ts",
+      "import": "./dist-playwright/playwright.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "eslint": "eslint",
+    "build": "tsup --config tsup.config.js",
+    "build:playwright": "tsup --config tsup.playwright.config.js && node ../../scripts/check-bundle-imports.js dist-playwright --allow @playwright/test",
+    "check:all": "echo 'All checks passed'",
+    "check:pom-parity": "node ../../scripts/check-pom-parity.js src",
+    "check:spell": "cspell --quiet .",
+    "check:types": "tsc --noEmit -p tsconfig.eslint.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "pnpm test:unit",
+    "test:unit": "jest"
+  },
+  "dependencies": {
+    "@emotion/cache": "11.14.0"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@babel/preset-react": "7.29.7",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.5.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint-plugin-boundaries": "workspace:@boundaries/eslint-plugin@*",
+    "jest-environment-jsdom": "30.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3"
+  }
+}

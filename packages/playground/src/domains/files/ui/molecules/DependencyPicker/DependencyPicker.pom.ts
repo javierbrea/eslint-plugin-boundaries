@@ -1,8 +1,8 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { act, fireEvent, within } from "@testing-library/react";
 
 import { NamesEditorPom } from "@/domains/files/ui/atoms/NamesEditor/NamesEditor.pom";
 import { StatementPom } from "@/domains/files/ui/atoms/Statement/Statement.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import {
   DEPENDENCY_PICKER_TEST_ID,

@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
+import { IconPom, Pom } from "@boundaries/ui-kit/testing";
 
 /** The selector of the icon that every count draws first. */
 const ICON_SELECTOR = "svg";

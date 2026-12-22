@@ -1,7 +1,5 @@
+import { IconPom, Pom } from "@boundaries/ui-kit/testing";
 import { fireEvent, waitFor } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
 
 import { EXAMPLE_LIST_LABEL } from "./ExamplePicker.constants";
 

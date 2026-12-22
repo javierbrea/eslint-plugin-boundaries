@@ -1,3 +1,4 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
 import { act } from "@testing-library/react";
 
 import type { Sketch, SketchDependency } from "@/contract";
@@ -5,7 +6,6 @@ import { QUICK_START_EXAMPLE } from "@/domains/examples/data/examples";
 import { getFileDependencies } from "@/domains/project/helpers/sketch";
 import { renderInSession } from "@/domains/session/data/store/store.mock";
 import type { SessionRender } from "@/domains/session/data/store/store.mock";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { DependencyPickerDialog } from "./DependencyPickerDialog";
 import { DependencyPickerDialogPom } from "./DependencyPickerDialog.pom";

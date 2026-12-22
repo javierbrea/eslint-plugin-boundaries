@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { act, fireEvent } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
 
 import {
   ADD_FILE_LABEL,

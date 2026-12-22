@@ -1,11 +1,13 @@
+import {
+  IconPom,
+  MonoPom,
+  PaneFramePom,
+  PaneHeadPom,
+  Pom,
+} from "@boundaries/ui-kit/testing";
 import { fireEvent } from "@testing-library/react";
 
 import { CONFIG_PATH } from "@/domains/project/helpers/sketch/sketch.constants";
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
-import { MonoPom } from "@/ui-kit/atoms/Mono/Mono.pom";
-import { PaneFramePom } from "@/ui-kit/atoms/PaneFrame/PaneFrame.pom";
-import { PaneHeadPom } from "@/ui-kit/atoms/PaneHead/PaneHead.pom";
 
 import { EMPTY_NODE_TEST_ID } from "./EmptyNode.constants";
 

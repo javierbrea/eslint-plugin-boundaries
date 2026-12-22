@@ -1,3 +1,7 @@
+import {
+  COUNT_BADGE_TEXT_COLORS,
+  ICON_PATHS,
+} from "@boundaries/ui-kit/testing";
 import { RichTreeView } from "@mui/x-tree-view/RichTreeView";
 import { act, render } from "@testing-library/react";
 import type { ReactNode } from "react";
@@ -11,8 +15,6 @@ import {
   getProjectItems,
 } from "@/domains/project/ui/helpers/projectItems";
 import type { ProjectItem } from "@/domains/project/ui/helpers/projectItems";
-import { COUNT_BADGE_TEXT_COLORS } from "@/ui-kit/atoms/CountBadge/CountBadge.constants";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
 
 import { ProjectTreeItem } from "./ProjectTreeItem";
 import { ProjectTreeItemPom } from "./ProjectTreeItem.pom";

@@ -365,6 +365,155 @@ export function createFixedWaitConfig(files, extraRestrictedSyntax = []) {
   };
 }
 
+// The guards of the packages of React components. A later config object replaces the options of a rule instead of merging them, so each guard has its own config, and the import patterns that several files share come from one constant
+
+// The host owns the page, so a component never imports from one
+const HOST_IMPORT_PATTERN = {
+  group: [
+    "@docusaurus/*",
+    "@theme/*",
+    "@theme-original/*",
+    "@theme-init/*",
+    "@generated/*",
+    "@site/*",
+    "infima",
+    "infima/*",
+  ],
+  message:
+    "The package is host-agnostic: its components receive what they need through their props.",
+};
+
+// An import of another folder goes through the "@/" alias, which names the element, so a move updates one path
+const PARENT_IMPORT_PATTERN = {
+  group: ["..", "../*"],
+  message:
+    'Import another folder through the "@/" alias. A file of the same folder is imported as "./name".',
+};
+
+const COMPONENT_IMPORT_PATTERNS = [HOST_IMPORT_PATTERN, PARENT_IMPORT_PATTERN];
+
+/**
+ * Returns the config of the sources of a package of React components, which never import from a host (Docusaurus, its theme and its aliases, or Infima) and import another folder through the `@/` alias of `src/`, never by a parent path.
+ * @param {string[]} files The globs of the sources.
+ * @returns {object} The config.
+ */
+export function createComponentImportsConfig(files) {
+  return {
+    files,
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: COMPONENT_IMPORT_PATTERNS },
+      ],
+    },
+  };
+}
+
+/**
+ * Returns the config of the component files, which export their component and nothing else: the props type and the constants live in sibling files, so that the component can be imported without them.
+ * @param {string[]} files The globs of the component files. The specs and the mocks that they match are left out.
+ * @returns {object} The config.
+ */
+export function createComponentFileConfig(files) {
+  return {
+    files,
+    ignores: ["**/*.spec.tsx", "**/*.mock.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...[
+          "ExportNamedDeclaration ~ ExportNamedDeclaration",
+          "ExportDefaultDeclaration",
+          "ExportAllDeclaration",
+          "ExportNamedDeclaration[exportKind='type']",
+          "ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > Identifier.id[name!=/^[A-Z]/]",
+          "ExportNamedDeclaration > FunctionDeclaration > Identifier.id[name!=/^[A-Z]/]",
+          "ExportNamedDeclaration > ClassDeclaration > Identifier.id[name!=/^[A-Z]/]",
+          "ExportNamedDeclaration > ExportSpecifier[exported.name!=/^[A-Z]/]",
+        ].map((selector) => ({
+          selector,
+          message:
+            "A component file exports only its component, named as the file. Props types go to <Name>.types.ts, constants to <Name>.constants.ts, and other components to their own element.",
+        })),
+      ],
+    },
+  };
+}
+
+/**
+ * Returns the config of the barrels, which only re-export the public API of their element: no logic, no `export *`, no import.
+ * @param {string[]} files The globs of the barrels.
+ * @returns {object} The config.
+ */
+export function createBarrelConfig(files) {
+  return {
+    files,
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Program > :not(ExportNamedDeclaration[source])",
+          message:
+            'A barrel only re-exports named bindings of its element: export { X } from "./X". No logic, no `export *`.',
+        },
+      ],
+    },
+  };
+}
+
+const PAGE_OBJECT_MESSAGE =
+  "Query and act through the page object of the component.";
+
+/**
+ * Returns the config of the specs of components, which query and act only through page objects: they never import `screen`, `within` or `fireEvent`, never take `container` or a query from a render, and never call `document.querySelector`. It replaces the options of `createComponentImportsConfig` in these files, so it holds its import limits too and goes after it.
+ * @param {{ files: string[], ignores: string[] }} specs The globs of the specs of components, and those of the specs they match that render no component: these drive probe components, or none, so they query the DOM as they need.
+ * @param {string[]} [extraRenderVariants] What follows `render` in the names of the render functions of the package, besides `render` and `renderInRoot`, such as `InSession` for `renderInSession`.
+ * @returns {object} The config.
+ */
+export function createComponentSpecConfig(specs, extraRenderVariants = []) {
+  const renderVariants = ["InRoot", ...extraRenderVariants].join("|");
+
+  return {
+    ...specs,
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: COMPONENT_IMPORT_PATTERNS,
+          paths: ["@testing-library/react", "@testing-library/dom"].map(
+            (name) => ({
+              name,
+              importNames: ["screen", "within", "fireEvent"],
+              message: PAGE_OBJECT_MESSAGE,
+            })
+          ),
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        ...[
+          `VariableDeclarator[init.callee.name=/^render(${renderVariants})?$/] > ObjectPattern > Property[key.name=/^(container|(get|query|find)(All)?By.*)$/]`,
+          "CallExpression[callee.object.name='document'][callee.property.name=/^querySelector/]",
+        ].map((selector) => ({ selector, message: PAGE_OBJECT_MESSAGE })),
+      ],
+    },
+  };
+}
+
+/**
+ * Returns the config of the specs that mock a module by its `@/` path. It turns off `jest/valid-mock-module-path`, which resolves a mocked module only as a relative path or a package, so it cannot follow the alias that the `jest.config.cjs` of the package maps.
+ * @param {string[]} files The globs of the specs.
+ * @returns {object} The config.
+ */
+export function createAliasMockConfig(files) {
+  return {
+    files,
+    rules: {
+      "jest/valid-mock-module-path": "off",
+    },
+  };
+}
+
 // Rules of the sonarjs recommended config that the "Sonar way comprehensive" profile of the SonarCloud projects does not run
 const SONARJS_RULES_NOT_IN_SONARCLOUD = [
   "argument-type",

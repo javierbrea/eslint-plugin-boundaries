@@ -1,4 +1,6 @@
 // cspell:ignore patern dissallow -- deliberate typos, the mistakes of the config that the tests show
+import { ThemeRoot } from "@boundaries/ui-kit";
+import { FixturePom } from "@boundaries/ui-kit/testing";
 import { act, render } from "@testing-library/react";
 
 import type { ProjectCapabilities, Sketch } from "@/contract";
@@ -8,9 +10,7 @@ import {
   QUICK_START_EXAMPLE,
 } from "@/domains/examples/data/examples";
 import type { ProblemRowPom } from "@/domains/problems/ui/molecules/ProblemList/ProblemList.pom";
-import { FixturePom } from "@/shared/testing/pom";
 import { stubResizeObserver } from "@/shared/testing/resizeObserver";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { Shell } from "./Shell";
 import { ShellPom } from "./Shell.pom";

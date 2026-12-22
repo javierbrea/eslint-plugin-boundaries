@@ -1,3 +1,4 @@
+import { Icon } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -7,8 +8,6 @@ import Link from "@mui/material/Link";
 import { styled } from "@mui/material/styles";
 import { useId } from "react";
 import type { ReactNode } from "react";
-
-import { Icon } from "@/ui-kit/atoms/Icon";
 
 import {
   HELP_DIALOG_CLOSE_LABEL,

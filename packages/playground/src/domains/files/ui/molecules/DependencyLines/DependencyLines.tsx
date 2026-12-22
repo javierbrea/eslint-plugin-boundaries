@@ -1,3 +1,5 @@
+import { DIMMED, FOCUS_RING, Icon, UNDIMMED } from "@boundaries/ui-kit";
+import type { StateTone } from "@boundaries/ui-kit";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
@@ -6,9 +8,6 @@ import { useEffect, useRef } from "react";
 import type { ElementType, ReactNode } from "react";
 
 import { Statement } from "@/domains/files/ui/atoms/Statement";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { DIMMED, FOCUS_RING, UNDIMMED } from "@/ui-kit/helpers/theme";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 import {
   DELETE_ACTION_LABEL,

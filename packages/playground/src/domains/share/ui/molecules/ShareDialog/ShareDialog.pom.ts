@@ -1,9 +1,7 @@
+import { CopyButtonPom, IconPom, Pom } from "@boundaries/ui-kit/testing";
 import { act, fireEvent, waitFor } from "@testing-library/react";
 
 import { CopiedAnnouncementPom } from "@/domains/share/ui/atoms/CopiedAnnouncement/CopiedAnnouncement.pom";
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
-import { CopyButtonPom } from "@/ui-kit/molecules/CopyButton/CopyButton.pom";
 
 import {
   SHARE_DIALOG_COPY_TEST_ID,

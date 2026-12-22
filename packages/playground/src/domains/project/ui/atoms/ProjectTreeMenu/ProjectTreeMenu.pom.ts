@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { fireEvent, waitFor } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
 
 import { NODE_MENU_LABEL } from "./ProjectTreeMenu.constants";
 

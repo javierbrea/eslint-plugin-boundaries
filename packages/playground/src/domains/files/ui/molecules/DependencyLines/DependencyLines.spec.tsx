@@ -1,3 +1,9 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
+import {
+  ICON_PATHS,
+  ThemeRootPom,
+  renderInRoot,
+} from "@boundaries/ui-kit/testing";
 import { act, render } from "@testing-library/react";
 
 import type { Sketch } from "@/contract";
@@ -5,10 +11,6 @@ import { createEngine } from "@/domains/evaluation/helpers/engine";
 import { QUICK_START_EXAMPLE } from "@/domains/examples/data/examples";
 import { getDependencyLines } from "@/domains/files/ui/helpers/dependencyLines";
 import type { DependencyLine } from "@/domains/files/ui/helpers/dependencyLines";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
-import { ThemeRootPom } from "@/ui-kit/providers/ThemeRoot/ThemeRoot.pom";
 
 import { DependencyLines } from "./DependencyLines";
 import { DependencyLinesPom } from "./DependencyLines.pom";

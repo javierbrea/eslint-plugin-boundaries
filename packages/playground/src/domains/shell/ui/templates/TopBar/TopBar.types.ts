@@ -1,6 +1,5 @@
+import type { StateTone, Tone } from "@boundaries/ui-kit";
 import type { ReactNode } from "react";
-
-import type { StateTone, Tone } from "@/ui-kit/helpers/tone";
 
 /** Props of {@link TopBar}. */
 export type TopBarProps = {

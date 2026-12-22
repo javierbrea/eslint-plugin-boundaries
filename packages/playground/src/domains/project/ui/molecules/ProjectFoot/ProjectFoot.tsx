@@ -1,3 +1,4 @@
+import { Icon } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import ToggleButton from "@mui/material/ToggleButton";
@@ -5,7 +6,6 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import type { ReactNode } from "react";
 
 import type { ProjectView } from "@/domains/session/helpers/focus";
-import { Icon } from "@/ui-kit/atoms/Icon";
 
 import {
   ADD_FILE_LABEL,

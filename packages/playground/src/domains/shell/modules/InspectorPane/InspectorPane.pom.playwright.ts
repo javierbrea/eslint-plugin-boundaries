@@ -1,5 +1,6 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { FileInspectorPom } from "@/domains/files/ui/organisms/FileInspector/FileInspector.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { INSPECTOR_PANE_TEST_ID } from "./InspectorPane.constants";
 

@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom/pom.playwright";
-import { DisclosurePom } from "@/ui-kit/molecules/Disclosure/Disclosure.pom.playwright";
+import { DisclosurePom, Pom } from "@boundaries/ui-kit/playwright";
 
 import { FILE_INSPECTOR_TEST_ID } from "./FileInspector.constants";
 

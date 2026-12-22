@@ -1,7 +1,7 @@
+import type { StateTone } from "@boundaries/ui-kit";
 import type { ReactNode } from "react";
 
 import type { VerdictIcon } from "@/domains/evaluation/ui/helpers/verdictText";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 /** Props of {@link VerdictCount}. */
 export type VerdictCountProps = {

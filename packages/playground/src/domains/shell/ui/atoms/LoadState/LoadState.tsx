@@ -1,9 +1,7 @@
+import { Icon, STATE_TEXT } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
-
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { STATE_TEXT } from "@/ui-kit/helpers/tone";
 
 import { LOAD_STATE_RESET_LABEL } from "./LoadState.constants";
 import type { LoadStateProps } from "./LoadState.types";

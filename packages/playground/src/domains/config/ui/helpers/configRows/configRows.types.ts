@@ -1,5 +1,6 @@
+import type { Tone } from "@boundaries/ui-kit";
+
 import type { Target } from "@/domains/session/helpers/focus";
-import type { Tone } from "@/ui-kit/helpers/tone";
 
 /** What a row of the config inspector says about an entry of the config. */
 export type ConfigRow = {

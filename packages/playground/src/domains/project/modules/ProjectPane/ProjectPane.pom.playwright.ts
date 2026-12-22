@@ -1,7 +1,8 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { ProjectTreeMenuPom } from "@/domains/project/ui/atoms/ProjectTreeMenu/ProjectTreeMenu.pom.playwright";
 import type { ProjectTreeItemPom } from "@/domains/project/ui/molecules/ProjectTreeItem/ProjectTreeItem.pom.playwright";
 import { ProjectTreePom } from "@/domains/project/ui/organisms/ProjectTree/ProjectTree.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { PROJECT_PANE_TEST_ID } from "./ProjectPane.constants";
 

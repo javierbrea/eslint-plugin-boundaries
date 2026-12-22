@@ -1,3 +1,4 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
 import { act } from "@testing-library/react";
 
 import type { ProjectCapabilities, Sketch } from "@/contract";
@@ -21,7 +22,6 @@ import { LONG_LINK_LENGTH } from "@/domains/share/helpers/sketchHash";
 import { SHARE_COPIED_DURATION } from "@/domains/share/modules/hooks/useShareLink";
 import type { MakeLink } from "@/domains/share/modules/hooks/useShareLink";
 import { holdInlineWorkers } from "@/shared/testing/inlineWorker";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { ShellTopBar } from "./ShellTopBar";
 import { ShellTopBarPom } from "./ShellTopBar.pom";

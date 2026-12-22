@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { fireEvent } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
 
 /** Page object of the textarea of the project as text. It has no test id: it finds the text box named by the `name` option, or the first text box within its parent when there is none. A component that is the textarea gives it its root with the `root` option. */
 export class ProjectTextAreaPom extends Pom {

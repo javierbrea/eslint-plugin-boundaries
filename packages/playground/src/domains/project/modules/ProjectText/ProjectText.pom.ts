@@ -1,5 +1,6 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import { ProjectTextAreaPom } from "@/domains/project/ui/atoms/ProjectTextArea/ProjectTextArea.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { PROJECT_TEXT_TEST_ID } from "./ProjectText.constants";
 
