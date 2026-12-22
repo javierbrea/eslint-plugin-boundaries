@@ -8,7 +8,6 @@ export type {
   MapFocus,
   MapGraph,
   MapPlacement,
-  MapToggledNode,
   MapTouched,
   NodeLook,
   NodeSize,

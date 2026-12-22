@@ -4,11 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { startLayout } from "@/domains/map/helpers/layout";
 import type { Layout, LayoutGraph } from "@/domains/map/helpers/layout";
 import { getLayoutGraph } from "@/domains/map/ui/helpers/mapDrawing";
-import type {
-  MapDrawing,
-  MapToggledNode,
-} from "@/domains/map/ui/helpers/mapDrawing";
+import type { MapDrawing } from "@/domains/map/ui/helpers/mapDrawing";
 import type { LayoutPhase } from "@/domains/map/ui/molecules/LayoutStatus";
+import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 
 import { PLACING_DELAY } from "./useLayout.constants";
 import type {
@@ -25,7 +23,7 @@ import type {
  */
 export function useLayout(
   graph: ProjectGraph,
-  toggledNode: MapToggledNode | null
+  toggledNode: ToggledNode | null
 ): LayoutController {
   const request = useMemo(() => JSON.stringify(getLayoutGraph(graph)), [graph]);
   const [run, setRun] = useState<LayoutRun>({ request, isRetry: false });

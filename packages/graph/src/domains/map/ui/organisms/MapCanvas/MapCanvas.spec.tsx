@@ -56,6 +56,8 @@ type Rendered = {
   readonly onToggle: jest.Mock;
   /** Renders the canvas again with other props */
   readonly update: (props: Partial<MapCanvasProps>) => void;
+  /** Hides or shows what contains the canvas, as a host does */
+  readonly setHidden: (isHidden: boolean) => void;
 };
 
 /**
@@ -73,39 +75,73 @@ function selectNode(id: string): SelectedItem {
 /**
  * Renders the canvas and lets the timer run in which React Flow starts.
  * @param props What differs from the drawing with nothing selected.
+ * @param startsHidden Whether what contains the canvas starts hidden.
  * @returns The page object of the canvas, the calls and how to render it again.
  */
 async function renderCanvas(
-  props: Partial<MapCanvasProps> = {}
+  props: Partial<MapCanvasProps> = {},
+  startsHidden = false
 ): Promise<Rendered> {
   const onSelect = jest.fn();
   const onToggle = jest.fn();
-  const draw = (changes: Partial<MapCanvasProps>): ReactNode => (
-    <MapCanvas
-      {...PROPS}
-      onSelect={onSelect}
-      onToggle={onToggle}
-      {...props}
-      {...changes}
-    />
+  let changes: Partial<MapCanvasProps> = {};
+  let isHidden = startsHidden;
+  const draw = (): ReactNode => (
+    <div hidden={isHidden}>
+      <MapCanvas
+        {...PROPS}
+        onSelect={onSelect}
+        onToggle={onToggle}
+        {...props}
+        {...changes}
+      />
+    </div>
   );
-  const { rerender } = render(draw({}), { wrapper: ThemeRoot });
+  const { rerender } = render(draw(), { wrapper: ThemeRoot });
 
   await act(() => jest.advanceTimersByTimeAsync(10));
   return {
     canvas: new MapCanvasPom(),
     onSelect,
     onToggle,
-    update: (changes) => rerender(draw(changes)),
+    update: (next) => {
+      changes = next;
+      rerender(draw());
+    },
+    setHidden: (next) => {
+      isHidden = next;
+      rerender(draw());
+      // React Flow measures its canvas, as it does in a browser when the size changes
+      act(() => {
+        window.dispatchEvent(new Event("resize"));
+      });
+    },
   };
 }
 
+/**
+ * Listens to the keys that get to the page, as a dialog of the host does.
+ * @param signal Stops listening.
+ * @returns The keys, in the order that they get there.
+ */
+function listenToPage(signal: AbortSignal): string[] {
+  const keys: string[] = [];
+
+  document.addEventListener("keydown", ({ key }) => keys.push(key), { signal });
+  return keys;
+}
+
 describe("MapCanvas", () => {
+  /** Stops what a spec listens to in the page */
+  let listening: AbortController;
+
   beforeEach(() => {
+    listening = new AbortController();
     jest.useFakeTimers();
   });
 
   afterEach(() => {
+    listening.abort();
     jest.restoreAllMocks();
     jest.useRealTimers();
   });
@@ -359,6 +395,73 @@ describe("MapCanvas", () => {
       expect(onSelect.mock.calls).toEqual([[null], [null]]);
     });
 
+    it("should clear the selection with Escape on the canvas itself", async () => {
+      // Arrange
+      const { canvas, onSelect } = await renderCanvas({
+        selection: selectNode("b"),
+      });
+
+      // Act
+      canvas.press("Escape");
+
+      // Assert
+      expect(onSelect.mock.calls).toEqual([[null]]);
+    });
+
+    it("should keep from the page the Escape that clears a selection, wherever the focus is", async () => {
+      // Arrange
+      const { canvas, onSelect } = await renderCanvas({
+        selection: selectNode("b"),
+      });
+      const pageKeys = listenToPage(listening.signal);
+
+      // Act
+      canvas.node(C).press("Escape");
+      canvas.node(C).pressToggle("Escape");
+      canvas.edge(EDGE_C_D).press("Escape");
+      canvas.press("Escape");
+
+      // Assert
+      expect(onSelect.mock.calls).toEqual([[null], [null], [null], [null]]);
+      expect(pageKeys).toEqual([]);
+    });
+
+    it("should leave Escape to the page with nothing selected, except in a node and in an edge, where React Flow would take it", async () => {
+      // Arrange
+      const { canvas } = await renderCanvas();
+      const pageKeys = listenToPage(listening.signal);
+
+      // Act
+      canvas.node(C).press("Escape");
+      canvas.node(C).pressToggle("Escape");
+      canvas.edge(EDGE_C_D).press("Escape");
+      const { length: keysOfElements } = pageKeys;
+      canvas.press("Escape");
+
+      // Assert
+      expect(keysOfElements).toBe(0);
+      expect(pageKeys).toEqual(["Escape"]);
+    });
+
+    it.each([
+      [" ", "Space"],
+      ["Control", "ControlLeft"],
+      ["Shift", "ShiftLeft"],
+      ["Backspace", "Backspace"],
+    ])(
+      "should leave the key '%s' to the page out of the Map",
+      async (key, code) => {
+        // Arrange
+        const { canvas } = await renderCanvas();
+
+        // Act
+        const isLeft = canvas.pressInPage(key, code);
+
+        // Assert
+        expect(isLeft).toBe(true);
+      }
+    );
+
     it("should select nothing with Escape on a node that is not selected", async () => {
       // Arrange
       const { canvas, onSelect } = await renderCanvas();
@@ -540,6 +643,72 @@ describe("MapCanvas", () => {
       // Assert
       expect(canvas.edgeLabels).toEqual([EDGE_C_D]);
       expect(canvas.view).toEqual(view);
+    });
+
+    it("should be the same in a Map that starts hidden and in one that is always shown", async () => {
+      // Arrange
+      const { canvas, setHidden } = await renderCanvas({}, true);
+
+      // Act
+      setHidden(false);
+      await renderCanvas();
+
+      // Assert
+      expect(canvas.view).toEqual(new MapCanvasPom({ index: 1 }).view);
+      expect(canvas.view.x).toBeCloseTo(294, -1);
+    });
+
+    it("should be the same after a drawing that came while the Map was hidden and after one that came while it was shown", async () => {
+      // Arrange
+      const drawing = createDrawing(NODES, [], { id: "a", isExpanded: true });
+      const { canvas, update, setHidden } = await renderCanvas();
+      const { zoom } = canvas.view;
+      const { update: updateShown } = await renderCanvas();
+      setHidden(true);
+
+      // Act
+      update({ drawing });
+      setHidden(false);
+      updateShown({ drawing });
+
+      // Assert
+      expect(canvas.view).toEqual(new MapCanvasPom({ index: 1 }).view);
+      expect(canvas.view.zoom).toBeGreaterThan(zoom);
+    });
+
+    it("should stay where the user left it when the Map is hidden and shown with nothing new", async () => {
+      // Arrange
+      const { canvas, setHidden } = await renderCanvas();
+      canvas.zoom("Zoom in");
+      const { view } = canvas;
+
+      // Act
+      setHidden(true);
+      setHidden(false);
+
+      // Assert
+      expect(canvas.view).toEqual(view);
+    });
+
+    it("should keep its scales while React Flow has no zoom, as in a canvas that it has not measured again", async () => {
+      // Arrange
+      const media = window.matchMedia("");
+      jest.spyOn(window, "matchMedia").mockReturnValue(media);
+      const onError = jest.spyOn(console, "error");
+      const { canvas, update } = await renderCanvas();
+      // The clock of the animation is not the one of the fake timers. jsdom gives the canvas a rectangle of 0 by 0, which leaves the animation with no zoom
+      jest.useRealTimers();
+
+      // Act
+      update({
+        drawing: createDrawing(NODES, [B_TO_C], { id: "d", isExpanded: false }),
+      });
+      await waitFor(() => expect(canvas.view.x).toBeCloseTo(386));
+
+      // Assert
+      // React says in the console that an arrow head has a size that is not a number
+      expect(onError).not.toHaveBeenCalled();
+      expect(canvas.labelScale).toBe("1");
     });
 
     it("should go little by little, unless the user asked for less motion", async () => {

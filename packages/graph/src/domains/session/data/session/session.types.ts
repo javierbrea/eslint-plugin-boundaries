@@ -7,17 +7,13 @@ import type {
   GraphTarget,
 } from "@/contract";
 import type {
+  OptionsTransition,
+  ToggledNode,
+} from "@/domains/session/helpers/graphOptions";
+import type {
   GraphSelection,
   SelectedItem,
 } from "@/domains/session/helpers/selection";
-
-/** The node that the user has just opened or closed */
-export type ToggledNode = {
-  /** The id of the node */
-  readonly id: string;
-  /** Whether it was opened */
-  readonly isExpanded: boolean;
-};
 
 /** What the provider keeps between renders */
 export type SessionState = {
@@ -36,9 +32,6 @@ export type SessionState = {
   /** The id of the view that the user has chosen, or `null` until then */
   readonly viewId: string | null;
 };
-
-/** Changes the options: it takes the current ones and returns the new ones, or the same object to change nothing */
-export type OptionsTransition = (options: GraphOptions) => GraphOptions;
 
 /** Asks the host to open a file or a dependency */
 export type OpenTarget = (target: GraphTarget) => void;

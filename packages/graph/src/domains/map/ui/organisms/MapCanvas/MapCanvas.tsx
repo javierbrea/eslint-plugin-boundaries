@@ -14,14 +14,7 @@ import type {
   NodeChangeset,
   ReactFlowInstance,
 } from "@xyflow/react";
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import type {
   CSSProperties,
   FocusEvent as ReactFocusEvent,
@@ -38,6 +31,7 @@ import {
 import type { MapFlowEdge } from "@/domains/map/ui/atoms/MapEdge";
 import { FAR_ATTRIBUTE, MapNode } from "@/domains/map/ui/atoms/MapNode";
 import type { MapFlowNode } from "@/domains/map/ui/atoms/MapNode";
+import { ViewPlacer } from "@/domains/map/ui/atoms/ViewPlacer";
 import {
   getEdgeOpacity,
   getLabelScale,
@@ -89,9 +83,6 @@ const NO_DRAWING: MapDrawing = {
 /** How far and how near the user can go. The least is the one that fits a graph with a thousand nodes */
 const LEAST_ZOOM = 0.03;
 const MOST_ZOOM = 2.5;
-
-/** Milliseconds that the view takes to go to another place */
-const MOVE_DURATION = 250;
 
 /** The size of an arrow head while the names have their own size */
 const HEAD_SIZE = 13;
@@ -180,14 +171,6 @@ const Empty = styled("div")({
   gap: 12,
   padding: 12,
 });
-
-/**
- * Says whether the user asked for a page that does not move.
- * @returns Whether the system or the browser is set so.
- */
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 /**
  * Says whether an element is out of what the canvas shows.
@@ -305,41 +288,20 @@ export function MapCanvas({
 
   // Another layout is another object, and nothing else is: neither a selection nor other counts over the same boxes move the view
   const mapFocus = useMemo(() => getMapFocus(placement), [placement]);
-  const hasViewRef = useRef(false);
-  useEffect(() => {
-    if (flow === null || mapFocus === null) {
-      return;
-    }
-    // The first drawing appears in its place, because there is nothing to come from
-    const duration =
-      hasViewRef.current && !prefersReducedMotion() ? MOVE_DURATION : 0;
-
-    hasViewRef.current = true;
-    if (mapFocus.kind === "area") {
-      void flow.fitBounds(mapFocus.area, {
-        padding: mapFocus.padding,
-        duration,
-      });
-    } else {
-      void flow.setCenter(mapFocus.x, mapFocus.y, {
-        zoom: flow.getZoom(),
-        duration,
-      });
-    }
-  }, [flow, mapFocus]);
 
   /**
-   * Clears the selection with Escape, before React Flow sees the key, because it would select the node that has the focus. It also keeps the space bar from scrolling the page when it selects.
+   * Clears the selection with Escape, wherever the focus is in the canvas. The key that clears one goes no further, so that it does not also close a dialog of the host. With nothing selected it goes on to the page, except from the nodes and the edges, where React Flow would select the one that has the focus. It also keeps the space bar from scrolling the page when it selects.
    * @param keyEvent The event of the key.
    */
   function handleKey(keyEvent: ReactKeyboardEvent<HTMLDivElement>): void {
+    const target = keyEvent.target as Element;
+
     if (keyEvent.key === "Escape") {
-      keyEvent.stopPropagation();
+      if (selection !== null || target.closest(VIEWPORT) !== null) {
+        keyEvent.stopPropagation();
+      }
       clearSelection();
-    } else if (
-      keyEvent.key === " " &&
-      (keyEvent.target as Element).matches(`${NODE}, ${EDGE}`)
-    ) {
+    } else if (keyEvent.key === " " && target.matches(`${NODE}, ${EDGE}`)) {
       keyEvent.preventDefault();
     }
   }
@@ -376,6 +338,7 @@ export function MapCanvas({
       ref={canvasRef}
       tabIndex={-1}
       {...focusHandlers}
+      onKeyDownCapture={handleKey}
       data-testid={testId}
     >
       <Overlay>{children}</Overlay>
@@ -392,7 +355,6 @@ export function MapCanvas({
             "--edge-opacity": getEdgeOpacity(graph.edges.length),
           } as CSSProperties),
         }}
-        onKeyDownCapture={handleKey}
         onFocusCapture={handleFocus}
       >
         <Heads aria-hidden="true">
@@ -427,9 +389,12 @@ export function MapCanvas({
           edgeTypes={EDGE_TYPES}
           onInit={setFlow}
           onMove={(_event, { zoom }) => {
-            setLabelScale(getLabelScale(zoom));
-            setRingScale(getRingScale(zoom));
-            setIsFar(isFarZoom(zoom));
+            // It is not a number while React Flow moves the view little by little in a canvas that has just been shown, until it measures it
+            if (Number.isFinite(zoom)) {
+              setLabelScale(getLabelScale(zoom));
+              setRingScale(getRingScale(zoom));
+              setIsFar(isFarZoom(zoom));
+            }
           }}
           onNodesChange={handleNodeChanges}
           onEdgesChange={handleEdgeChanges}
@@ -451,6 +416,9 @@ export function MapCanvas({
         >
           <Controls showInteractive={false} position="bottom-left" />
           <DrawListener onDraw={checkFocus} />
+          {flow === null ? null : (
+            <ViewPlacer flow={flow} mapFocus={mapFocus} />
+          )}
         </ReactFlow>
       </Drawing>
       {isEmpty ? (

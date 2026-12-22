@@ -1,24 +1,17 @@
 import type { ProjectGraph } from "@boundaries/graph-data";
 
 import type { LayoutBox } from "@/domains/map/helpers/layout";
+import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 
 /** The nodes and the edges of a graph, which is what the Map draws of it */
 export type MapGraph = Pick<ProjectGraph, "nodes" | "edges">;
-
-/** The node that the user opened or closed, when that is what a layout is for */
-export type MapToggledNode = {
-  /** The id of the node */
-  readonly id: string;
-  /** Whether it was opened */
-  readonly isExpanded: boolean;
-};
 
 /** Where a layout put the nodes. It is a new object only when a layout ends */
 export type MapPlacement = {
   /** The box of every node, by its id */
   readonly boxes: ReadonlyMap<string, LayoutBox>;
   /** The node that the user opened or closed, which the view goes to, or `null` when something else asked for the layout */
-  readonly toggledNode: MapToggledNode | null;
+  readonly toggledNode: ToggledNode | null;
 };
 
 /** What the Map draws: a graph, and where the nodes of that graph go */

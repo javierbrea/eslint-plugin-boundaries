@@ -2,14 +2,12 @@ import { act, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
 
 import { LAYOUT_TIME_LIMIT } from "@/domains/map/helpers/layout/layout.constants";
-import type {
-  MapDrawing,
-  MapToggledNode,
-} from "@/domains/map/ui/helpers/mapDrawing";
+import type { MapDrawing } from "@/domains/map/ui/helpers/mapDrawing";
 import {
   createEdge,
   createNode,
 } from "@/domains/map/ui/helpers/mapDrawing/mapDrawing.mock";
+import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 import {
   countLayoutWorkers,
   countLayouts,
@@ -57,7 +55,7 @@ type HookRender = {
   /** The drawing that the hook returned in the last render. It throws when there is none */
   readonly getDrawing: () => MapDrawing;
   /** Passes another graph, with the node that the user opened or closed */
-  readonly update: (graph: Graph, toggledNode?: MapToggledNode | null) => void;
+  readonly update: (graph: Graph, toggledNode?: ToggledNode | null) => void;
   /** Unmounts the component that uses the hook */
   readonly unmount: () => void;
 };
@@ -71,9 +69,9 @@ function renderLayout(graph: Graph = GRAPH): HookRender {
   const { result, rerender, unmount } = renderHook(
     (props: {
       readonly graph: Graph;
-      readonly toggledNode: MapToggledNode | null;
+      readonly toggledNode: ToggledNode | null;
     }) => useLayout(props.graph, props.toggledNode),
-    { initialProps: { graph, toggledNode: null as MapToggledNode | null } }
+    { initialProps: { graph, toggledNode: null as ToggledNode | null } }
   );
 
   return {
@@ -295,6 +293,21 @@ describe("useLayout", () => {
       // Assert
       expect(result.current.phase).toBe("failed");
       expect(countLayoutWorkers()).toBe(0);
+    });
+
+    it("should stay failed when the time passes in which a layout that runs would say so", async () => {
+      // Arrange
+      failNextLayout();
+      const { result } = renderLayout();
+      await wait();
+      const { phase } = result.current;
+
+      // Act
+      await wait(1000);
+
+      // Assert
+      expect(phase).toBe("failed");
+      expect(result.current.phase).toBe("failed");
     });
 
     it("should be forgotten when another layout starts", async () => {

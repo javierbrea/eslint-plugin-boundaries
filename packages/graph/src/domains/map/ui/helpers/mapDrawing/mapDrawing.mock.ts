@@ -6,8 +6,9 @@ import type {
 } from "@boundaries/graph-data";
 
 import type { LayoutBox } from "@/domains/map/helpers/layout";
+import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 
-import type { MapDrawing, MapToggledNode } from "./mapDrawing.types";
+import type { MapDrawing } from "./mapDrawing.types";
 import { getNodeSizes } from "./nodeSizes";
 
 /** The verdicts of an edge with no dependencies */
@@ -87,7 +88,7 @@ export function createEdge(
 export function createDrawing(
   nodes: readonly GraphNode[],
   edges: readonly GraphEdge[] = [],
-  toggledNode: MapToggledNode | null = null
+  toggledNode: ToggledNode | null = null
 ): MapDrawing {
   const sizes = getNodeSizes(nodes);
   const boxes = new Map<string, LayoutBox>();

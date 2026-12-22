@@ -77,6 +77,14 @@ export class LayoutStatusPom extends Pom {
     act(() => this.getButton().focus());
   }
 
+  /**
+   * Presses a key in the status itself, which has the focus when the button that had it is gone.
+   * @param key The key, such as `Escape`.
+   */
+  press(key: string): void {
+    fireEvent.keyDown(this.root, { key });
+  }
+
   /** Presses the button */
   act(): void {
     fireEvent.click(this.getButton());

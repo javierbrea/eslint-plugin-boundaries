@@ -7,5 +7,4 @@ export type {
   FilterMenus,
   FilterOption,
   MenuFilter,
-  OptionsChange,
 } from "./filterOptions.types";

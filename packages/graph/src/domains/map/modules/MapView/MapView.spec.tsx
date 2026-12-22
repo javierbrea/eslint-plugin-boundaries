@@ -19,6 +19,7 @@ import {
 import {
   EMPTY_ANALYSIS,
   OTHER_POLICIES_ANALYSIS,
+  SMALL_ANALYSIS,
 } from "@/shared/testing/analyses";
 import {
   countLayoutWorkers,
@@ -295,6 +296,28 @@ describe("MapView", () => {
       expect(session.current.content).toMatchObject({ selection: null });
     });
 
+    it("should clear the selection with Escape on the status of the layout, which has the focus once its button is pressed", async () => {
+      // Arrange
+      const { map, session } = await renderMap();
+      holdLayouts();
+      map.node(COMPONENT).toggle();
+      await wait(PLACING_DELAY);
+      map.status.act();
+      await wait();
+      map.node(APP).select();
+      map.status.act();
+      const { isFocused } = map.status;
+      const { isSelected } = map.node(APP);
+
+      // Act
+      map.status.press("Escape");
+
+      // Assert
+      expect([isFocused, isSelected]).toEqual([true, true]);
+      expect(map.node(APP).isSelected).toBe(false);
+      expect(session.current.content).toMatchObject({ selection: null });
+    });
+
     it("should open a node with its button and close it again, without selecting it", async () => {
       // Arrange
       const { map, session } = await renderMap();
@@ -312,6 +335,23 @@ describe("MapView", () => {
       expect(map.node(COMPONENT).isBox).toBe(false);
       expect(map.node(BUTTON).isRendered).toBe(false);
       expect(session.current.content).toMatchObject({ selection: null });
+    });
+
+    it("should open a node that appears when another one is opened", async () => {
+      // Arrange
+      const { map, session } = await renderMap();
+      map.node(COMPONENT).toggle();
+      await wait();
+      const { isBox } = map.node(BUTTON);
+
+      // Act
+      map.node(BUTTON).toggle();
+      await wait();
+
+      // Assert
+      expect(isBox).toBe(false);
+      expect(map.node(BUTTON).isBox).toBe(true);
+      expect(session.current.options.expanded).toHaveLength(2);
     });
 
     it("should say with the button of a node what it does now, also while the last drawing is on screen", async () => {
@@ -674,6 +714,26 @@ describe("MapView", () => {
       expect(session.current.options.minWeight).toBe(3);
       expect(map.canvas.edgeLabels).toEqual([]);
       expect(map.status.message).toBe("");
+    });
+
+    it("should not say so of a graph that is not drawn yet, nor of the last drawing once the graph is another one", async () => {
+      // Arrange
+      const { map, receive } = await renderMap();
+      holdLayouts();
+
+      // Act
+      receive({ status: "current", analysis: evaluateDenseProject(33) });
+      const { message: before } = map.status;
+      releaseLayouts();
+      await wait();
+      const { message: drawn } = map.status;
+      holdLayouts();
+      receive({ status: "current", analysis: SMALL_ANALYSIS });
+      const { message: after } = map.status;
+
+      // Assert
+      expect(drawn).toBe("1,056 edges are hard to read.");
+      expect([before, after]).toEqual(["", ""]);
     });
 
     it("should only say so when each edge has a disallowed dependency, which no minimum hides", async () => {

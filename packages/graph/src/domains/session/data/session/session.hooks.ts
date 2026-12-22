@@ -3,6 +3,7 @@ import type { GraphOptions, ProjectGraph } from "@boundaries/graph-data";
 import { useContext } from "react";
 import type { Context } from "react";
 
+import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 import type { SelectedItem } from "@/domains/session/helpers/selection";
 
 import type {
@@ -10,7 +11,6 @@ import type {
   Session,
   SessionActions,
   SessionContent,
-  ToggledNode,
 } from "./session.types";
 import { SessionActionsContext, SessionContext } from "./sessionContext";
 

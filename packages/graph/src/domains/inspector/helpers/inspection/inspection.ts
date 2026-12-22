@@ -239,7 +239,7 @@ function inspectEdge(
 }
 
 /**
- * Finds what there is to tell of what is selected. Its lists are complete, because they are how the drawing is read with the keyboard and with a screen reader. It takes the graph, and does not read the one of the session, so that a view that aggregates the project in another way can describe what is selected in its own.
+ * Finds what there is to tell of what is selected. Its lists are complete, because they are how the drawing is read with the keyboard and with a screen reader. It takes the graph instead of reading the one of the session, so that the inspector can describe a selection of another aggregation that the session gives it.
  * @param graph The graph that has what is selected.
  * @param analysis The analysis that the graph comes from.
  * @param selection The node or the edge, the same object that the graph has, or `null` when nothing is selected.

@@ -272,6 +272,24 @@ export class MapCanvasPom extends Pom {
     return document.activeElement === this.root;
   }
 
+  /**
+   * Presses a key in the canvas itself, which has the focus when what had it left the page.
+   * @param key The key, such as `Escape`.
+   */
+  press(key: string): void {
+    fireEvent.keyDown(this.root, { key });
+  }
+
+  /**
+   * Presses a key in the page, out of the canvas.
+   * @param key What the key writes or does, such as `Control`.
+   * @param code Which key of the keyboard it is, such as `ControlLeft`.
+   * @returns Whether the page is left to do what it does with the key, such as scrolling with the space bar.
+   */
+  pressInPage(key: string, code: string): boolean {
+    return fireEvent.keyDown(document.body, { key, code });
+  }
+
   /** Presses a place of the drawing with no node and no edge */
   pressEmptyPlace(): void {
     fireEvent.click(

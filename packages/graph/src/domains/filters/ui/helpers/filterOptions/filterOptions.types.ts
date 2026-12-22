@@ -1,9 +1,7 @@
-import type { GraphOptions } from "@boundaries/graph-data";
-
-import type { GraphFilter } from "@/domains/session/helpers/graphOptions";
-
-/** Changes the options of the graph: it takes the current ones and returns the new ones */
-export type OptionsChange = (options: GraphOptions) => GraphOptions;
+import type {
+  GraphFilter,
+  OptionsTransition,
+} from "@/domains/session/helpers/graphOptions";
 
 /** The options of the graph that the user sets in a field */
 export type FieldFilter = Extract<GraphFilter, "minWeight" | "pathGlob">;
@@ -34,7 +32,7 @@ export type FilterMenu = {
   /** Whether the filter is set, so that its button stands out */
   readonly isHighlighted: boolean;
   /** Gives the change of the options of the graph when the user leaves checked the options with some ids */
-  readonly change: (ids: readonly string[]) => OptionsChange;
+  readonly change: (ids: readonly string[]) => OptionsTransition;
 };
 
 /** The filters that the user sets in a menu, only with the ones that do something and have something to choose, or are set and have any option */
@@ -70,5 +68,5 @@ export type FilterField = {
   /** Reads what the user typed: the value as the field shows it, or `null` when it is not a value */
   readonly read: (text: string) => string | null;
   /** Gives the change of the options of the graph for a value that `read` returned */
-  readonly change: (value: string) => OptionsChange;
+  readonly change: (value: string) => OptionsTransition;
 };

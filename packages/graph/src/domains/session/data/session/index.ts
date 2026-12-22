@@ -1,9 +1,7 @@
 export type {
   OpenTarget,
-  OptionsTransition,
   SessionActions,
   SessionContent,
-  ToggledNode,
 } from "./session.types";
 export type { SessionProviderProps } from "./SessionProvider.types";
 export { SessionProvider } from "./SessionProvider";

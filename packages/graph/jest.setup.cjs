@@ -1,4 +1,4 @@
-/* global jest, beforeEach, HTMLElement */
+/* global jest, beforeEach, Element, HTMLElement */
 
 // jsdom has no `Worker`. The stand-in answers as the layout engine does, without loading it, so that a spec that renders the graph sees it laid out. A spec that needs a layout to wait or to fail says so to the stand-in; each test starts with one that answers at once
 const {
@@ -29,8 +29,13 @@ globalThis.matchMedia = (query) => ({
   removeEventListener() {},
 });
 
-// React Flow asks its canvas for its size, which is 0 in jsdom, and then complains and works with another one. A spec that runs in Node has no elements
+// React Flow asks its canvas for its size, which is 0 in jsdom, and then complains and works with another one. As in a browser, it has none inside a `hidden` element, and React Flow then keeps the last one: a spec that hides or shows the canvas sends the `resize` event of the window, which makes React Flow ask again. A spec that runs in Node has no elements
 if (typeof HTMLElement !== "undefined") {
+  // jsdom does not have it
+  Element.prototype.checkVisibility = function checkVisibility() {
+    return this.closest("[hidden]") === null;
+  };
+
   for (const [property, size] of [
     ["offsetWidth", 1000],
     ["offsetHeight", 600],
@@ -43,7 +48,8 @@ if (typeof HTMLElement !== "undefined") {
     Object.defineProperty(HTMLElement.prototype, property, {
       configurable: true,
       get() {
-        return this.classList.contains("react-flow__renderer")
+        return this.matches(".react-flow, .react-flow__renderer") &&
+          this.checkVisibility()
           ? size
           : getSize.call(this);
       },

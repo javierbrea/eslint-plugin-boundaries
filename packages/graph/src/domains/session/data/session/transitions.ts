@@ -3,8 +3,9 @@ import {
   adjustToAnalysis,
   setExpanded,
 } from "@/domains/session/helpers/graphOptions";
+import type { OptionsTransition } from "@/domains/session/helpers/graphOptions";
 
-import type { OptionsTransition, SessionState } from "./session.types";
+import type { SessionState } from "./session.types";
 
 /** The state before the first evaluation */
 export const INITIAL_STATE: SessionState = {

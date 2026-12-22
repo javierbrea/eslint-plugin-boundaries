@@ -27,7 +27,7 @@ The graph keeps the last analysis, so the host does not repeat it in `stale`.
 
 `guideUrl` is the guide that the graph links to; without it, there is no link. `onOpen` receives the file or the dependency that the user asks to open; without it, the graph offers no way to open them.
 
-The graph fills its container, so the host gives the container a height.
+The graph fills its container, so the host gives the container a height. The container may be hidden while the graph is mounted, with `hidden` or `display: none`, and has to get its size at once when it is shown, with no transition of its size.
 
 The host also loads the stylesheet of the graph, in the same chunk as the component:
 

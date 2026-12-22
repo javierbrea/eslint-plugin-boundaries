@@ -18,4 +18,6 @@ export type {
   GraphFilter,
   GraphListFilter,
   GraphOptionValue,
+  OptionsTransition,
+  ToggledNode,
 } from "./graphOptions.types";
