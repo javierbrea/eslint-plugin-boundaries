@@ -13,6 +13,7 @@ export { CopyButtonPom } from "@/molecules/CopyButton/CopyButton.pom";
 export { DISCLOSURE_TEST_ID } from "@/molecules/Disclosure/Disclosure.constants";
 export { DisclosurePom } from "@/molecules/Disclosure/Disclosure.pom";
 export { NotePom } from "@/molecules/Note/Note.pom";
+export { OptionMenuPom } from "@/molecules/OptionMenu/OptionMenu.pom";
 export { ThemeRootPom } from "@/providers/ThemeRoot/ThemeRoot.pom";
 export { OWN_CLASS, getInsertedRules, getStyle } from "@/testing/emittedStyle";
 export { FixturePom, Pom } from "@/testing/pom";

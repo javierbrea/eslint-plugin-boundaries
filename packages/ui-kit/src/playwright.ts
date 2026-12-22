@@ -3,6 +3,7 @@ export { CountBadgePom } from "@/atoms/CountBadge/CountBadge.pom.playwright";
 export { PaneHeadPom } from "@/atoms/PaneHead/PaneHead.pom.playwright";
 export { CopyButtonPom } from "@/molecules/CopyButton/CopyButton.pom.playwright";
 export { DisclosurePom } from "@/molecules/Disclosure/Disclosure.pom.playwright";
+export { OptionMenuPom } from "@/molecules/OptionMenu/OptionMenu.pom.playwright";
 export { Pom } from "@/testing/pom/pom.playwright";
 export type {
   PomChildOptions,

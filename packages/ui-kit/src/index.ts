@@ -30,5 +30,7 @@ export { Disclosure } from "@/molecules/Disclosure";
 export type { DisclosureProps } from "@/molecules/Disclosure";
 export { Note } from "@/molecules/Note";
 export type { NoteProps } from "@/molecules/Note";
+export { OptionMenu } from "@/molecules/OptionMenu";
+export type { OptionMenuOption, OptionMenuProps } from "@/molecules/OptionMenu";
 export { ThemeRoot } from "@/providers/ThemeRoot";
 export type { ThemeRootProps } from "@/providers/ThemeRoot";

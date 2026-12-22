@@ -543,7 +543,13 @@ const UI_KIT_TESTING = uiKitEntry("testing");
 export const UI_KIT_PLAYWRIGHT = uiKitEntry("playwright");
 
 // The molecules of @boundaries/ui-kit. Add here each new molecule of packages/ui-kit/src/molecules, or the atoms of its consumers can import it
-const UI_KIT_MOLECULES = ["CloseButton", "CopyButton", "Disclosure", "Note"];
+const UI_KIT_MOLECULES = [
+  "CloseButton",
+  "CopyButton",
+  "Disclosure",
+  "Note",
+  "OptionMenu",
+];
 
 // Its providers. Add here each new provider of packages/ui-kit/src/providers, or every ui layer above ui-context can import it
 const UI_KIT_PROVIDERS = ["ThemeRoot"];
