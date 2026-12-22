@@ -2,13 +2,15 @@
 paths:
   - "packages/playground/src/**/*.ts"
   - "packages/playground/src/**/*.tsx"
+  - "packages/graph/src/**/*.ts"
+  - "packages/graph/src/**/*.tsx"
   - "packages/ui-kit/src/**/*.ts"
   - "packages/ui-kit/src/**/*.tsx"
 ---
 
-# Elements and components of the playground and the ui-kit
+# Elements and components of the playground, the graph and the ui-kit
 
-How the files of `packages/playground/src` and `packages/ui-kit/src` are organized and written. The layers, the domains and where a new element goes are in the `AGENTS.md` of each package ("Layering"). The import policy and the syntax guards are enforced by the `eslint.config.mjs` of each one, which is the ground truth over this file. Specs, page objects, mocks and test support are in `.agents/rules/playground-testing.md`.
+How the files of `packages/playground/src`, `packages/graph/src` and `packages/ui-kit/src` are organized and written. The layers, the domains and where a new element goes are in the `AGENTS.md` of each package ("Layering"). The import policy and the syntax guards are enforced by the `eslint.config.mjs` of each one, which is the ground truth over this file. Specs, page objects, mocks and test support are in `.agents/rules/playground-testing.md`.
 
 ## Files of an element
 
@@ -32,8 +34,8 @@ How the files of `packages/playground/src` and `packages/ui-kit/src` are organiz
 - A module never imports `@mui/*`, never styles and never writes user-facing text: it reads the store through data hooks and module-hooks, and renders `ui` components and those of `@boundaries/ui-kit` with props and callbacks. A pane that reads the store stays `memo(...)`.
 - A `ui` component never imports `data`, not even a type. A vocabulary that `data` and `ui` must agree on (`Focus`, `Target`, `ProblemsTabId`) lives in the `helpers/` of its domain.
 - Helpers, data and module-hooks return facts (counts, levels, booleans, paths). `ui/helpers` turn facts into tones, icons and display text.
-- A component that names no playground concept belongs to `packages/ui-kit`. A component that needs the store is a module.
-- Styling follows `packages/ui-kit/AGENTS.md` ("Theme"): theme tokens, `theme.typography.<variant>`, and `FOCUS_RING` and `HOVER_BACKGROUND` from the theme.
+- A component that names no concept of the playground or of the graph belongs to `packages/ui-kit`. A component that needs the store is a module.
+- Styling follows `packages/ui-kit/AGENTS.md` ("Theme"): theme tokens, `theme.typography.<variant>`, and `FOCUS_RING`, `HOVER_BACKGROUND` and `HIGHLIGHTED` from the theme.
 
 ## Imports
 

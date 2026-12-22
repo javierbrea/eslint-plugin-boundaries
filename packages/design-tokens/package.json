@@ -2,7 +2,7 @@
   "name": "@boundaries/design-tokens",
   "version": "0.0.0",
   "private": true,
-  "description": "Design tokens and self-hosted fonts of JS Boundaries, shared by the website and the hosts of the playground",
+  "description": "Design tokens and self-hosted fonts of JS Boundaries, shared by the website and the hosts of the playground and the graph",
   "author": "Javier Brea",
   "license": "(MIT AND OFL-1.1)",
   "repository": {

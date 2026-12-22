@@ -11,7 +11,7 @@ All repository artifacts must be written in English.
 
 ## Repository Overview
 
-This repository is a pnpm + Nx monorepo containing the `@boundaries` packages: six published libraries (`elements`, `config`, `policies`, `analysis`, `graph-data`, `eslint-plugin`), the private `playground` React component, the private `ui-kit` package with the MUI theme and the domain-free components it is built with, the private `design-tokens` package with the tokens and fonts that the website and the playground share, a Docusaurus website that renders the playground, examples, and shared support configs. Projects live under `packages/`, `examples/`, `support/`, and `test/`.
+This repository is a pnpm + Nx monorepo containing the `@boundaries` packages: six published libraries (`elements`, `config`, `policies`, `analysis`, `graph-data`, `eslint-plugin`), the private `playground` and `graph` React components, the private `ui-kit` package with the MUI theme and the domain-free components they are built with, the private `design-tokens` package with the tokens and fonts that the website, the playground and the graph share, a Docusaurus website that renders the playground, examples, and shared support configs. Projects live under `packages/`, `examples/`, `support/`, and `test/`.
 
 Each package's own `README.md` covers its functionality and usage for consumers. Agent-facing implementation guidance — layering, hard constraints, entry points — lives in that project's own `AGENTS.md` instead; see below.
 
