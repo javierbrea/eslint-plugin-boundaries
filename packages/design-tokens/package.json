@@ -33,9 +33,9 @@
     "sync:fonts": "node scripts/sync-fonts.mjs"
   },
   "devDependencies": {
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/ibm-plex-sans": "5.3.0",
-    "@fontsource/sora": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/sora": "5.3.1",
     "typescript": "5.9.3"
   }
 }
