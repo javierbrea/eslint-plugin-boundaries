@@ -51,13 +51,13 @@ src/
 - `useLayout`, a hook of the `MapView` module, starts a layout only when the ids, the parents, the sizes or the ends of the edges change. Other counts and other verdicts are drawn over the boxes that there are. Whatever changes the size of a node goes through `getNodeSizes`, so that the layout and the drawing agree.
 - The drawing (`MapDrawing`) is a graph with its boxes, and may be older than the graph of the session: while a layout runs, and after one that gave none. What the user presses in it is looked up in the current graph, and the button of a node says and does what the current options say.
 - React Flow is controlled: it draws the nodes and the edges that `flowElements.ts` gives it, moves nothing, and its changes only tell what the user selects. It needs the `measured` size and the `handles` in each node: without them its button of the whole Map does nothing, and jsdom draws no edge.
-- The view moves by itself only with a new placement (`getMapFocus`), and when the keyboard reaches something that is out of sight. A selection, a filter that leaves the boxes as they are or a new evaluation of the same shape never moves it.
+- The view moves by itself only with a new placement (`getMapFocus`), and when the keyboard reaches something that is out of sight. A selection, a filter that leaves the boxes as they are or a new evaluation of the same shape never moves it. While the canvas has no size, as in a hidden container, the last placement waits in `ViewPlacer`.
 - The names, the arrow heads and the ring of the focus grow while the Map is far, by the scales that `MapCanvas` keeps. Safari draws no outline in an SVG, so an edge shows the focus with a line under its own.
 - The attribution of React Flow stays visible, as its authors ask: no option and no style hides it.
 
 ## Adding a view
 
-A view is one domain with a module that takes no props and reads the hooks of the session. Outside its domain, it is added to the list of `src/app/Graph.views.ts`, to the two page objects of the graph (`src/app/Graph.pom.ts` and `src/app/Graph.pom.playwright.ts`), and to `src/playwright.ts` with the Playwright page objects of its parts. The frame and its tabs need no change.
+A view is one domain with a module that takes no props and reads the hooks of the session. Outside its domain, it is added to the list of `src/app/Graph.views.ts`, to the two page objects of the graph (`src/app/Graph.pom.ts` and `src/app/Graph.pom.playwright.ts`), and to `src/playwright.ts` with the Playwright page objects of its parts. The frame and its tabs need no change. The inspector is shared, so what it says of the drawing has to be true with the new view on screen: the note of its overview and the text of its legend (`src/domains/inspector/ui/organisms/Overview`, `src/domains/inspector/ui/molecules/Legend`).
 
 What more than one view says or draws comes from `src/shared/helpers/` (facts) and `src/shared/ui/helpers/` (texts, icons and colors), so that every view says it in the same way. Read both before writing a text or choosing a color, and move there what a second view needs.
 
@@ -66,7 +66,7 @@ What more than one view says or draws comes from `src/shared/helpers/` (facts) a
 - Built with **tsup** (`tsup.config.js`), browser ESM with its dependencies as imports, and `tsup.playwright.config.js` for the `./playwright` entry; type-checked with `tsc --noEmit`.
 - `elkjs` stays an import of `dist`, behind the `layout` adapter, and is never bundled: a copy of its code would bring the conditions of its license (`EPL-2.0 OR GPL-3.0-or-later`) to this package.
 - `jest.config.cjs` sets the export conditions and the transforms that React Flow needs in jsdom. MUI, Emotion and the ui-kit work with them too.
-- `jest.setup.cjs` gives jsdom what the Map needs in any spec that draws the graph: a `Worker` that answers as the layout engine does (`src/shared/testing/layoutWorker`, whose functions hold a layout or make it fail), a canvas of 1000x600, and a user who asked for less motion, so that the view goes to its place at once.
+- `jest.setup.cjs` gives jsdom what the Map needs in any spec that draws the graph: a `Worker` that answers as the layout engine does (`src/shared/testing/layoutWorker`, whose functions hold a layout or make it fail), a canvas of 1000x600, or with no size inside a `hidden` element, and a user who asked for less motion, so that the view goes to its place at once.
 - The boxes are never there when `render` returns: wait for them with `waitFor`, or advance the fake timers inside `act`.
 - `src/shared/testing/analyses` evaluates small real projects. Use them in the specs instead of writing an analysis by hand, and add to the config of a spec only what it changes.
-- jsdom applies no container query: `getContainerStyles` of `@boundaries/ui-kit/testing` reads what one declares, and nothing more, so check a change of the layout in the harness, in a container above and below 760 px.
+- Check a change of the layout in the harness, in a container above and below 760 px.
