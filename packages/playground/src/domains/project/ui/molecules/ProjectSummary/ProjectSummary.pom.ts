@@ -1,6 +1,6 @@
+import { Pom, SectionTitlePom } from "@boundaries/ui-kit/testing";
+
 import { VerdictCountPom } from "@/domains/evaluation/ui/atoms/VerdictCount/VerdictCount.pom";
-import { Pom } from "@/shared/testing/pom";
-import { SectionTitlePom } from "@/ui-kit/atoms/SectionTitle/SectionTitle.pom";
 
 import { PROJECT_SUMMARY_TEST_ID } from "./ProjectSummary.constants";
 

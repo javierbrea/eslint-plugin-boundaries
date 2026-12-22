@@ -1,3 +1,4 @@
+import { Note } from "@boundaries/ui-kit";
 import { memo } from "react";
 import type { ReactNode } from "react";
 
@@ -22,7 +23,6 @@ import {
 import { getFocusedPath } from "@/domains/session/helpers/focus";
 import type { Focus, Target } from "@/domains/session/helpers/focus";
 import { InspectorLayout } from "@/domains/shell/ui/templates/InspectorLayout";
-import { Note } from "@/ui-kit/molecules/Note";
 
 import { useOpenPlaces } from "./hooks/useOpenPlaces";
 import { INSPECTOR_PANE_TEST_ID } from "./InspectorPane.constants";

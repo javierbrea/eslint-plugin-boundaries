@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { within } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
 
 /** Page object of the announcement that a link was copied. It has no test id: it finds the element with the role `status` within its parent. It looks for it even where assistive technology skips the part of the page that holds it, such as the top bar while a dialog is open, so that a spec can still read what it says. */
 export class CopiedAnnouncementPom extends Pom {

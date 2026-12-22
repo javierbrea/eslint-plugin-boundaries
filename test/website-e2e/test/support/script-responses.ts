@@ -4,7 +4,7 @@ import type {
 } from "@playwright/test";
 
 /**
- * A string that only the chunk of the playground holds: the class of its root element, `ROOT_CLASS` in `packages/playground/src/ui-kit/helpers/theme/theme.constants.ts`. On the production build of the site, no other script of `/`, of a docs page or of `/playground/` holds it. If the playground renames it, the specs that look for the chunk on a wide screen fail, since they no longer find it.
+ * A string that only the chunk of the playground holds: the class of its root element, `ROOT_CLASS` in `packages/ui-kit/src/helpers/theme/theme.constants.ts`, which that chunk bundles. On the production build of the site, no other script of `/`, of a docs page or of `/playground/` holds it. If the ui-kit renames it, the specs that look for the chunk on a wide screen fail, since they no longer find it.
  */
 export const PLAYGROUND_CHUNK_MARKER = "jsb-play-root";
 

@@ -1,9 +1,7 @@
+import { Icon, STATE_TEXT, TONE_COLORS } from "@boundaries/ui-kit";
+import type { StateTone } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
-
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { STATE_TEXT, TONE_COLORS } from "@/ui-kit/helpers/tone";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 import type { VerdictCountProps } from "./VerdictCount.types";
 

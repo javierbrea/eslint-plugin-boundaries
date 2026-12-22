@@ -1,4 +1,5 @@
 // cspell:ignore dissallow patern -- deliberate typos, the mistakes of the config that the tests report
+import { COUNT_BADGE_TEXT_COLORS } from "@boundaries/ui-kit/testing";
 import { act } from "@testing-library/react";
 
 import type { ProjectCapabilities, Sketch } from "@/contract";
@@ -17,7 +18,6 @@ import type {
   ProjectView,
   Target,
 } from "@/domains/session/helpers/focus";
-import { COUNT_BADGE_TEXT_COLORS } from "@/ui-kit/atoms/CountBadge/CountBadge.constants";
 
 import { ProjectPane } from "./ProjectPane";
 import { ProjectPanePom } from "./ProjectPane.pom";

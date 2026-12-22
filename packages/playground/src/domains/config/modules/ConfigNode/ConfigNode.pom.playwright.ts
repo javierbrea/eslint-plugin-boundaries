@@ -1,6 +1,7 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import type { ConfigEditorPom } from "@/domains/config/ui/atoms/ConfigEditor/ConfigEditor.pom.playwright";
 import { ConfigPanePom } from "@/domains/config/ui/molecules/ConfigPane/ConfigPane.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { CONFIG_NODE_TEST_ID } from "./ConfigNode.constants";
 

@@ -1,10 +1,10 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
 import { expect } from "@playwright/test";
 
 import type { ProjectPanePom } from "@/domains/project/modules/ProjectPane/ProjectPane.pom.playwright";
 import { ShellPom } from "@/domains/shell/modules/Shell/Shell.pom.playwright";
 import type { ShellTopBarPom } from "@/domains/shell/modules/ShellTopBar/ShellTopBar.pom.playwright";
 import { SHELL_LAYOUT_LABEL } from "@/domains/shell/ui/templates/ShellLayout/ShellLayout.constants";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { PLAYGROUND_TEST_ID } from "./Playground.constants";
 

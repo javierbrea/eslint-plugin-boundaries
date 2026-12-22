@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom";
-import { ConfirmDialogPom } from "@/ui-kit/atoms/ConfirmDialog/ConfirmDialog.pom";
+import { ConfirmDialogPom, Pom } from "@boundaries/ui-kit/testing";
 
 /** Page object of the dialog that asks before the sketch is replaced. It has no test id: it finds the element with the role `dialog` within its parent, as the confirmation dialog it is made of does. It is rendered in an overlay, outside the element that opened it, so build it without a parent, or with the `portal` option. */
 export class ReplaceSketchDialogPom extends Pom {

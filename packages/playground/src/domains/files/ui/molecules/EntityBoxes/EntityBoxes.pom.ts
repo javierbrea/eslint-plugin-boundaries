@@ -1,7 +1,10 @@
+import {
+  DISCLOSURE_TEST_ID,
+  DisclosurePom,
+  Pom,
+} from "@boundaries/ui-kit/testing";
+
 import { PropertyListPom } from "@/domains/files/ui/atoms/PropertyList/PropertyList.pom";
-import { Pom } from "@/shared/testing/pom";
-import { DISCLOSURE_TEST_ID } from "@/ui-kit/molecules/Disclosure/Disclosure.constants";
-import { DisclosurePom } from "@/ui-kit/molecules/Disclosure/Disclosure.pom";
 
 import { ENTITY_BOXES_TEST_ID } from "./EntityBoxes.constants";
 

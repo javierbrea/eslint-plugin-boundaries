@@ -6,12 +6,17 @@ import {
   jestConfig,
   reactConfig,
   reactHooksConfig,
+  createAliasMockConfig,
+  createBarrelConfig,
   createBrowserConfig,
+  createComponentFileConfig,
+  createComponentImportsConfig,
+  createComponentSpecConfig,
   createFixedWaitConfig,
 } from "../../support/eslint-config/index.js";
 
 // -----------------------------------------------------------------------------
-// Layers of src/. Domains organize the code by concept, then by layer; `shared` and `ui-kit` hold what no domain owns. The element types below are named after the layer, so the same type applies under `shared/` and under `domains/<domain>/`
+// Layers of src/. Domains organize the code by concept, then by layer; `shared` holds what no domain owns. The element types below are named after the layer, so the same type applies under `shared/` and under `domains/<domain>/`
 // -----------------------------------------------------------------------------
 
 // Presentational layers: they render, they never read the store
@@ -25,9 +30,6 @@ const UI_TYPES = [
   "ui-provider",
 ];
 
-// The same layers without any knowledge of a domain
-const UI_KIT_TYPES = UI_TYPES.map((type) => type.replace("ui-", "ui-kit-"));
-
 // Every element type
 const ELEMENT_TYPES = [
   "contract",
@@ -36,7 +38,6 @@ const ELEMENT_TYPES = [
   "module-hook",
   "module",
   ...UI_TYPES,
-  ...UI_KIT_TYPES,
   "testing",
   "app",
 ];
@@ -47,35 +48,14 @@ const REACT_TYPES = ELEMENT_TYPES.filter(
 );
 
 // What each layer may import, always through the entry of the element. Presentational layers climb one step at a time: an atom composes nothing, a molecule composes atoms, an organism composes molecules and organisms, a template composes them all
-const UI_ATOM_TARGETS = [
-  "ui-helper",
-  "ui-context",
-  "ui-kit-atom",
-  "ui-kit-context",
-  "ui-kit-helper",
-  "helper",
-  "contract",
-];
-const UI_MOLECULE_TARGETS = [...UI_ATOM_TARGETS, "ui-atom", "ui-kit-molecule"];
+const UI_ATOM_TARGETS = ["ui-helper", "ui-context", "helper", "contract"];
+const UI_MOLECULE_TARGETS = [...UI_ATOM_TARGETS, "ui-atom"];
 const UI_ORGANISM_TARGETS = [
   ...UI_MOLECULE_TARGETS,
   "ui-molecule",
   "ui-organism",
-  "ui-kit-organism",
 ];
-const UI_TEMPLATE_TARGETS = [
-  ...UI_ORGANISM_TARGETS,
-  "ui-template",
-  "ui-kit-template",
-];
-const UI_KIT_ATOM_TARGETS = ["ui-kit-context", "ui-kit-helper", "helper"];
-const UI_KIT_MOLECULE_TARGETS = [...UI_KIT_ATOM_TARGETS, "ui-kit-atom"];
-const UI_KIT_ORGANISM_TARGETS = [
-  ...UI_KIT_MOLECULE_TARGETS,
-  "ui-kit-molecule",
-  "ui-kit-organism",
-];
-const UI_KIT_TEMPLATE_TARGETS = [...UI_KIT_ORGANISM_TARGETS, "ui-kit-template"];
+const UI_TEMPLATE_TARGETS = [...UI_ORGANISM_TARGETS, "ui-template"];
 
 const LAYER_TARGETS = {
   // The host contract depends on nothing
@@ -87,41 +67,19 @@ const LAYER_TARGETS = {
   // Headless orchestration over data and helpers
   "module-hook": ["data", "helper", "module-hook", "contract"],
   // Connects data to ui, so it reaches every presentational layer
-  module: [
-    "data",
-    "module",
-    "module-hook",
-    "helper",
-    ...UI_TYPES,
-    ...UI_KIT_TYPES,
-    "contract",
-  ],
-  "ui-helper": ["ui-helper", "ui-kit-helper", "helper", "contract"],
-  "ui-context": [
-    "ui-context",
-    "ui-kit-context",
-    "ui-helper",
-    "ui-kit-helper",
-    "helper",
-    "contract",
-  ],
+  module: ["data", "module", "module-hook", "helper", ...UI_TYPES, "contract"],
+  "ui-helper": ["ui-helper", "helper", "contract"],
+  "ui-context": ["ui-context", "ui-helper", "helper", "contract"],
   "ui-atom": UI_ATOM_TARGETS,
   "ui-molecule": UI_MOLECULE_TARGETS,
   "ui-organism": UI_ORGANISM_TARGETS,
   "ui-template": UI_TEMPLATE_TARGETS,
   // Mounts a capability around its children, so it may use any presentational layer
-  "ui-provider": [...UI_TYPES, ...UI_KIT_TYPES, "helper", "contract"],
-  "ui-kit-helper": ["ui-kit-helper", "helper"],
-  "ui-kit-context": ["ui-kit-context", "ui-kit-helper", "helper"],
-  "ui-kit-atom": UI_KIT_ATOM_TARGETS,
-  "ui-kit-molecule": UI_KIT_MOLECULE_TARGETS,
-  "ui-kit-organism": UI_KIT_ORGANISM_TARGETS,
-  "ui-kit-template": UI_KIT_TEMPLATE_TARGETS,
-  "ui-kit-provider": [...UI_KIT_TYPES, "helper"],
+  "ui-provider": [...UI_TYPES, "helper", "contract"],
   // Test support that specs and page objects share
-  testing: ["testing", "helper", ...UI_KIT_TYPES, "contract"],
+  testing: ["testing", "helper", "contract"],
   // The Playground component, which assembles the shell
-  app: ["module", "data", ...UI_TYPES, ...UI_KIT_TYPES, "helper", "contract"],
+  app: ["module", "data", ...UI_TYPES, "helper", "contract"],
 };
 
 // -----------------------------------------------------------------------------
@@ -144,13 +102,6 @@ const domain = (type, folder) => ({
   partialMatch: false,
 });
 
-const uiKit = (type, folder) => ({
-  type,
-  pattern: `src/ui-kit/${folder}/*`,
-  capture: ["name"],
-  partialMatch: false,
-});
-
 // The layers that exist both in `shared/` and in every domain. Their folders do not overlap, so their order does not matter, except for the module hooks, which come before the modules because `modules/*` also matches the `hooks` folder
 const SHARED_AND_DOMAIN_LAYERS = [
   ["helper", "helpers"],
@@ -165,16 +116,6 @@ const SHARED_AND_DOMAIN_LAYERS = [
   ["ui-provider", "ui/providers"],
 ];
 
-const UI_KIT_LAYERS = [
-  ["ui-kit-helper", "helpers"],
-  ["ui-kit-context", "contexts"],
-  ["ui-kit-atom", "atoms"],
-  ["ui-kit-molecule", "molecules"],
-  ["ui-kit-organism", "organisms"],
-  ["ui-kit-template", "templates"],
-  ["ui-kit-provider", "providers"],
-];
-
 const ELEMENTS = [
   { type: "contract", pattern: "src/contract", partialMatch: false },
   { type: "app", pattern: "src/app", partialMatch: false },
@@ -185,7 +126,6 @@ const ELEMENTS = [
   // Only domains have modules, which connect their own data to ui
   domain("module", "modules"),
   shared("testing", "testing"),
-  ...UI_KIT_LAYERS.map(([type, folder]) => uiKit(type, folder)),
 ];
 
 const FILES = [
@@ -206,7 +146,7 @@ const FILES = [
   { pattern: "src/**/*.pom.ts", category: "pom" },
   { pattern: "src/**/*.mock.{ts,tsx}", category: "mock" },
   { pattern: "src/**/*.constants.ts", category: "constants" },
-  // The Playwright page objects and their base, every `*.playwright.ts` file, as the builds, the coverage and the wait guards take them. They run in Node.js, inside the Playwright runner, and form their own family beside the jsdom page objects
+  // The Playwright page objects, every `*.playwright.ts` file, as the builds, the coverage and the wait guards take them. They run in Node.js, inside the Playwright runner, and form their own family beside the jsdom page objects
   { pattern: "src/**/*.playwright.ts", category: "playwright" },
   // The third entry of the package, `@boundaries/playground/playwright`, which exports that family
   { pattern: "src/playwright.ts", category: "playwright-entry" },
@@ -245,14 +185,59 @@ const HELPER_IMPORTERS = Object.keys(LAYER_TARGETS).filter((type) =>
   LAYER_TARGETS[type].includes("helper")
 );
 
-// The Playwright page objects with their base, and the entry that exports them. Every dependency has a module with one of these three origins, so the selector matches any dependency, which the layer matrix of the element that holds the file would otherwise allow, such as React or a component
+// An entry of @boundaries/ui-kit, by its internal path, which is null for the main one. A selector with the source alone matches them all
+const uiKitEntry = (internalPath) => ({
+  module: { origin: "external", source: "@boundaries/ui-kit", internalPath },
+});
+
+const UI_KIT = uiKitEntry(null);
+const UI_KIT_TESTING = uiKitEntry("testing");
+const UI_KIT_PLAYWRIGHT = uiKitEntry("playwright");
+
+// The molecules of @boundaries/ui-kit. Add here each new molecule of packages/ui-kit/src/molecules, or the atoms of the playground can import it
+const UI_KIT_MOLECULES = ["CloseButton", "CopyButton", "Disclosure", "Note"];
+
+// Its providers. Add here each new provider of packages/ui-kit/src/providers, or every ui layer above ui-context can import it
+const UI_KIT_PROVIDERS = ["ThemeRoot"];
+
+// A component and the types named after it, such as NoteProps
+const withTypes = (component) => `${component}*`;
+
+// What the layers may not take from @boundaries/ui-kit. The package has one entry, so the limits that its own layers would set go by name
+const UI_KIT_LIMITS = [
+  {
+    types: ["ui-helper", "ui-context"],
+    // Any name but a constant, a function or a type of the tones, which are all that the helpers of the package export. A component and its types are left out without naming them, so a new one is denied from the start
+    specifiers: "!(+([A-Z_])|[a-z]*|?(State)Tone)",
+    message:
+      "A ui-helper or a ui-context takes from @boundaries/ui-kit only its constants, its functions and the types of its tones, never a component or its types. Render the component in ui/atoms or above, and let the helper return the facts it needs. A new type of a helper of the package is added to UI_KIT_LIMITS in eslint.config.mjs",
+  },
+  {
+    types: ["ui-atom"],
+    specifiers: UI_KIT_MOLECULES.map(withTypes),
+    message: `An atom composes no molecule, and these are molecules of @boundaries/ui-kit: ${UI_KIT_MOLECULES.join(", ")}. Move the component to ui/molecules, the sub-layer its imports put it in`,
+  },
+  {
+    types: UI_TYPES.filter((type) => type !== "ui-provider"),
+    specifiers: UI_KIT_PROVIDERS.map(withTypes),
+    message: `Only the app, a module or a ui-provider mounts a provider of @boundaries/ui-kit (${UI_KIT_PROVIDERS.join(", ")}). The other components render inside it`,
+  },
+];
+
+// The Playwright page objects, and the entry that exports them. Every dependency has a module with one of these three origins, so the selector matches any dependency, which the layer matrix of the element that holds the file would otherwise allow, such as React or a component
 const PLAYWRIGHT_CATEGORIES = ["playwright", "playwright-entry"];
 const PLAYWRIGHT_ANYTHING = {
   to: { module: { origin: ["local", "external", "core"] } },
 };
 
+// The modules that only Playwright files import: the test runner and the page objects of the ui-kit with the base of them all
+const PLAYWRIGHT_MODULES = [
+  externalModule("@playwright/test"),
+  UI_KIT_PLAYWRIGHT,
+];
+
 const ENGINE_MESSAGE =
-  "Only serveEvaluations, which runs in the worker, creates an engine: the page asks the evaluator of the store for evaluations, and takes from the engine only its types, with import type, and tokenizeConfig, so that @boundaries/* stay out of its chunk";
+  "Only serveEvaluations, which runs in the worker, creates an engine: the page asks the evaluator of the store for evaluations, and takes from the engine only its types, with import type, and tokenizeConfig, so that the packages that evaluate, such as @boundaries/analysis, stay out of its chunk";
 
 const POLICIES = [
   // An element may always import itself. Restrictions on test, page object and mock files come after and override this
@@ -282,7 +267,7 @@ const POLICIES = [
     allow: { to: { module: { origin: "external", source: "react" } } },
   },
   {
-    from: { element: { type: [...UI_TYPES, ...UI_KIT_TYPES] } },
+    from: { element: { type: UI_TYPES } },
     allow: {
       to: externalModule([
         "@mui/material",
@@ -291,9 +276,28 @@ const POLICIES = [
       ]),
     },
   },
+  // The theme and the components that no domain owns, for the layers that render or style. The limits of UI_KIT_LIMITS match the names of an import, and a namespace import, a dynamic import and `export *` have none and a re-export has only its new ones, so the package is imported by name. The entry for the tests is denied here, before the policy of the test code, which allows it
   {
-    from: { element: { type: "ui-kit-provider" } },
-    allow: { to: externalModule("@emotion/cache") },
+    disallow: { to: UI_KIT },
+    message:
+      "Only a module, a ui layer or the app imports @boundaries/ui-kit, and by name, with import { X } or import type { X }: never as a namespace, with import() or in a re-export",
+  },
+  {
+    from: { element: { type: ["module", ...UI_TYPES, "app"] } },
+    allow: {
+      to: UI_KIT,
+      dependency: { nodeKind: "import", specifiers: "*" },
+    },
+  },
+  ...UI_KIT_LIMITS.map(({ types, specifiers, message }) => ({
+    from: { element: { type: types } },
+    disallow: { to: UI_KIT, dependency: { specifiers } },
+    message,
+  })),
+  {
+    disallow: { to: UI_KIT_TESTING },
+    message:
+      "Only specs, page objects, mocks and shared/testing import @boundaries/ui-kit/testing. Production code imports @boundaries/ui-kit",
   },
   {
     from: elementNamed("project", ["ProjectTree", "ProjectTreeItem"]),
@@ -340,6 +344,13 @@ const POLICIES = [
       { element: { type: "testing" } },
     ],
     allow: { to: { module: { origin: "external" } } },
+  },
+  // Except a page object, which takes nothing from the main entry of the ui-kit, whatever the layer of its element may import
+  {
+    from: { file: { categories: "pom" } },
+    disallow: { to: UI_KIT },
+    message:
+      "A page object composes page objects, constants and the testing support, and takes those of the ui-kit from @boundaries/ui-kit/testing. It never imports @boundaries/ui-kit, which holds the components",
   },
 
   // Only the worker creates an engine, so that the evaluation packages load in the worker and never in the page, which asks the evaluator instead. A value of the engine is denied whatever the syntax that brings it (a dynamic import, a namespace import, a re-export), except a named import of `tokenizeConfig` alone, which loads none of them; its types are allowed. These policies come before the ones of test support, which override them, and reopen nothing that the matrix denies
@@ -389,35 +400,35 @@ const POLICIES = [
     message:
       "Only specs import a mock. Production code and page objects never do",
   },
-  // The Playwright family runs in Node.js, in the Playwright runner, and never in a host or in jsdom: only its own files import it, and only its own files import @playwright/test. Each of its files imports only @playwright/test, the family and constants files, so that the build of the entry holds no React, MUI or component
+  // The Playwright family runs in Node.js, in the Playwright runner, and never in a host or in jsdom: only its own files import it, and only its own files import @playwright/test and @boundaries/ui-kit/playwright. Each of its files imports only those two, the family and constants files, so that the build of the entry holds no React, MUI or component
   {
     disallow: { to: { file: { categories: PLAYWRIGHT_CATEGORIES } } },
     message:
-      "Only the Playwright page objects and the ./playwright entry import a Playwright page object or the Playwright base. Production code, specs, jsdom page objects and mocks never do",
+      "Only the Playwright page objects and the ./playwright entry import a Playwright page object. Production code, specs, jsdom page objects and mocks never do",
   },
   {
-    disallow: { to: externalModule("@playwright/test") },
+    disallow: { to: PLAYWRIGHT_MODULES },
     message:
-      "Only the Playwright page objects, the Playwright base and the ./playwright entry import @playwright/test: it runs in Node.js, in the Playwright runner",
+      "Only the Playwright page objects and the ./playwright entry import @playwright/test and @boundaries/ui-kit/playwright: they run in Node.js, in the Playwright runner",
   },
   {
     from: { file: { categories: PLAYWRIGHT_CATEGORIES } },
     disallow: PLAYWRIGHT_ANYTHING,
     message:
-      "A Playwright page object imports only @playwright/test, other Playwright page objects, the Playwright base and constants files. The ./playwright entry imports only the page objects and the base. They load no React, MUI or component",
+      "A Playwright page object imports only @playwright/test, @boundaries/ui-kit/playwright, other Playwright page objects and constants files. The ./playwright entry imports only the page objects and @boundaries/ui-kit/playwright. They load no React, MUI or component",
   },
   {
     from: { file: { categories: "playwright" } },
     allow: {
       to: [
-        externalModule("@playwright/test"),
+        ...PLAYWRIGHT_MODULES,
         { file: { categories: ["playwright", "constants"] } },
       ],
     },
   },
   {
     from: { file: { categories: "playwright-entry" } },
-    allow: { to: { file: { categories: "playwright" } } },
+    allow: { to: [UI_KIT_PLAYWRIGHT, { file: { categories: "playwright" } }] },
   },
   {
     disallow: { to: { file: { categories: "worker-entry" } } },
@@ -470,13 +481,10 @@ const POLICIES = [
 
   // Domains organize the code, they do not isolate it, except for these three limits. They come last, so that no allowance above reopens them
   {
-    from: [
-      { element: { captured: { scope: "shared" } } },
-      { element: { type: UI_KIT_TYPES } },
-    ],
+    from: { element: { captured: { scope: "shared" } } },
     disallow: { to: { element: { captured: { domain: "*" } } } },
     message:
-      "shared and ui-kit never depend on a domain: they know no concept of the playground",
+      "shared never depends on a domain: it knows no concept of the playground",
   },
   {
     from: { element: { captured: { domain: "!shell" } } },
@@ -510,33 +518,8 @@ const POLICIES = [
 ];
 
 // -----------------------------------------------------------------------------
-// Syntax guards. Flat config replaces the options of a rule for the files that a later block matches, so each guard has its own block and the shared options come from one constant
+// Syntax guards. The ones that every package of components shares come from support/eslint-config; what follows is what only the playground has
 // -----------------------------------------------------------------------------
-
-// The host owns the page, so the playground never imports from one
-const HOST_IMPORT_PATTERN = {
-  group: [
-    "@docusaurus/*",
-    "@theme/*",
-    "@theme-original/*",
-    "@theme-init/*",
-    "@generated/*",
-    "@site/*",
-    "infima",
-    "infima/*",
-  ],
-  message:
-    "The playground is host-agnostic: it receives what it needs through its props.",
-};
-
-// An import of another folder goes through the "@/" alias, which names the element, so a move updates one path
-const PARENT_IMPORT_PATTERN = {
-  group: ["..", "../*"],
-  message:
-    'Import another folder through the "@/" alias. A file of the same folder is imported as "./name".',
-};
-
-const SHARED_IMPORT_PATTERNS = [HOST_IMPORT_PATTERN, PARENT_IMPORT_PATTERN];
 
 // The harness stands in for a host: it takes the playground from "../src" and what a host provides, such as the tokens and the fonts, from workspace packages, never from a file of another package
 const HARNESS_IMPORT_PATTERN = {
@@ -547,7 +530,7 @@ const HARNESS_IMPORT_PATTERN = {
 
 // Specs of components, which go through page objects. The specs of code that renders no component drive probe components, or none, so they query the DOM as they need
 const COMPONENT_SPECS = {
-  files: ["src/{app,ui-kit,shared,domains}/**/*.spec.{ts,tsx}"],
+  files: ["src/{app,shared,domains}/**/*.spec.{ts,tsx}"],
   ignores: [
     "**/helpers/**",
     "**/data/**",
@@ -557,10 +540,7 @@ const COMPONENT_SPECS = {
   ],
 };
 
-const PAGE_OBJECT_MESSAGE =
-  "Query and act through the page object of the component.";
-
-// The Playwright page objects, their base and the entry that exports them
+// The Playwright page objects and the entry that exports them
 const PLAYWRIGHT_FILES = ["src/playwright.ts", "src/**/*.playwright.ts"];
 
 export default [
@@ -586,20 +566,10 @@ export default [
   createBrowserConfig(
     "The playground runs only in browsers; the host passes what it needs through the contract."
   ),
-  // The rule resolves a mocked module only as a relative path or a package, so it cannot follow the "@/" alias that jest.config.cjs maps
-  {
-    files: ["src/**/*.spec.{ts,tsx}"],
-    rules: {
-      "jest/valid-mock-module-path": "off",
-    },
-  },
+  // A spec mocks a module by its "@/" path
+  createAliasMockConfig(["src/**/*.spec.{ts,tsx}"]),
   // Every file keeps the host out and imports other folders through the alias
-  {
-    files: ["src/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": ["error", { patterns: SHARED_IMPORT_PATTERNS }],
-    },
-  },
+  createComponentImportsConfig(["src/**/*.{ts,tsx}"]),
   // The harness reaches no other package by a relative path
   {
     files: ["dev/**/*.{ts,tsx}"],
@@ -610,76 +580,12 @@ export default [
       ],
     },
   },
-  // The specs of components also leave the queries and the events to the page object
-  {
-    ...COMPONENT_SPECS,
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: SHARED_IMPORT_PATTERNS,
-          paths: ["@testing-library/react", "@testing-library/dom"].map(
-            (name) => ({
-              name,
-              importNames: ["screen", "within", "fireEvent"],
-              message: PAGE_OBJECT_MESSAGE,
-            })
-          ),
-        },
-      ],
-    },
-  },
-  // A component file exports its component and nothing else: the props type and the constants live in sibling files, so that the component can be imported without them
-  {
-    files: ["src/{app,ui-kit,shared,domains}/**/[A-Z]*.tsx"],
-    ignores: ["**/*.spec.tsx", "**/*.mock.tsx"],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        ...[
-          "ExportNamedDeclaration ~ ExportNamedDeclaration",
-          "ExportDefaultDeclaration",
-          "ExportAllDeclaration",
-          "ExportNamedDeclaration[exportKind='type']",
-          "ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > Identifier.id[name!=/^[A-Z]/]",
-          "ExportNamedDeclaration > FunctionDeclaration > Identifier.id[name!=/^[A-Z]/]",
-          "ExportNamedDeclaration > ClassDeclaration > Identifier.id[name!=/^[A-Z]/]",
-          "ExportNamedDeclaration > ExportSpecifier[exported.name!=/^[A-Z]/]",
-        ].map((selector) => ({
-          selector,
-          message:
-            "A component file exports only its component, named as the file. Props types go to <Name>.types.ts, constants to <Name>.constants.ts, and other components to their own element.",
-        })),
-      ],
-    },
-  },
-  // A barrel only re-exports the public API of its element: no logic, no `export *`, no import
-  {
-    files: ["src/{app,ui-kit,shared,domains}/**/index.ts"],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "Program > :not(ExportNamedDeclaration[source])",
-          message:
-            'A barrel only re-exports named bindings of its element: export { X } from "./X". No logic, no `export *`.',
-        },
-      ],
-    },
-  },
-  // The specs of components never query the DOM themselves
-  {
-    ...COMPONENT_SPECS,
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        ...[
-          "VariableDeclarator[init.callee.name=/^render(InRoot|InSession)?$/] > ObjectPattern > Property[key.name=/^(container|(get|query|find)(All)?By.*)$/]",
-          "CallExpression[callee.object.name='document'][callee.property.name=/^querySelector/]",
-        ].map((selector) => ({ selector, message: PAGE_OBJECT_MESSAGE })),
-      ],
-    },
-  },
+  // The specs of components also leave the queries and the events to the page object. It replaces the import limits above in these files, so it comes after them
+  createComponentSpecConfig(COMPONENT_SPECS, ["InSession"]),
+  // A component file exports its component and nothing else
+  createComponentFileConfig(["src/{app,shared,domains}/**/[A-Z]*.tsx"]),
+  // A barrel only re-exports the public API of its element
+  createBarrelConfig(["src/{app,shared,domains}/**/index.ts"]),
   // The Playwright files never wait with a fixed wait, on a selector or on the network
   createFixedWaitConfig(PLAYWRIGHT_FILES),
   // The package's own layering, enforced with the workspace eslint-plugin-boundaries
@@ -693,7 +599,7 @@ export default [
       "boundaries/files": FILES,
       // The workspace packages resolve to their folders outside node_modules, so checkUnknownLocals would report them as unknown local files
       "boundaries/flag-as-external": {
-        customSourcePatterns: ["@boundaries/*"],
+        customSourcePatterns: ["@boundaries/**"],
       },
     },
     rules: {

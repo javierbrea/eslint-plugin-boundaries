@@ -5,7 +5,7 @@
  *
  * Usage: `node scripts/check-changelogs.js <base> <head> <released>`, for example `node scripts/check-changelogs.js origin/release HEAD origin/master`. It checks the changes from the merge base of `<base>` and `<head>` to `<head>`, and `<released>` is the branch that holds the released versions.
  *
- * Each changelog covers the files of its package, and two of them cover more: the `eslint-plugin` changelog covers the root `README.md`, which the build of the plugin copies into the package, and the `website` changelog covers the `playground` and `design-tokens` packages, which the website deploys. Of those files, the ones that are never published nor deployed, such as tests or the configuration of a tool that doesn't build the package, need no entry. A `package.json` needs one only when something other than its `devDependencies` or the scripts that its `build` script doesn't run changes, and a `project.json` only when its `build` target changes, comments aside.
+ * Each changelog covers the files of its package, and two of them cover more: the `eslint-plugin` changelog covers the root `README.md`, which the build of the plugin copies into the package, and the `website` changelog covers the `playground`, `ui-kit` and `design-tokens` packages, which the website deploys. Of those files, the ones that are never published nor deployed, such as tests or the configuration of a tool that doesn't build the package, need no entry. A `package.json` needs one only when something other than its `devDependencies` or the scripts that its `build` script doesn't run changes, and a `project.json` only when its `build` target changes, comments aside.
  *
  * A changelog has an entry when the part above its first released version, which is the first version that the changelog of `<released>` also has, gains a line that it didn't have. That counts an entry added or edited under `## [Unreleased]` or under a version that is not released yet, and the heading that a release adds above the entries it releases, but not an edit of a released version, nor removing or moving entries. Blank lines and trailing spaces are ignored.
  *
@@ -48,6 +48,7 @@ const CHANGELOGS = [
     paths: [
       "packages/website/",
       "packages/playground/",
+      "packages/ui-kit/",
       "packages/design-tokens/",
     ],
   },
@@ -62,6 +63,7 @@ const UNPUBLISHED_FILES = [
   "**/.gitignore",
   "packages/website/README.md",
   "packages/playground/README.md",
+  "packages/ui-kit/README.md",
   "packages/design-tokens/README.md",
   // Tests, their snapshots, mocks and Playwright page objects
   "**/*.spec.*",
@@ -72,10 +74,13 @@ const UNPUBLISHED_FILES = [
   "**/*.pom.ts",
   "**/*.playwright.ts",
   "packages/playground/src/playwright.ts",
+  "packages/ui-kit/src/playwright.ts",
   "packages/website/src/playwright.ts",
   "**/tsup.playwright.config.js",
-  // The support that the specs and the page objects of the playground share, which its production code never imports (`packages/playground/eslint.config.mjs`)
+  // The support that the specs and the page objects of the playground and of the ui-kit share, and the entry of the ui-kit that exports it with its page objects, which production code never imports (the `eslint.config.mjs` of each package)
   "packages/playground/src/shared/testing/**",
+  "packages/ui-kit/src/testing.ts",
+  "packages/ui-kit/src/testing/**",
   // The configuration of the tools that don't build the packages. Babel only transforms the tests
   "**/eslint.config.*",
   "**/eslint-local-rules.js",

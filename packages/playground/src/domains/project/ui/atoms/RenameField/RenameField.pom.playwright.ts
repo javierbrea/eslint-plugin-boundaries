@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
 import type { Locator } from "@playwright/test";
-
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 /** Page object of the tooltip that says why a name is refused, a part of the field, exported only as a type. No browser spec reaches it: it exists because the jsdom page object exports a class of this name, which `check:pom-parity` requires of this file too. */
 class RefusalPom extends Pom {

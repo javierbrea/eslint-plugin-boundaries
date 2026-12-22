@@ -1,8 +1,9 @@
+import type { StateTone, Tone } from "@boundaries/ui-kit";
+
 import type { ProblemLevel } from "@/domains/evaluation/helpers/engine";
 import type { VerdictIcon } from "@/domains/evaluation/ui/helpers/verdictText";
 import type { DependencyDetailContent } from "@/domains/problems/ui/helpers/dependencyDetail";
 import type { Target } from "@/domains/session/helpers/focus";
-import type { StateTone, Tone } from "@/ui-kit/helpers/tone";
 
 /** A tab of the problems panel: one level of what is in focus. */
 export type ProblemsTab<Id extends string = string> = {

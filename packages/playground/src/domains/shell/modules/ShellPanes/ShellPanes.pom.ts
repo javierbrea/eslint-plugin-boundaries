@@ -1,8 +1,9 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import { ProblemsPanePom } from "@/domains/problems/modules/ProblemsPane/ProblemsPane.pom";
 import { ProjectPanePom } from "@/domains/project/modules/ProjectPane/ProjectPane.pom";
 import { InspectorPanePom } from "@/domains/shell/modules/InspectorPane/InspectorPane.pom";
 import { NodePanePom } from "@/domains/shell/modules/NodePane/NodePane.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { SHELL_PANES_TEST_ID } from "./ShellPanes.constants";
 

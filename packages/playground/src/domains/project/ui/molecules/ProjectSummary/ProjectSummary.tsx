@@ -1,11 +1,10 @@
+import { STATE_TEXT, SectionTitle, getCountTone } from "@boundaries/ui-kit";
+import type { Tone } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
 import { countVerdicts } from "@/domains/evaluation/helpers/verdictCounts";
 import { VerdictCount } from "@/domains/evaluation/ui/atoms/VerdictCount";
-import { SectionTitle } from "@/ui-kit/atoms/SectionTitle";
-import { STATE_TEXT, getCountTone } from "@/ui-kit/helpers/tone";
-import type { Tone } from "@/ui-kit/helpers/tone";
 
 import {
   PROJECT_SUMMARY_TEST_ID,

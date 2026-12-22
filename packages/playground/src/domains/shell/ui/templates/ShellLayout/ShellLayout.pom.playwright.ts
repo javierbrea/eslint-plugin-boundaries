@@ -1,4 +1,4 @@
-import { Pom } from "@/shared/testing/pom/pom.playwright";
+import { Pom } from "@boundaries/ui-kit/playwright";
 
 import { SHELL_LAYOUT_TEST_ID } from "./ShellLayout.constants";
 

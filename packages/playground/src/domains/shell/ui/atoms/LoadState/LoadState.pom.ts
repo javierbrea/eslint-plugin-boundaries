@@ -1,8 +1,7 @@
+import { IconPom, Pom } from "@boundaries/ui-kit/testing";
 import { fireEvent, within } from "@testing-library/react";
 
 import { SHELL_TEST_ID } from "@/domains/shell/modules/Shell/Shell.constants";
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
 
 import { LOAD_STATE_RESET_LABEL } from "./LoadState.constants";
 

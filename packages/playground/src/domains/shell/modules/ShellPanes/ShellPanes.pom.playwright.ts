@@ -1,8 +1,9 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { ProblemsPanePom } from "@/domains/problems/modules/ProblemsPane/ProblemsPane.pom.playwright";
 import { ProjectPanePom } from "@/domains/project/modules/ProjectPane/ProjectPane.pom.playwright";
 import { InspectorPanePom } from "@/domains/shell/modules/InspectorPane/InspectorPane.pom.playwright";
 import { NodePanePom } from "@/domains/shell/modules/NodePane/NodePane.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { SHELL_PANES_TEST_ID } from "./ShellPanes.constants";
 

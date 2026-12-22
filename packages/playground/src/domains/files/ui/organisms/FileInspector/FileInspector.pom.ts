@@ -1,13 +1,16 @@
+import {
+  DISCLOSURE_TEST_ID,
+  DisclosurePom,
+  NotePom,
+  Pom,
+} from "@boundaries/ui-kit/testing";
+
 import { InspectorRowsPom } from "@/domains/files/ui/atoms/InspectorRows/InspectorRows.pom";
 import { PropertyListPom } from "@/domains/files/ui/atoms/PropertyList/PropertyList.pom";
 import { DEPENDENCY_SUMMARY_TEST_ID } from "@/domains/files/ui/molecules/DependencySummary/DependencySummary.constants";
 import { DependencySummaryPom } from "@/domains/files/ui/molecules/DependencySummary/DependencySummary.pom";
 import { ENTITY_BOXES_TEST_ID } from "@/domains/files/ui/molecules/EntityBoxes/EntityBoxes.constants";
 import { EntityBoxesPom } from "@/domains/files/ui/molecules/EntityBoxes/EntityBoxes.pom";
-import { Pom } from "@/shared/testing/pom";
-import { DISCLOSURE_TEST_ID } from "@/ui-kit/molecules/Disclosure/Disclosure.constants";
-import { DisclosurePom } from "@/ui-kit/molecules/Disclosure/Disclosure.pom";
-import { NotePom } from "@/ui-kit/molecules/Note/Note.pom";
 
 import { FILE_INSPECTOR_TEST_ID } from "./FileInspector.constants";
 import type { FileInspectorPartSpacing } from "./FileInspector.types";

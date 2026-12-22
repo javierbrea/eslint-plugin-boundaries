@@ -1,4 +1,5 @@
 // cspell:ignore patern dissallow -- deliberate typos, the mistakes of the config that the tests report
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { act } from "@testing-library/react";
 
 import type { Sketch } from "@/contract";
@@ -16,7 +17,6 @@ import {
 import type { SessionRender } from "@/domains/session/data/store/store.mock";
 import type { PolicyHighlight } from "@/domains/session/helpers/focus";
 import { holdInlineWorkers } from "@/shared/testing/inlineWorker";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
 
 import { ProblemsPane } from "./ProblemsPane";
 import { ProblemsPanePom } from "./ProblemsPane.pom";

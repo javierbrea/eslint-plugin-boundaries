@@ -1,7 +1,6 @@
+import { Note } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
-
-import { Note } from "@/ui-kit/molecules/Note";
 
 import { PROBLEM_NOTE_TEST_ID } from "./ProblemNote.constants";
 import type { ProblemNoteProps } from "./ProblemNote.types";

@@ -1,10 +1,9 @@
+import { STATE_TEXT, TONE_COLORS, VISUALLY_HIDDEN } from "@boundaries/ui-kit";
+import type { StateTone } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
 import { formatCount } from "@/shared/helpers/formatCount";
-import { VISUALLY_HIDDEN } from "@/ui-kit/helpers/theme";
-import { STATE_TEXT, TONE_COLORS } from "@/ui-kit/helpers/tone";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 import { TOP_BAR_TEST_ID } from "./TopBar.constants";
 import type { TopBarProps } from "./TopBar.types";

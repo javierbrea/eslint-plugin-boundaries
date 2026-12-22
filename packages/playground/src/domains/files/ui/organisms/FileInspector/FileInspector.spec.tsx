@@ -1,3 +1,5 @@
+import { renderInRoot } from "@boundaries/ui-kit/testing";
+
 import type { Sketch } from "@/contract";
 import { alignEvaluation } from "@/domains/evaluation/helpers/alignEvaluation";
 import { createEngine } from "@/domains/evaluation/helpers/engine";
@@ -12,7 +14,6 @@ import type {
   InspectorChoices,
   InspectorPlace,
 } from "@/domains/files/ui/helpers/inspectorPlaces";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
 
 import { FileInspector } from "./FileInspector";
 import { FileInspectorPom } from "./FileInspector.pom";

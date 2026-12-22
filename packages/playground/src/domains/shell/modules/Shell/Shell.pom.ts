@@ -1,3 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import type { ProblemsPanePom } from "@/domains/problems/modules/ProblemsPane/ProblemsPane.pom";
 import type { ProjectPanePom } from "@/domains/project/modules/ProjectPane/ProjectPane.pom";
 import type { InspectorPanePom } from "@/domains/shell/modules/InspectorPane/InspectorPane.pom";
@@ -5,7 +7,6 @@ import type { NodePanePom } from "@/domains/shell/modules/NodePane/NodePane.pom"
 import { ShellPanesPom } from "@/domains/shell/modules/ShellPanes/ShellPanes.pom";
 import { ShellTopBarPom } from "@/domains/shell/modules/ShellTopBar/ShellTopBar.pom";
 import { ShellLayoutPom } from "@/domains/shell/ui/templates/ShellLayout/ShellLayout.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { SHELL_TEST_ID } from "./Shell.constants";
 

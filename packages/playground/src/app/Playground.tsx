@@ -1,3 +1,4 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
 import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -10,7 +11,6 @@ import { useSourceSketch } from "@/domains/session/data/sourceSketch";
 import { Shell } from "@/domains/shell/modules/Shell";
 import { LoadState } from "@/domains/shell/ui/atoms/LoadState";
 import { ReplaceSketchDialog } from "@/domains/shell/ui/atoms/ReplaceSketchDialog";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { PLAYGROUND_TEST_ID } from "./Playground.constants";
 import type {

@@ -1,9 +1,7 @@
+import { IconPom, OWN_CLASS, Pom, getStyle } from "@boundaries/ui-kit/testing";
 import { act, fireEvent, waitFor } from "@testing-library/react";
 
 import { StatementPom } from "@/domains/files/ui/atoms/Statement/Statement.pom";
-import { OWN_CLASS, getStyle } from "@/shared/testing/emittedStyle";
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
 
 import {
   DELETE_ACTION_LABEL,

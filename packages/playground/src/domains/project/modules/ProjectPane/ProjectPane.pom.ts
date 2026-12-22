@@ -1,3 +1,4 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { waitFor } from "@testing-library/react";
 
 import { ProjectTextPom } from "@/domains/project/modules/ProjectText/ProjectText.pom";
@@ -7,7 +8,6 @@ import { ProjectFootPom } from "@/domains/project/ui/molecules/ProjectFoot/Proje
 import type { ProjectTreeItemPom } from "@/domains/project/ui/molecules/ProjectTreeItem/ProjectTreeItem.pom";
 import { ProjectTreePom } from "@/domains/project/ui/organisms/ProjectTree/ProjectTree.pom";
 import { ProjectPaneLayoutPom } from "@/domains/project/ui/templates/ProjectPaneLayout/ProjectPaneLayout.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { PROJECT_PANE_TEST_ID } from "./ProjectPane.constants";
 

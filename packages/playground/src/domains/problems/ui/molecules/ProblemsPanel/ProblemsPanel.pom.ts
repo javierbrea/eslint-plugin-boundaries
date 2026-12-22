@@ -1,10 +1,12 @@
+import {
+  CountBadgePom,
+  IconPom,
+  OWN_CLASS,
+  PaneHeadPom,
+  Pom,
+  getStyle,
+} from "@boundaries/ui-kit/testing";
 import { fireEvent, within } from "@testing-library/react";
-
-import { OWN_CLASS, getStyle } from "@/shared/testing/emittedStyle";
-import { Pom } from "@/shared/testing/pom";
-import { CountBadgePom } from "@/ui-kit/atoms/CountBadge/CountBadge.pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
-import { PaneHeadPom } from "@/ui-kit/atoms/PaneHead/PaneHead.pom";
 
 import {
   COLLAPSE_PROBLEMS_LABEL,

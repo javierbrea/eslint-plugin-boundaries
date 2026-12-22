@@ -1,11 +1,10 @@
+import { Icon } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { styled } from "@mui/material/styles";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
-
-import { Icon } from "@/ui-kit/atoms/Icon";
 
 import {
   EXAMPLE_BUTTON_LABEL,

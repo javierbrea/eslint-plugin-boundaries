@@ -1,11 +1,14 @@
+import {
+  CountBadgePom,
+  IconPom,
+  OWN_CLASS,
+  Pom,
+  getStyle,
+} from "@boundaries/ui-kit/testing";
 import { act, fireEvent } from "@testing-library/react";
 
 import { RENAME_FIELD_LABEL } from "@/domains/project/ui/atoms/RenameField/RenameField.constants";
 import { RenameFieldPom } from "@/domains/project/ui/atoms/RenameField/RenameField.pom";
-import { OWN_CLASS, getStyle } from "@/shared/testing/emittedStyle";
-import { Pom } from "@/shared/testing/pom";
-import { CountBadgePom } from "@/ui-kit/atoms/CountBadge/CountBadge.pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
 
 import {
   CONFIG_GLYPH,

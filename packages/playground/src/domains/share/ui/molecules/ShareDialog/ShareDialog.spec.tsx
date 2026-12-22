@@ -1,8 +1,8 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { act, render, waitFor } from "@testing-library/react";
 
 import type { ShareNotice } from "@/domains/share/helpers/shareOutcome";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { ShareDialog } from "./ShareDialog";
 import { ShareDialogPom } from "./ShareDialog.pom";

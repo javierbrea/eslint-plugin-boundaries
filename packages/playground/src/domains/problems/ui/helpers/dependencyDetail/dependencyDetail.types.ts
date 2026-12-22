@@ -1,8 +1,9 @@
+import type { StateTone } from "@boundaries/ui-kit";
+
 import type { ConfigToken } from "@/domains/evaluation/helpers/engine";
 import type { VerdictIcon } from "@/domains/evaluation/ui/helpers/verdictText";
 import type { DependencyLocation } from "@/domains/problems/ui/helpers/dependencyLocation";
 import type { Target } from "@/domains/session/helpers/focus";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 /** The verdict line of the dependency tab: the icon, the color and the words of what the engine says. */
 export type VerdictLineContent = {

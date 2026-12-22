@@ -1,13 +1,15 @@
+import { FOCUS_RING, HOVER_BACKGROUND } from "@boundaries/ui-kit";
+import type { CountBadge } from "@boundaries/ui-kit";
+import {
+  COUNT_BADGE_TEXT_COLORS,
+  ICON_PATHS,
+  renderInRoot,
+} from "@boundaries/ui-kit/testing";
 import { render } from "@testing-library/react";
 
 import type { Sketch } from "@/contract";
 import type { ProblemCounts } from "@/domains/problems/helpers/problemSelectors";
 import type { getProjectItems } from "@/domains/project/ui/helpers/projectItems";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
-import type { CountBadge } from "@/ui-kit/atoms/CountBadge";
-import { COUNT_BADGE_TEXT_COLORS } from "@/ui-kit/atoms/CountBadge/CountBadge.constants";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { FOCUS_RING, HOVER_BACKGROUND } from "@/ui-kit/helpers/theme";
 
 import { ProjectTree } from "./ProjectTree";
 import { ProjectTreePom } from "./ProjectTree.pom";
@@ -517,7 +519,7 @@ describe("ProjectTree", () => {
       // An item that has a problem draws one badge each time it renders, which is the only trace of a render that a test can count
       badge = jest.spyOn(
         jest.requireActual<{ CountBadge: typeof CountBadge }>(
-          "@/ui-kit/atoms/CountBadge/CountBadge"
+          "@boundaries/ui-kit"
         ),
         "CountBadge"
       );

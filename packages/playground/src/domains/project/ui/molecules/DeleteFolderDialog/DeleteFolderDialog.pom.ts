@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom";
-import { ConfirmDialogPom } from "@/ui-kit/atoms/ConfirmDialog/ConfirmDialog.pom";
+import { ConfirmDialogPom, Pom } from "@boundaries/ui-kit/testing";
 
 import {
   DELETE_FOLDER_DIALOG_CANCEL_LABEL,

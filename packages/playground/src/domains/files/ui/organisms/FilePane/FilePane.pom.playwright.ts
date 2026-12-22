@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom/pom.playwright";
-import { PaneHeadPom } from "@/ui-kit/atoms/PaneHead/PaneHead.pom.playwright";
+import { PaneHeadPom, Pom } from "@boundaries/ui-kit/playwright";
 
 import { FILE_PANE_TEST_ID } from "./FilePane.constants";
 

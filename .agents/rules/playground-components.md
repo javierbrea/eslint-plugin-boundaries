@@ -2,11 +2,13 @@
 paths:
   - "packages/playground/src/**/*.ts"
   - "packages/playground/src/**/*.tsx"
+  - "packages/ui-kit/src/**/*.ts"
+  - "packages/ui-kit/src/**/*.tsx"
 ---
 
-# Playground elements and components
+# Elements and components of the playground and the ui-kit
 
-How the files of `packages/playground/src` are organized and written. The layers, the domains and where a new element goes are in `packages/playground/AGENTS.md` ("Layering"). The import policy and the syntax guards are enforced by `packages/playground/eslint.config.mjs`, which is the ground truth over this file. Specs, page objects, mocks and test support are in `.agents/rules/playground-testing.md`.
+How the files of `packages/playground/src` and `packages/ui-kit/src` are organized and written. The layers, the domains and where a new element goes are in the `AGENTS.md` of each package ("Layering"). The import policy and the syntax guards are enforced by the `eslint.config.mjs` of each one, which is the ground truth over this file. Specs, page objects, mocks and test support are in `.agents/rules/playground-testing.md`.
 
 ## Files of an element
 
@@ -26,12 +28,12 @@ How the files of `packages/playground/src` are organized and written. The layers
   - A component that would render a fragment of several elements wraps them in a private `styled("div")({ display: "contents" })` root that carries the test id, so its parent's layout still places the children.
   - A component whose root is one of its children, next to children that render in a portal (a module that renders a layout and a dialog), puts the test id on that child and needs no wrapper.
   - A component that renders no element of its own, such as a module that returns one of several panes (`NodePane`), has no test id: its page object finds the root of whichever pane is rendered.
-- A component sits in the sub-layer its imports put it in. An atom composes no `ui` component (it may use `ui-kit` atoms), a molecule composes atoms, an organism composes molecules or organisms, and a template arranges slots (`children`, `ReactNode` props) into a layout. A lint error is fixed by moving the component to the sub-layer its imports put it in, never by importing differently to stay put.
-- A module never imports `@mui/*`, never styles and never writes user-facing text: it reads the store through data hooks and module-hooks, and renders `ui` and `ui-kit` components with props and callbacks. A pane that reads the store stays `memo(...)`.
+- A component sits in the sub-layer its imports put it in. An atom composes no component of its package (a `ui` atom may use the atoms of `@boundaries/ui-kit`), a molecule composes atoms, an organism composes molecules or organisms, and a template arranges slots (`children`, `ReactNode` props) into a layout. A lint error is fixed by moving the component to the sub-layer its imports put it in, never by importing differently to stay put.
+- A module never imports `@mui/*`, never styles and never writes user-facing text: it reads the store through data hooks and module-hooks, and renders `ui` components and those of `@boundaries/ui-kit` with props and callbacks. A pane that reads the store stays `memo(...)`.
 - A `ui` component never imports `data`, not even a type. A vocabulary that `data` and `ui` must agree on (`Focus`, `Target`, `ProblemsTabId`) lives in the `helpers/` of its domain.
 - Helpers, data and module-hooks return facts (counts, levels, booleans, paths). `ui/helpers` turn facts into tones, icons and display text.
-- A component that names no playground concept belongs to `ui-kit`. A component that needs the store is a module.
-- Styling follows `packages/playground/AGENTS.md` ("Stack"): theme tokens, `theme.typography.<variant>`, and `FOCUS_RING` and `HOVER_BACKGROUND` from the theme.
+- A component that names no playground concept belongs to `packages/ui-kit`. A component that needs the store is a module.
+- Styling follows `packages/ui-kit/AGENTS.md` ("Theme"): theme tokens, `theme.typography.<variant>`, and `FOCUS_RING` and `HOVER_BACKGROUND` from the theme.
 
 ## Imports
 

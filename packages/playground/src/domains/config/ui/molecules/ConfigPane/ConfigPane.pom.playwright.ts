@@ -1,5 +1,6 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { ConfigEditorPom } from "@/domains/config/ui/atoms/ConfigEditor/ConfigEditor.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { CONFIG_PANE_TEST_ID } from "./ConfigPane.constants";
 

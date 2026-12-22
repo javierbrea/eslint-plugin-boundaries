@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom";
-import { NotePom } from "@/ui-kit/molecules/Note/Note.pom";
+import { NotePom, Pom } from "@boundaries/ui-kit/testing";
 
 import { PROBLEM_NOTE_TEST_ID } from "./ProblemNote.constants";
 
