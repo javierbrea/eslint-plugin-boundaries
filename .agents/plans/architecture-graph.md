@@ -1,6 +1,6 @@
 # Architecture graph plan
 
-**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704, so phase 6 is the next one of the graph: its look was agreed on 2026-12-22 over `mockup/graph/`, and its design is in its file. Phases 4 and 10 can start at any time, both into `release`. The others wait for their blockers.
+**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704. Phase 6 is implemented and its pull request is open, so phase 7 is the next one of the graph once it merges. Phases 4 and 10 can start at any time, both into `release`. Phase 8 waits for phases 4 and 6, and phase 9 for the views and the website.
 
 ## Where it lives
 
@@ -12,7 +12,6 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | --- | --- |
 | `architecture-graph/00-shared.md` | Working on any phase: the design of the graph, its acceptance and what the mockups are |
 | `architecture-graph/04-playground-emits-evaluation.md` | Working on phase 4, #688 |
-| `architecture-graph/06-graph-map.md` | Working on phase 6, #691 |
 | `architecture-graph/07-graph-views.md` | Working on phase 7, #692 |
 | `architecture-graph/08-website-graph.md` | Working on phase 8, #693 |
 | `architecture-graph/09-docs-and-closing.md` | Working on phase 9, #694 |
@@ -20,7 +19,7 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | `architecture-graph/engine-cut.md` | Working on phase 4: what the playground emits, and whether a real project fits the input of `@boundaries/analysis` |
 | `architecture-graph/library-research.md` | Choosing or using the library of the Map: what was measured of Cytoscape.js, React Flow and Sigma |
 | `architecture-graph/browser-cost.md` | Sizing anything by the size of a project: what the evaluation, its reply and the aggregation cost in a browser |
-| `architecture-graph/mockup/` | Looking at or changing the mockups: `graph/`, the frame and the Map as agreed for phase 6; `index.html`, the four views with Cytoscape.js and Sigma, and `react-flow/`, the first Map with React Flow and ELK, which both read `data.json` |
+| `architecture-graph/mockup/` | Working on phase 7: `index.html`, the four views as the maintainer saw them on 2026-11-20, and the `data.json` it reads |
 | `architecture-graph/spike/` | Reading a real project again, or measuring it: the two scripts that produced the data of the mockup, `graph-libraries/`, the benchmarks of `library-research.md`, and `browser-cost/`, the scripts of `browser-cost.md` |
 
 ## Phases

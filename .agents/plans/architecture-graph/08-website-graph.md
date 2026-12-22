@@ -8,7 +8,7 @@ The playground page of the website, `/playground/`, has a row of tabs above the 
 
 - Issue #693, a sub-issue of #685, closed by the release pull request into `master`.
 - Branch `feat/693/website-graph`, from `feat/architecture-graph`. Pull request into `feat/architecture-graph`, titled `feat(website): add the architecture graph to the playground page`.
-- Changelog: one `feat(#685)` entry under `## [Unreleased]` of `packages/website/CHANGELOG.md`, which covers the private packages that the website deploys. It describes the graph as a visitor gets it, in one or two sentences, as the `feat(#539)` entry of the playground does. It is the only entry of the feature in that changelog: phases 6 and 7 wrote none.
+- Changelog: one `feat(#685)` entry under `## [Unreleased]` of `packages/website/CHANGELOG.md`, which covers the private packages that the website deploys. It describes the graph as a visitor gets it, in one or two sentences, as the `feat(#539)` entry of the playground does. It is the only entry of the feature in that changelog: phase 6 wrote none for the graph, only the ones of what it changed in `@boundaries/ui-kit` and `@boundaries/design-tokens`, and phase 7 writes none. `scripts/check-changelogs.js` does not notice when it is missing: it asks for a new line in the changelog of the website, not for one per package.
 - The plan edits of "Hand-offs" are commits of this pull request.
 - The pull request description shows screenshots of the page with each tab open in both themes, the list of the scripts and workers requested before and after the graph tab is opened, the accessibility results of "Verification" for both tabs, and every deviation from this file.
 
@@ -20,7 +20,7 @@ The playground page of the website, `/playground/`, has a row of tabs above the 
 - `packages/website/eslint.config.mjs`: the rule that keeps `@boundaries/playground` out of static imports, the element types of `src/`, and the modules that only Playwright files import.
 - `packages/website/project.json` and `test/website-e2e/project.json`: the targets that name the `playground` project.
 - `packages/playground/AGENTS.md`, "Host contract", as phase 4 left it: the `onEvaluationChange` prop and the input that opens a target.
-- `packages/graph/AGENTS.md` and `README.md`: the props of the component, the files a host serves and how the React Flow stylesheet is loaded.
+- `packages/graph/AGENTS.md`, "Host contract", and `README.md`, "Usage": the props of `Graph`, the stylesheet that the host imports beside it (`@boundaries/graph/style.css`), and how its bundler finds the script of the layout worker.
 - `test/website-e2e/README.md` and `AGENTS.md`, `test/website-e2e/test/playground-chunk.spec.ts`, and `script-responses.ts` and `started-workers.ts` under `test/website-e2e/test/support/`: how a spec proves that a chunk is or is not requested and which workers a page starts.
 - `.agents/rules/playwright-testing.md`, `docs-authoring.md` and `changelog-and-versioning.md`.
 
@@ -78,9 +78,10 @@ Every change goes through the `implement-change` skill. A new dependency between
   - The switch: the graph tab shows the graph of the example that the playground opens with, and the playground tab shows the playground as it was left.
   - A disallowed dependency of a sketch shows as disallowed in the graph, and selecting it in the inspector shows the playground tab with its file open.
   - A stale analysis: while the evaluation is behind the sketch, the graph keeps its last drawing and says that it is out of date, and it becomes current again.
-  - The chunk: `/` and `/playground/` before the graph tab is opened request no script that holds the marker of the graph and start no layout worker; opening the tab requests it. The narrow project requests neither chunk.
+  - The chunk: `/` and `/playground/` before the graph tab is opened request no script that holds the marker of the graph and start no layout worker; opening the tab requests it. The marker is `architecture-graph-layout`, the name of the layout worker (`LAYOUT_WORKER_NAME` in `packages/graph/src/domains/map/helpers/layout/layout.constants.ts`). With Rspack it is in the chunk of the graph and not in the runtime one. The narrow project requests neither chunk.
   - The marker of the playground chunk changes: `PLAYGROUND_CHUNK_MARKER` of `test/website-e2e/test/support/script-responses.ts` is `jsb-play-root`, the class of the `ThemeRoot` of `@boundaries/ui-kit`, which the graph chunk holds too. A string that only the playground has, such as `playground-evaluation` (`WORKER_NAME` in `packages/playground/src/domains/evaluation/helpers/evaluator/spawnWorker.ts`), takes its place, checked on the built site.
-  - The keyboard on the Map, for what phase 6 could not cover in jsdom.
+  - The keyboard on the Map, for what jsdom does not run: Enter and Space on the button of a node open and close it and do not select it, Space scrolls the page while the focus is out of the Map and not while it is on a node, and the focus stays in the graph when what has it leaves. In WebKit, Tab skips the buttons unless Option is pressed, as in any page.
+- `@boundaries/graph/playwright` exports `GraphPom`, with `tabs`, `filters`, `inspector` and `map`, and the page objects that those return.
 - `test/website-e2e/README.md` gets the rows of the new specs, and `test/website-e2e/AGENTS.md` the marker of the graph chunk.
 
 ### The agent docs
@@ -124,5 +125,8 @@ Also checked:
 - **A visit that mounts the playground again.** The `key` of `useLocation` in `playground.tsx` mounts a new playground when the router visits the page while it is open. Default: the graph stays mounted, the page goes back to the playground tab, and the graph draws the next evaluation that arrives.
 - **The text of the page.** Its title, its description and its narrow-screen note name only the playground. Default: leave them, and ask the maintainer in the preview whether the description names the graph.
 - **Where the tabs component lives.** Default: an element of `src/components/site/`, with its page object beside it, unless the design step places it in the page.
-- **The bundler and the ELK worker.** The website bundles the worker of the playground from a `new URL` expression; whether it does the same for the script of the graph was not tried. Default: follow what `packages/graph/README.md` says, and fix it in `packages/graph` when the site cannot find the script.
+- **The bundler and the ELK worker.** `packages/graph` creates its worker from a `new URL` expression, as the playground does. Its build works bundled with Rspack 1.7.12, the version of the website, in Chromium, and was not tried inside Docusaurus, with its config and its server render. Default: follow `packages/graph/README.md`, and fix it in `packages/graph` when the site cannot find the script.
+- **A config with no rule to evaluate.** Every dependency is then not evaluated, so the edges are muted, or orange between two nodes that depend on each other, and nothing in the graph says why. `ProjectAnalysis.notEvaluated` has the reason, which `packages/graph` does not read, and a half-written policy in the editor is enough to get there. Default: propose to the maintainer one line in the overview of the inspector.
+- **An evaluation that stops or fails before the first one ends.** The graph has nothing to show yet, so it says that the project is being evaluated for as long as the playground emits `stale`. Default: check whether it happens with the examples, and tell the maintainer, because `stale` does not tell those cases apart.
+- **The third status, when the playground and the graph do not match.** TypeScript checks it where the page passes one to the other (`GraphEvaluation` in `packages/graph/src/contract/`). Default: change the contract of the graph, which is private.
 - **The wording of the notice.** Default: one short paragraph, shown to the maintainer in the preview of the pull request, since it is a license statement.

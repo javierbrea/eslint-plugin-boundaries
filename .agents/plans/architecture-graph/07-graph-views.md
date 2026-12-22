@@ -17,9 +17,9 @@
 - `../architecture-graph.md`: decisions 33, 34, 36, 37 and 39.
 - `00-shared.md`, "Views" and "Accessibility".
 - `mockup/index.html`: `renderFocus`, `renderMatrix`, `renderComp` and `renderInspector` are the reference of the three views, which stay as it draws them (decision 37). It is opened through a static server in `mockup/`, since it fetches `data.json`.
-- `packages/graph/AGENTS.md` and the frame as phase 6 merged it: how a view is registered and what it receives.
+- `packages/graph/AGENTS.md`: "State", what a view reads and changes; "Adding a view", what a new one touches and what the views share. `src/domains/map/modules/MapView/MapView.tsx` is a view, and `src/domains/session/data/session/index.ts` lists the hooks.
 - `packages/graph-data/src/index.ts` and its `README.md`: the nodes, the edges and the metrics of `aggregateProject`, and the breakdowns of `breakDownProject`, which Composition reads.
-- `.agents/rules/playground-components.md`, `playground-testing.md` and `playwright-testing.md`, as far as phase 6 extended them to `packages/graph`.
+- `.agents/rules/playground-components.md`, `playground-testing.md` and `playwright-testing.md`, which cover `packages/graph` too.
 - Issue #689 and, when it is merged, the policy summary type of `@boundaries/analysis`: where the name of a policy comes from.
 
 ## Preconditions
@@ -32,12 +32,12 @@
 In:
 
 - The three views, registered in the switch of the frame, with their specs and page objects, jsdom and Playwright.
-- What the views need of the frame that phase 6 did not build, such as the choice of the group in focus.
+- What the views need of the frame and of the session that they do not have, such as the choice of the group in focus and the selection of a policy.
 - A change of `@boundaries/graph-data` only when a view needs a count that it does not return; it then follows `packages/graph-data/AGENTS.md`, keeps its unit and mutation thresholds, and adds no changelog entry beyond the first-version one.
 
 Out:
 
-- The Map, the layout and the notice of decision 31: phase 6.
+- The Map, the layout and the notice of decision 31, which `packages/graph` has.
 - The website: phase 8. The docs: phase 9.
 - Pies and donuts (decision 34), and the "Violations by element type" card of the mockup, which is not one of the breakdowns of decision 37.
 
@@ -71,14 +71,18 @@ Every change goes through the `implement-change` skill. Each view is a set of el
 - Tabs, one breakdown at a time (decision 37): files by element type, files by captured value, files by file category, and dependencies by deciding policy.
 - Each breakdown is sorted bars with the name and the count, from `breakDownProject`, which sorts them and takes the same options object as `aggregateProject`. It always counts the external dependencies, also when the frame hides them, and a file with several types or categories counts in the first one only.
 - The policy tab has one bar per policy, also for those that the filters leave with nothing, and one for the dependencies that no policy decided (`policy: null`), which needs a label. It is not the default policy, whose summary has `index: null`, and a selection of that bar cannot become the filter by deciding policy, where `null` is the default. The policies that decide nothing in the whole project, whatever the filters, are `metrics.unusedPolicies` of the graph.
-- A policy is shown by its name when it has one and by its position when it has none (decision 39), through the same helper as the inspector. The label of a policy with no name can add its action and its `from` and `to` names, which its summary carries.
-- A bar is selectable where the selection means something in the inspector: a group fills it with its node, and a policy with the dependencies it decided. The id of a group is the one of its node only when the graph has the grouping of the tab, so with another "group by" in the frame the node comes from a second call to `aggregateProject`.
+- A policy is shown by its name when it has one and by its position when it has none (decision 39), through `getPolicyText` of `packages/graph/src/shared/ui/helpers/policyText`, which already reads a `name`. The label of a policy with no name can add its action and its `from` and `to` names, which its summary carries.
+- A bar is selectable where the selection means something in the inspector: a group fills it with its node, and a policy with the dependencies it decided. The id of a group is the one of its node only when the graph has the grouping of the tab, so with another "group by" in the frame the node comes from a second call to `aggregateProject`. `inspect` of the inspector takes the graph as an argument, so it can describe a node of that second one.
+- A selection is a node or an edge of the graph of the session (`GraphSelection` in `packages/graph/src/domains/session/helpers/selection`). Composition needs two more: a policy, and a node of its second aggregation.
+- The options may hold an `externals` value that no control shows: grouped by module origin it changes nothing, so the filters hide its menu and keep the value for the next grouping (`usesExternals`). In a second aggregation with another grouping it acts again.
+- The `policy: null` entry mixes three cases: the dependencies that are not checked, the ones that are not evaluated, and the disallowed ones whose custom message fails to render, which did have a policy. The inspector says "no policy" for the first two and "custom message" for the last.
 
 ### Shared
 
-- Each view reads the aggregation that the frame already computed and never calls an evaluation. Composition also calls `breakDownProject`. A view that is not on screen computes nothing.
+- Each view reads the aggregation of the session (`useGraph`) and never calls an evaluation. Composition also needs `breakDownProject`: only the `session` domain calls `@boundaries/graph-data`, so it is one more hook there. Only the active view is mounted, so the others compute nothing.
 - Focus and Matrix show the nodes that are not `expanded`: an expanded one has no edges, and repeats the figures of its children.
-- An empty result (no analysis, every dependency filtered out) has its own message in each view.
+- An empty result (every dependency filtered out) has its own message in each view. The frame covers the absence of an analysis: it mounts no view then.
+- The state of an edge, its label and its color come from `src/shared/`, as in the Map: disallowed, then both directions, then allowed, then not checked or not evaluated. An edge with both directions is orange also when only the opposite one is disallowed, so its label is "In both directions" and never says that it is allowed.
 - Colors come from the theme and the tokens only, in both themes.
 - `packages/graph/AGENTS.md` and `README.md` are updated where they list the views.
 
@@ -92,12 +96,12 @@ Each acceptance criterion of #692:
 | --- | --- |
 | Each view follows the "group by" and the filters of the frame, and a selection fills the inspector | Per view, a spec that changes the "group by" and one filter and sees the view change, with a control, and a spec that selects and reads the inspector through its page object |
 | Every dependency that a view draws can be reached in the matrix or in the lists of the inspector with the keyboard | A spec that, for a small analysis, walks the cells of the Matrix with the keyboard, opens each edge in the inspector and finds there every dependency of the analysis that the filters keep; and the checklist by hand in the harness: Tab order, activation with Enter and Space, focus visible in both themes |
-| Unit tests and `check:all` | The command above, with coverage at 100% as phase 6 set it |
+| Unit tests and `check:all` | The command above, with coverage at 100%, the threshold of the package |
 
 Also checked:
 
 - With an analysis whose policies have no `name`, every policy shows by its position; with a `name`, when the type has it, by its name.
-- The harness shows the three views for the analysis of the size of `packages/playground` without a frame of the page longer than the Map leaves, by element type and by element.
+- The harness shows the three views for its large project (`pnpm nx create:fixture graph`) without a frame of the page longer than the Map leaves, by element type and by element.
 - No color literal under `packages/graph/src`: this command finds nothing.
 
 ```bash
@@ -117,4 +121,4 @@ git grep -nE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(" -- packages/graph/src
 - **The Matrix with many groups.** By element, `packages/playground` has 119 groups (`browser-cost.md`), so the table is 119 by 119. Default: the table scrolls inside the stage with sticky headers, with no virtualization; measure its render in the harness and tell the maintainer when it drops frames.
 - **A tab of Composition with no data,** such as captured values in a config that captures none. Default: the tab stays and says that there is nothing to show.
 - **Which captured key the "files by captured value" tab uses.** `breakDownProject` returns one breakdown per key, in `capturedValues`. Default: the key that the "group by" of the frame has, or the first one of the list when the "group by" is another one, with a control in the tab to change it.
-- **A view that needs the frame to change in a way phase 6 did not foresee.** Default: change the frame in this pull request and say it in the description, rather than working around it in the view.
+- **A view that needs the frame to change in a way it does not allow.** Default: change the frame in this pull request and say it in the description, rather than working around it in the view.
