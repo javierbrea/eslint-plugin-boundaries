@@ -1,6 +1,7 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import type { ConfigEditorPom } from "@/domains/config/ui/atoms/ConfigEditor/ConfigEditor.pom";
 import { ConfigPanePom } from "@/domains/config/ui/molecules/ConfigPane/ConfigPane.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { CONFIG_NODE_TEST_ID } from "./ConfigNode.constants";
 

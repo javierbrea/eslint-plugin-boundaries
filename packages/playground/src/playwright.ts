@@ -1,4 +1,4 @@
-// The `@boundaries/playground/playwright` entry: the Playwright page objects of the components and the base that a host extends for its own. It runs in Node.js, inside the Playwright runner, and its build imports nothing but `@playwright/test`. A page object is exported from here, by file, beside the jsdom sibling it mirrors
+// The `@boundaries/playground/playwright` entry: the Playwright page objects of the components and the base that a host extends for its own. It runs in Node.js, inside the Playwright runner, and its build imports nothing but `@playwright/test` and `@boundaries/ui-kit/playwright`, which holds the base and the page objects of the ui-kit. A page object of the playground is exported from here, by file, beside the jsdom sibling it mirrors
 export { PlaygroundPom } from "@/app/Playground.pom.playwright";
 export { ConfigNodePom } from "@/domains/config/modules/ConfigNode/ConfigNode.pom.playwright";
 export { ConfigEditorPom } from "@/domains/config/ui/atoms/ConfigEditor/ConfigEditor.pom.playwright";
@@ -23,13 +23,15 @@ export { HelpDialogPom } from "@/domains/shell/ui/atoms/HelpDialog/HelpDialog.po
 export { TopBarActionsPom } from "@/domains/shell/ui/molecules/TopBarActions/TopBarActions.pom.playwright";
 export { ShellLayoutPom } from "@/domains/shell/ui/templates/ShellLayout/ShellLayout.pom.playwright";
 export { TopBarPom } from "@/domains/shell/ui/templates/TopBar/TopBar.pom.playwright";
-export { Pom } from "@/shared/testing/pom/pom.playwright";
-export { CountBadgePom } from "@/ui-kit/atoms/CountBadge/CountBadge.pom.playwright";
-export { PaneHeadPom } from "@/ui-kit/atoms/PaneHead/PaneHead.pom.playwright";
-export { CopyButtonPom } from "@/ui-kit/molecules/CopyButton/CopyButton.pom.playwright";
-export { DisclosurePom } from "@/ui-kit/molecules/Disclosure/Disclosure.pom.playwright";
+export {
+  CopyButtonPom,
+  CountBadgePom,
+  DisclosurePom,
+  PaneHeadPom,
+  Pom,
+} from "@boundaries/ui-kit/playwright";
 export type {
   PomChildOptions,
   PomOptions,
   PomSearchBase,
-} from "@/shared/testing/pom/pom.types.playwright";
+} from "@boundaries/ui-kit/playwright";

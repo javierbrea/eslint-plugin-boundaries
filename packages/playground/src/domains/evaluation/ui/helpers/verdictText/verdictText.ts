@@ -1,3 +1,5 @@
+import type { StateTone } from "@boundaries/ui-kit";
+
 import type {
   DependencyVerdict,
   DisallowedVerdict,
@@ -6,7 +8,6 @@ import type {
   PolicySummary,
   SkipReason,
 } from "@/domains/evaluation/helpers/engine";
-import type { StateTone } from "@/ui-kit/helpers/tone";
 
 import type { DecidedVerdict, VerdictIcon } from "./verdictText.types";
 

@@ -1,8 +1,6 @@
+import { DIMMED, PaneHead, UNDIMMED } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
-
-import { PaneHead } from "@/ui-kit/atoms/PaneHead";
-import { DIMMED, UNDIMMED } from "@/ui-kit/helpers/theme";
 
 import {
   INSPECTOR_LAYOUT_LABEL,

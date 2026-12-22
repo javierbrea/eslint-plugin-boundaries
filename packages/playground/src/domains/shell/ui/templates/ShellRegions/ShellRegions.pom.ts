@@ -1,4 +1,4 @@
-import { Pom } from "@/shared/testing/pom";
+import { Pom } from "@boundaries/ui-kit/testing";
 
 import { SHELL_REGIONS_TEST_ID } from "./ShellRegions.constants";
 

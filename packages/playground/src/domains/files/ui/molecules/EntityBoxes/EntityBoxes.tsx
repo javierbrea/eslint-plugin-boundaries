@@ -1,10 +1,10 @@
+import { Disclosure } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
 import { PropertyList } from "@/domains/files/ui/atoms/PropertyList";
 import { describeEntityBoxes } from "@/domains/files/ui/helpers/descriptionEntries";
 import { getBoxPlace } from "@/domains/files/ui/helpers/inspectorPlaces";
-import { Disclosure } from "@/ui-kit/molecules/Disclosure";
 
 import { ENTITY_BOXES_TEST_ID } from "./EntityBoxes.constants";
 import type { EntityBoxesProps } from "./EntityBoxes.types";

@@ -1,7 +1,7 @@
+import { ConfirmDialog } from "@boundaries/ui-kit";
 import type { ReactNode } from "react";
 
 import { formatCount } from "@/shared/helpers/formatCount";
-import { ConfirmDialog } from "@/ui-kit/atoms/ConfirmDialog";
 
 import {
   DELETE_FOLDER_DIALOG_CANCEL_LABEL,

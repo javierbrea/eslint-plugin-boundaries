@@ -1,9 +1,9 @@
+import { NotePom, Pom } from "@boundaries/ui-kit/testing";
+
 import { ConfigInspectorPom } from "@/domains/config/ui/molecules/ConfigInspector/ConfigInspector.pom";
 import { FileInspectorPom } from "@/domains/files/ui/organisms/FileInspector/FileInspector.pom";
 import { ProjectSummaryPom } from "@/domains/project/ui/molecules/ProjectSummary/ProjectSummary.pom";
 import { InspectorLayoutPom } from "@/domains/shell/ui/templates/InspectorLayout/InspectorLayout.pom";
-import { Pom } from "@/shared/testing/pom";
-import { NotePom } from "@/ui-kit/molecules/Note/Note.pom";
 
 import { INSPECTOR_PANE_TEST_ID } from "./InspectorPane.constants";
 import type { InspectorPaneShown } from "./InspectorPane.types";

@@ -1,7 +1,6 @@
+import { VISUALLY_HIDDEN } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
-
-import { VISUALLY_HIDDEN } from "@/ui-kit/helpers/theme";
 
 import { COPIED_ANNOUNCEMENT_TEXT } from "./CopiedAnnouncement.constants";
 import type { CopiedAnnouncementProps } from "./CopiedAnnouncement.types";

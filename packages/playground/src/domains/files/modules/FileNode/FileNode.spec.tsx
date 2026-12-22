@@ -1,3 +1,5 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { act } from "@testing-library/react";
 import { Profiler as RenderProfiler } from "react";
 
@@ -15,8 +17,6 @@ import {
 } from "@/domains/session/data/store/store.mock";
 import type { SessionRender } from "@/domains/session/data/store/store.mock";
 import { holdInlineWorkers } from "@/shared/testing/inlineWorker";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { FileNode } from "./FileNode";
 import { FileNodePom } from "./FileNode.pom";

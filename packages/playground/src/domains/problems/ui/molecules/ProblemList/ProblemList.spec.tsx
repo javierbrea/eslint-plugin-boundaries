@@ -1,10 +1,9 @@
+import { FOCUS_RING } from "@boundaries/ui-kit";
+import { ICON_PATHS, renderInRoot } from "@boundaries/ui-kit/testing";
 import { render } from "@testing-library/react";
 
 import type { TextRange } from "@/domains/evaluation/helpers/engine";
 import type { ProblemItem } from "@/domains/problems/ui/helpers/problemItems";
-import { renderInRoot } from "@/shared/testing/renderInRoot";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { FOCUS_RING } from "@/ui-kit/helpers/theme";
 
 import { ProblemList } from "./ProblemList";
 import { ProblemListPom } from "./ProblemList.pom";

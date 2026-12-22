@@ -1,3 +1,4 @@
+import { getCountTone } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
@@ -5,7 +6,6 @@ import { countVerdicts } from "@/domains/evaluation/helpers/verdictCounts";
 import { VerdictCount } from "@/domains/evaluation/ui/atoms/VerdictCount";
 import { VERDICT_ICON_LABELS } from "@/domains/evaluation/ui/helpers/verdictText";
 import { formatCount } from "@/shared/helpers/formatCount";
-import { getCountTone } from "@/ui-kit/helpers/tone";
 
 import { DEPENDENCY_SUMMARY_TEST_ID } from "./DependencySummary.constants";
 import type { DependencySummaryProps } from "./DependencySummary.types";

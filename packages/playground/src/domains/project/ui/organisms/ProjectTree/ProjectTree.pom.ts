@@ -1,8 +1,8 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { fireEvent } from "@testing-library/react";
 
 import { RenameFieldPom } from "@/domains/project/ui/atoms/RenameField/RenameField.pom";
 import { ProjectTreeItemPom } from "@/domains/project/ui/molecules/ProjectTreeItem/ProjectTreeItem.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { PROJECT_TREE_TEST_ID } from "./ProjectTree.constants";
 

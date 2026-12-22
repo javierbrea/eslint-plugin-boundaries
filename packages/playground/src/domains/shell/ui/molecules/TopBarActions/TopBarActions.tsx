@@ -1,3 +1,4 @@
+import { CopyButton, Icon } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
@@ -5,8 +6,6 @@ import Tooltip from "@mui/material/Tooltip";
 import type { ReactNode } from "react";
 
 import { CopiedAnnouncement } from "@/domains/share/ui/atoms/CopiedAnnouncement";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { CopyButton } from "@/ui-kit/molecules/CopyButton";
 
 import {
   HELP_BUTTON_LABEL,

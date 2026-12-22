@@ -1,9 +1,9 @@
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { render } from "@testing-library/react";
 
 import { createEngine } from "@/domains/evaluation/helpers/engine";
 import type { Evaluation } from "@/domains/evaluation/helpers/engine";
 import { QUICK_START_EXAMPLE } from "@/domains/examples/data/examples";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
 
 import { DependencySummary } from "./DependencySummary";
 import { DependencySummaryPom } from "./DependencySummary.pom";

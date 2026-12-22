@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
 import { fireEvent } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
 
 import type { RenameFieldSelection } from "./RenameField.types";
 

@@ -1,8 +1,7 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { act, render } from "@testing-library/react";
 import { createRef } from "react";
-
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { TopBarActions } from "./TopBarActions";
 import { TopBarActionsPom } from "./TopBarActions.pom";

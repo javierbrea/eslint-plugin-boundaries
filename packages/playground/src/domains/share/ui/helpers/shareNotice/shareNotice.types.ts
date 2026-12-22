@@ -1,4 +1,4 @@
-import type { Tone } from "@/ui-kit/helpers/tone";
+import type { Tone } from "@boundaries/ui-kit";
 
 /** What the dialog of a share notice says and how it looks. */
 export type ShareNoticeView = {

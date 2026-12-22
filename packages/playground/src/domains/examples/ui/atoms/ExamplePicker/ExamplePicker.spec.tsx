@@ -1,5 +1,4 @@
-import { renderInRoot } from "@/shared/testing/renderInRoot";
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
+import { ICON_PATHS, renderInRoot } from "@boundaries/ui-kit/testing";
 
 import { ExamplePicker } from "./ExamplePicker";
 import { ExamplePickerPom } from "./ExamplePicker.pom";

@@ -1,6 +1,7 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { ProblemsPanelPom } from "@/domains/problems/ui/molecules/ProblemsPanel/ProblemsPanel.pom.playwright";
 import type { ProblemsTabPom } from "@/domains/problems/ui/molecules/ProblemsPanel/ProblemsPanel.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { PROBLEMS_PANE_TEST_ID } from "./ProblemsPane.constants";
 

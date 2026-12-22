@@ -1,6 +1,5 @@
+import { ConfirmDialog } from "@boundaries/ui-kit";
 import type { ReactNode } from "react";
-
-import { ConfirmDialog } from "@/ui-kit/atoms/ConfirmDialog";
 
 import {
   EXAMPLE_DIALOG_CONFIRM_LABEL,

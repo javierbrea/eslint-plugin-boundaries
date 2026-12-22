@@ -1,6 +1,7 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import { EmptyNodePom } from "@/domains/shell/ui/molecules/EmptyNode/EmptyNode.pom";
 import type { EmptyNodeButtonPom } from "@/domains/shell/ui/molecules/EmptyNode/EmptyNode.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { EMPTY_NODE_PANE_TEST_ID } from "./EmptyNodePane.constants";
 

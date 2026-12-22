@@ -1,3 +1,4 @@
+import { Icon } from "@boundaries/ui-kit";
 import ButtonBase from "@mui/material/ButtonBase";
 import Chip from "@mui/material/Chip";
 import IconButton from "@mui/material/IconButton";
@@ -14,7 +15,6 @@ import {
   getChipParts,
 } from "@/domains/files/ui/helpers/dependencyLabels";
 import type { SpecifierKind } from "@/domains/project/helpers/sketch";
-import { Icon } from "@/ui-kit/atoms/Icon";
 
 import {
   ADD_NAME_LABEL,

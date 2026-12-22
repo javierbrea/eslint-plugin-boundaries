@@ -1,3 +1,4 @@
+import { getCountTone } from "@boundaries/ui-kit";
 import { useCallback, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -19,7 +20,6 @@ import { ShareDialog } from "@/domains/share/ui/molecules/ShareDialog";
 import { HelpDialog } from "@/domains/shell/ui/atoms/HelpDialog";
 import { TopBarActions } from "@/domains/shell/ui/molecules/TopBarActions";
 import { TopBar } from "@/domains/shell/ui/templates/TopBar";
-import { getCountTone } from "@/ui-kit/helpers/tone";
 
 import { SHELL_TOP_BAR_TEST_ID } from "./ShellTopBar.constants";
 import type { ShellTopBarProps } from "./ShellTopBar.types";

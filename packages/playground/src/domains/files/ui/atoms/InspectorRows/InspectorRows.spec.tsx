@@ -1,4 +1,4 @@
-import { renderInRoot } from "@/shared/testing/renderInRoot";
+import { renderInRoot } from "@boundaries/ui-kit/testing";
 
 import { InspectorRows } from "./InspectorRows";
 import { InspectorRowsPom } from "./InspectorRows.pom";

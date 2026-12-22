@@ -1,13 +1,10 @@
+import { CloseButton, Icon, PaneFrame, PaneHead } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import { useCallback, useRef } from "react";
 import type { ReactNode } from "react";
 
 import { DependencyLines } from "@/domains/files/ui/molecules/DependencyLines";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { PaneFrame } from "@/ui-kit/atoms/PaneFrame";
-import { PaneHead } from "@/ui-kit/atoms/PaneHead";
-import { CloseButton } from "@/ui-kit/molecules/CloseButton";
 
 import {
   ADD_DEPENDENCY_LABEL,

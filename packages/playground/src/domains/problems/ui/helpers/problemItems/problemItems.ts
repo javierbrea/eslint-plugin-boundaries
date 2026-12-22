@@ -1,3 +1,5 @@
+import { getCountTone } from "@boundaries/ui-kit";
+
 import type {
   ConfigProblem,
   DependencyVerdict,
@@ -21,7 +23,6 @@ import { getDependencyLocation } from "@/domains/problems/ui/helpers/dependencyL
 import { CONFIG_PATH } from "@/domains/project/helpers/sketch";
 import type { TextProblem } from "@/domains/project/helpers/sketch";
 import type { ProblemsTabId } from "@/domains/session/helpers/focus";
-import { getCountTone } from "@/ui-kit/helpers/tone";
 
 import type {
   ProblemItem,

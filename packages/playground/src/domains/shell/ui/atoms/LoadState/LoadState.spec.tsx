@@ -1,6 +1,5 @@
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { render } from "@testing-library/react";
-
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
 
 import { LoadState } from "./LoadState";
 import { LoadStatePom } from "./LoadState.pom";

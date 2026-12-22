@@ -1,6 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
 import type { Locator } from "@playwright/test";
-
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 /** The part of the content element of CodeMirror that `text` reads: the view that CodeMirror keeps on it, from which `EditorView.findFromDOM` finds the view. It is not public API of CodeMirror. */
 type ContentWithView = HTMLElement & {

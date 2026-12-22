@@ -1,5 +1,6 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import { VerdictCountPom } from "@/domains/evaluation/ui/atoms/VerdictCount/VerdictCount.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { DEPENDENCY_SUMMARY_TEST_ID } from "./DependencySummary.constants";
 

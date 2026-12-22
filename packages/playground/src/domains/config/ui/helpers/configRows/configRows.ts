@@ -1,3 +1,5 @@
+import { getCountTone } from "@boundaries/ui-kit";
+
 import type {
   ElementTypeSummary,
   Evaluation,
@@ -8,7 +10,6 @@ import type {
 } from "@/domains/evaluation/helpers/engine";
 import { getPolicyRowName } from "@/domains/evaluation/ui/helpers/verdictText";
 import { formatCount } from "@/shared/helpers/formatCount";
-import { getCountTone } from "@/ui-kit/helpers/tone";
 
 import type { ConfigRow } from "./configRows.types";
 

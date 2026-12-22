@@ -1,7 +1,6 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
+import { ICON_PATHS } from "@boundaries/ui-kit/testing";
 import { render, waitFor } from "@testing-library/react";
-
-import { ICON_PATHS } from "@/ui-kit/atoms/Icon/Icon.constants";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { HelpDialog } from "./HelpDialog";
 import { HelpDialogPom } from "./HelpDialog.pom";

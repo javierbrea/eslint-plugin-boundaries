@@ -1,3 +1,4 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
 import type { Locator } from "@playwright/test";
 
 import { CONFIG_NODE_TEST_ID } from "@/domains/config/modules/ConfigNode/ConfigNode.constants";
@@ -5,7 +6,6 @@ import { ConfigNodePom } from "@/domains/config/modules/ConfigNode/ConfigNode.po
 import { FILE_NODE_TEST_ID } from "@/domains/files/modules/FileNode/FileNode.constants";
 import { FileNodePom } from "@/domains/files/modules/FileNode/FileNode.pom.playwright";
 import { EMPTY_NODE_PANE_TEST_ID } from "@/domains/shell/modules/EmptyNodePane/EmptyNodePane.constants";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 /** Which pane the node pane shows: a file, the config or nothing. */
 type NodePaneShown = "file" | "config" | "empty";

@@ -1,3 +1,4 @@
+import { Disclosure, Note } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
@@ -8,8 +9,6 @@ import { getTargetName } from "@/domains/files/ui/helpers/dependencyLabels";
 import { describeDependencyEntries } from "@/domains/files/ui/helpers/descriptionEntries";
 import { DependencySummary } from "@/domains/files/ui/molecules/DependencySummary";
 import { EntityBoxes } from "@/domains/files/ui/molecules/EntityBoxes";
-import { Disclosure } from "@/ui-kit/molecules/Disclosure";
-import { Note } from "@/ui-kit/molecules/Note";
 
 import {
   FILE_INSPECTOR_TEST_ID,

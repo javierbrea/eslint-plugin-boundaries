@@ -1,7 +1,6 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
 import { expect } from "@playwright/test";
 import type { Locator } from "@playwright/test";
-
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { EXAMPLE_LIST_LABEL } from "./ExamplePicker.constants";
 

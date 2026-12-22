@@ -1,5 +1,4 @@
-import { Pom } from "@/shared/testing/pom";
-import { PaneHeadPom } from "@/ui-kit/atoms/PaneHead/PaneHead.pom";
+import { PaneHeadPom, Pom } from "@boundaries/ui-kit/testing";
 
 import { INSPECTOR_LAYOUT_TEST_ID } from "./InspectorLayout.constants";
 

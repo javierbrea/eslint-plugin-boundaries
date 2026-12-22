@@ -1,3 +1,5 @@
+import { CopyButton, Icon, TONE_COLORS } from "@boundaries/ui-kit";
+import type { Tone } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -10,10 +12,6 @@ import type { FocusEvent as ReactFocusEvent, ReactNode } from "react";
 
 import { CopiedAnnouncement } from "@/domains/share/ui/atoms/CopiedAnnouncement";
 import { getShareNotice } from "@/domains/share/ui/helpers/shareNotice";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { TONE_COLORS } from "@/ui-kit/helpers/tone";
-import type { Tone } from "@/ui-kit/helpers/tone";
-import { CopyButton } from "@/ui-kit/molecules/CopyButton";
 
 import {
   SHARE_DIALOG_ACKNOWLEDGE_LABEL,

@@ -1,3 +1,5 @@
+import { STATE_TEXT, SectionTitle } from "@boundaries/ui-kit";
+import type { Tone } from "@boundaries/ui-kit";
 import ButtonBase from "@mui/material/ButtonBase";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
@@ -10,9 +12,6 @@ import {
 import type { ConfigRow } from "@/domains/config/ui/helpers/configRows";
 import { CONFIG_PATH } from "@/domains/project/helpers/sketch";
 import type { Target } from "@/domains/session/helpers/focus";
-import { SectionTitle } from "@/ui-kit/atoms/SectionTitle";
-import { STATE_TEXT } from "@/ui-kit/helpers/tone";
-import type { Tone } from "@/ui-kit/helpers/tone";
 
 import { CONFIG_INSPECTOR_TEST_ID } from "./ConfigInspector.constants";
 import type { ConfigInspectorProps } from "./ConfigInspector.types";

@@ -1,11 +1,13 @@
+import {
+  CloseButtonPom,
+  IconPom,
+  PaneFramePom,
+  PaneHeadPom,
+  Pom,
+} from "@boundaries/ui-kit/testing";
 import { fireEvent } from "@testing-library/react";
 
 import { DependencyLinesPom } from "@/domains/files/ui/molecules/DependencyLines/DependencyLines.pom";
-import { Pom } from "@/shared/testing/pom";
-import { IconPom } from "@/ui-kit/atoms/Icon/Icon.pom";
-import { PaneFramePom } from "@/ui-kit/atoms/PaneFrame/PaneFrame.pom";
-import { PaneHeadPom } from "@/ui-kit/atoms/PaneHead/PaneHead.pom";
-import { CloseButtonPom } from "@/ui-kit/molecules/CloseButton/CloseButton.pom";
 
 import { ADD_DEPENDENCY_LABEL, FILE_PANE_TEST_ID } from "./FilePane.constants";
 

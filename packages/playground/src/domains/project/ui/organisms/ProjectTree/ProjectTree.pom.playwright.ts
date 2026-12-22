@@ -1,6 +1,7 @@
+import { Pom } from "@boundaries/ui-kit/playwright";
+
 import { RenameFieldPom } from "@/domains/project/ui/atoms/RenameField/RenameField.pom.playwright";
 import { ProjectTreeItemPom } from "@/domains/project/ui/molecules/ProjectTreeItem/ProjectTreeItem.pom.playwright";
-import { Pom } from "@/shared/testing/pom/pom.playwright";
 
 import { PROJECT_TREE_TEST_ID } from "./ProjectTree.constants";
 

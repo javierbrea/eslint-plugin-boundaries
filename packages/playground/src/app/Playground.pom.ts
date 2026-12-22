@@ -1,3 +1,9 @@
+import {
+  ConfirmDialogPom,
+  Pom,
+  ThemeRootPom,
+  getInsertedRules,
+} from "@boundaries/ui-kit/testing";
 import { waitFor } from "@testing-library/react";
 
 import type { ProjectPanePom } from "@/domains/project/modules/ProjectPane/ProjectPane.pom";
@@ -5,10 +11,6 @@ import { ShellPom } from "@/domains/shell/modules/Shell/Shell.pom";
 import type { ShellTopBarPom } from "@/domains/shell/modules/ShellTopBar/ShellTopBar.pom";
 import { LoadStatePom } from "@/domains/shell/ui/atoms/LoadState/LoadState.pom";
 import { SHELL_LAYOUT_LABEL } from "@/domains/shell/ui/templates/ShellLayout/ShellLayout.constants";
-import { getInsertedRules } from "@/shared/testing/emittedStyle";
-import { Pom } from "@/shared/testing/pom";
-import { ConfirmDialogPom } from "@/ui-kit/atoms/ConfirmDialog/ConfirmDialog.pom";
-import { ThemeRootPom } from "@/ui-kit/providers/ThemeRoot/ThemeRoot.pom";
 
 import { PLAYGROUND_TEST_ID } from "./Playground.constants";
 

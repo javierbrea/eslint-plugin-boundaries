@@ -1,12 +1,9 @@
+import { CloseButton, Mono, PaneFrame, PaneHead } from "@boundaries/ui-kit";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
 import { ConfigEditor } from "@/domains/config/ui/atoms/ConfigEditor";
 import { CONFIG_PATH } from "@/domains/project/helpers/sketch";
-import { Mono } from "@/ui-kit/atoms/Mono";
-import { PaneFrame } from "@/ui-kit/atoms/PaneFrame";
-import { PaneHead } from "@/ui-kit/atoms/PaneHead";
-import { CloseButton } from "@/ui-kit/molecules/CloseButton";
 
 import { CONFIG_PANE_LABEL, CONFIG_PANE_TEST_ID } from "./ConfigPane.constants";
 import type { ConfigPaneProps } from "./ConfigPane.types";

@@ -1,12 +1,9 @@
+import { Icon, Mono, PaneFrame, PaneHead } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
 import { CONFIG_PATH } from "@/domains/project/helpers/sketch";
-import { Icon } from "@/ui-kit/atoms/Icon";
-import { Mono } from "@/ui-kit/atoms/Mono";
-import { PaneFrame } from "@/ui-kit/atoms/PaneFrame";
-import { PaneHead } from "@/ui-kit/atoms/PaneHead";
 
 import { EMPTY_NODE_LABEL, EMPTY_NODE_TEST_ID } from "./EmptyNode.constants";
 import type { EmptyNodeProps } from "./EmptyNode.types";

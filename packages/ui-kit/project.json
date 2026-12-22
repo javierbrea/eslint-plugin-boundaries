@@ -1,0 +1,67 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "ui-kit",
+  "projectType": "library",
+  "tags": [
+    "type:react:lib"
+  ],
+  "targets": {
+    "lint": {
+      // It lints its own layering with the workspace eslint-plugin-boundaries, which is built by a task dependency and not a project edge, so that no other target builds it
+      "dependsOn": [
+        {
+          "target": "eslint:config",
+          "projects": ["eslint-config"]
+        },
+        {
+          "target": "build",
+          "projects": ["eslint-plugin"]
+        }
+      ]
+    },
+    "build": {
+      "inputs": [
+        { "dependentTasksOutputFiles": "**/*", "transitive": true },
+        "default",
+        "production",
+        // The package is an ES module, so the configs of the tools that never take part in the build are .cjs files; tsconfig.eslint.json is read by lint and check:types only
+        "!{projectRoot}/jest.config.cjs",
+        "!{projectRoot}/babel.config.cjs",
+        "!{projectRoot}/cspell.config.cjs",
+        "!{projectRoot}/tsconfig.eslint.json",
+        // The Playwright page objects build on their own (build:playwright), and nothing this build reaches imports them
+        "!{projectRoot}/tsup.playwright.config.js",
+        "!{projectRoot}/src/playwright.ts",
+        "!{projectRoot}/src/**/*.playwright.ts"
+      ]
+    },
+    "build:playwright": {
+      // The sources, since a constants file may import other modules, which the entry then bundles. The closure check is part of the target
+      "inputs": [
+        "sharedGlobals",
+        "{projectRoot}/package.json",
+        "{projectRoot}/tsconfig.json",
+        "{projectRoot}/tsup.playwright.config.js",
+        "{projectRoot}/src/**/*",
+        "!{projectRoot}/src/**/*.spec.{ts,tsx}",
+        "!{projectRoot}/src/**/*.mock.{ts,tsx}",
+        "{workspaceRoot}/scripts/check-bundle-imports.js"
+      ]
+    },
+    "check:pom-parity": {
+      "cache": true,
+      // It parses the page objects with the root script, and the base classes of the jsdom ones that it resolves, which may live in any source file
+      "inputs": [
+        "sharedGlobals",
+        "{projectRoot}/src/**/*.ts",
+        "!{projectRoot}/src/**/*.spec.ts",
+        "{projectRoot}/package.json",
+        "{workspaceRoot}/scripts/check-pom-parity.js"
+      ]
+    }
+  },
+  "implicitDependencies": [
+    "eslint-config",
+    "cspell-config"
+  ]
+}

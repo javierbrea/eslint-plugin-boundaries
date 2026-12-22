@@ -1,3 +1,5 @@
+import { Pom } from "@boundaries/ui-kit/testing";
+
 import { DependencyDetailPom } from "@/domains/problems/ui/molecules/DependencyDetail/DependencyDetail.pom";
 import { ProblemListPom } from "@/domains/problems/ui/molecules/ProblemList/ProblemList.pom";
 import { ProblemNotePom } from "@/domains/problems/ui/molecules/ProblemNote/ProblemNote.pom";
@@ -7,7 +9,6 @@ import type {
   ProblemsTabPom,
   ProblemsToggleButtonPom,
 } from "@/domains/problems/ui/molecules/ProblemsPanel/ProblemsPanel.pom";
-import { Pom } from "@/shared/testing/pom";
 
 import { PROBLEMS_PANE_TEST_ID } from "./ProblemsPane.constants";
 

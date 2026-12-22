@@ -1,9 +1,9 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
 import { render } from "@testing-library/react";
 
 import type { Sketch, SketchDependency } from "@/contract";
 import type { EntityDescription } from "@/domains/evaluation/helpers/engine";
 import { createEntityDescription } from "@/domains/evaluation/helpers/engine/entityDescription.mock";
-import { ThemeRoot } from "@/ui-kit/providers/ThemeRoot";
 
 import { DependencyPicker } from "./DependencyPicker";
 import { DependencyPickerPom } from "./DependencyPicker.pom";

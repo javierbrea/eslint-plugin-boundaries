@@ -1,8 +1,6 @@
+import { Pom, SectionTitlePom } from "@boundaries/ui-kit/testing";
+import type { PomOptions } from "@boundaries/ui-kit/testing";
 import { fireEvent } from "@testing-library/react";
-
-import { Pom } from "@/shared/testing/pom";
-import type { PomOptions } from "@/shared/testing/pom";
-import { SectionTitlePom } from "@/ui-kit/atoms/SectionTitle/SectionTitle.pom";
 
 import { CONFIG_INSPECTOR_TEST_ID } from "./ConfigInspector.constants";
 
