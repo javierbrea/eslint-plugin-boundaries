@@ -56,6 +56,14 @@ Evaluates a whole project, given the config as an object, its files and its depe
 - [Changelog](https://github.com/javierbrea/eslint-plugin-boundaries/blob/master/packages/analysis/CHANGELOG.md)
 - [Release Notes](https://github.com/javierbrea/eslint-plugin-boundaries/releases)
 
+### @boundaries/graph-data
+
+Aggregates the analysis of a project, as `@boundaries/analysis` returns it, into the nodes, edges, metrics and breakdowns of an architecture graph, without React or ESLint.
+
+- [Docs](https://github.com/javierbrea/eslint-plugin-boundaries/tree/master/packages/graph-data/README.md)
+- [Changelog](https://github.com/javierbrea/eslint-plugin-boundaries/blob/master/packages/graph-data/CHANGELOG.md)
+- [Release Notes](https://github.com/javierbrea/eslint-plugin-boundaries/releases)
+
 ## Upgrade Notes
 
 Some patch and minor releases fix behaviors that a configuration may rely on. Their upgrade notes explain how to check whether your project is affected, and how to adapt your configuration:

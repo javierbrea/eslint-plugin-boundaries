@@ -1,0 +1,28 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "graph-data",
+  "projectType": "library",
+  "tags": [
+    "type:node:lib"
+  ],
+  "targets": {
+    "lint": {
+      // It lints its own layering with the workspace eslint-plugin-boundaries, which is built by a task dependency and not a project edge, so that no other target builds it
+      "dependsOn": [
+        {
+          "target": "eslint:config",
+          "projects": ["eslint-config"]
+        },
+        {
+          "target": "build",
+          "projects": ["eslint-plugin"]
+        },
+        "^build"
+      ]
+    }
+  },
+  "implicitDependencies": [
+    "eslint-config",
+    "cspell-config"
+  ]
+}

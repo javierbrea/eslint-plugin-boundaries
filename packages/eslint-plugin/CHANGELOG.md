@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- chore(#690): The package list of the README names `@boundaries/graph-data`.
+
 ## [7.4.5] - 2026-11-24
 
 ### Changed

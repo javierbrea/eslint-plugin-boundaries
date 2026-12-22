@@ -8,6 +8,8 @@ paths:
   - "packages/policies/**/*.tsx"
   - "packages/analysis/**/*.ts"
   - "packages/analysis/**/*.tsx"
+  - "packages/graph-data/**/*.ts"
+  - "packages/graph-data/**/*.tsx"
   - "packages/eslint-plugin/**/*.ts"
   - "packages/eslint-plugin/**/*.tsx"
   - "packages/playground/**/*.ts"
@@ -18,7 +20,7 @@ paths:
 
 # TypeScript conventions
 
-These apply to every `.ts`/`.tsx` file across `packages/elements`, `packages/config`, `packages/policies`, `packages/analysis`, `packages/eslint-plugin`, `packages/playground` and `packages/ui-kit`.
+These apply to every `.ts`/`.tsx` file across `packages/elements`, `packages/config`, `packages/policies`, `packages/analysis`, `packages/graph-data`, `packages/eslint-plugin`, `packages/playground` and `packages/ui-kit`.
 
 ## `type` vs `interface`
 

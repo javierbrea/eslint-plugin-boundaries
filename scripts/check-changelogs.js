@@ -40,6 +40,10 @@ const CHANGELOGS = [
     paths: ["packages/analysis/"],
   },
   {
+    changelog: "packages/graph-data/CHANGELOG.md",
+    paths: ["packages/graph-data/"],
+  },
+  {
     changelog: "packages/eslint-plugin/CHANGELOG.md",
     paths: ["packages/eslint-plugin/", "README.md"],
   },

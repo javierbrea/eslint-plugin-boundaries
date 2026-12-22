@@ -1,6 +1,7 @@
 import { ANALYSIS_SCENARIOS } from "./analysis.js";
 import { CONFIG_SCENARIOS } from "./config.js";
 import { ELEMENTS_SCENARIOS } from "./elements.js";
+import { GRAPH_DATA_SCENARIOS } from "./graph-data.js";
 import { POLICIES_SCENARIOS } from "./policies.js";
 
 /**
@@ -18,6 +19,7 @@ export const SCENARIOS = [
   ...CONFIG_SCENARIOS,
   ...POLICIES_SCENARIOS,
   ...ANALYSIS_SCENARIOS,
+  ...GRAPH_DATA_SCENARIOS,
 ];
 
 /**

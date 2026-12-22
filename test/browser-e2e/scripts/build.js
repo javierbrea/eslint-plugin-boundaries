@@ -17,6 +17,7 @@ const PACKAGES = [
   "@boundaries/config",
   "@boundaries/policies",
   "@boundaries/analysis",
+  "@boundaries/graph-data",
 ];
 
 const requireFromProject = createRequire(import.meta.url);
