@@ -5,7 +5,7 @@ import { ThemeProvider, styled } from "@mui/material/styles";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 
-import { CACHE_KEY, ROOT_CLASS, createPlaygroundTheme } from "@/helpers/theme";
+import { CACHE_KEY, ROOT_CLASS, createRootTheme } from "@/helpers/theme";
 
 import type { ThemeRootProps } from "./ThemeRoot.types";
 
@@ -45,7 +45,7 @@ export function ThemeRoot({
   const [cache] = useState(getCache);
   // MUI calls the getter when an overlay opens, after the root element is in the document
   const [theme] = useState(() =>
-    createPlaygroundTheme(() => document.getElementById(rootId))
+    createRootTheme(() => document.getElementById(rootId))
   );
 
   return (

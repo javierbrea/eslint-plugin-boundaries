@@ -456,9 +456,7 @@ const WIDGETS: Components<Omit<Theme, "components">> = {
  * @param getContainer Returns the root element, where dialogs, menus and popovers render so that they see its variables.
  * @returns The theme.
  */
-export function createPlaygroundTheme(
-  getContainer: () => HTMLElement | null
-): Theme {
+export function createRootTheme(getContainer: () => HTMLElement | null): Theme {
   const theme = createTheme({
     cssVariables: {
       // Derives shades with color-mix() and contrast text with relative colors, because the palette is made of var() values

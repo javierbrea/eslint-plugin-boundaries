@@ -23,7 +23,7 @@ import { fireEvent, screen as view } from "@testing-library/react";
 import { OWN_CLASS, getStyle } from "@/testing/emittedStyle";
 import { renderInRoot } from "@/testing/renderInRoot";
 
-import { createPlaygroundTheme } from "./theme";
+import { createRootTheme } from "./theme";
 import { FOCUS_RING, HOVER_BACKGROUND, ROOT_CLASS } from "./theme.constants";
 import { TYPOGRAPHY } from "./typography";
 
@@ -58,11 +58,11 @@ describe("tokens", () => {
   });
 });
 
-describe("createPlaygroundTheme", () => {
+describe("createRootTheme", () => {
   describe("typography", () => {
     it("should set a 13 px body and buttons of 12.5 px, 600 weight and no text transform", () => {
       // Arrange
-      const theme = createPlaygroundTheme(() => null);
+      const theme = createRootTheme(() => null);
 
       // Assert
       expect(theme.typography.body1.fontSize).toBe("13px");
@@ -75,7 +75,7 @@ describe("createPlaygroundTheme", () => {
 
     it("should keep the display font of the headings", () => {
       // Arrange
-      const theme = createPlaygroundTheme(() => null);
+      const theme = createRootTheme(() => null);
 
       // Assert
       expect(theme.typography.h2.fontFamily).toBe("var(--jsb-font-display)");
@@ -83,7 +83,7 @@ describe("createPlaygroundTheme", () => {
 
     it("should make 600 the bold weight, the one of the buttons and the titles", () => {
       // Arrange
-      const theme = createPlaygroundTheme(() => null);
+      const theme = createRootTheme(() => null);
 
       // Assert
       expect(theme.typography.fontWeightBold).toBe(600);
@@ -109,7 +109,7 @@ describe("createPlaygroundTheme", () => {
       "should declare the %s variant of the type scale",
       (variant, fontFamily, fontSize, fontWeight, lineHeight) => {
         // Arrange
-        const theme = createPlaygroundTheme(() => null);
+        const theme = createRootTheme(() => null);
 
         // Assert
         expect(theme.typography[variant]).toMatchObject({
@@ -123,7 +123,7 @@ describe("createPlaygroundTheme", () => {
 
     it("should space out and uppercase only the label of a pane, and keep the titles free of the letter spacing of the host", () => {
       // Arrange
-      const { typography } = createPlaygroundTheme(() => null);
+      const { typography } = createRootTheme(() => null);
 
       // Assert
       expect(typography.paneLabel).toMatchObject({
@@ -137,7 +137,7 @@ describe("createPlaygroundTheme", () => {
 
     it("should be the type scale that the editor of the config reads", () => {
       // Arrange
-      const { typography } = createPlaygroundTheme(() => null);
+      const { typography } = createRootTheme(() => null);
 
       // Assert
       expect(typography.mono).toEqual(TYPOGRAPHY.mono);
@@ -149,7 +149,7 @@ describe("createPlaygroundTheme", () => {
     it("should render them in the element that getContainer returns", () => {
       // Arrange
       const container = document.createElement("div");
-      const theme = createPlaygroundTheme(() => container);
+      const theme = createRootTheme(() => container);
 
       // Assert
       expect(
@@ -168,7 +168,7 @@ describe("createPlaygroundTheme", () => {
   describe("generateStyleSheets", () => {
     it("should declare every variable on the root element, never on :root", () => {
       // Arrange
-      const theme = createPlaygroundTheme(() => null);
+      const theme = createRootTheme(() => null);
 
       // Act
       const sheets = theme.generateStyleSheets();

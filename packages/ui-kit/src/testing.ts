@@ -1,4 +1,4 @@
-// The `@boundaries/ui-kit/testing` entry: the jsdom page objects of the components with their base, the render function and the styles that specs read, and the constants that only specs, page objects and mocks read. Production code never imports it
+// The `@boundaries/ui-kit/testing` entry: the jsdom page objects of the components with their base, the render function and the styles that specs read, and the constants that a consumer reads only in its specs, page objects and mocks. Production code never imports it
 export { ConfirmDialogPom } from "@/atoms/ConfirmDialog/ConfirmDialog.pom";
 export { COUNT_BADGE_TEXT_COLORS } from "@/atoms/CountBadge/CountBadge.constants";
 export { CountBadgePom } from "@/atoms/CountBadge/CountBadge.pom";

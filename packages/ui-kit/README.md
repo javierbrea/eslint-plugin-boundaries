@@ -41,8 +41,8 @@ expect(new PaneHeadPom({ name: "File" }).path).toBe("src/index.js");
 ## Development
 
 ```bash
-pnpm nx check:all ui-kit                                     # lint, types, spelling, tests and builds
-pnpm --filter @boundaries/ui-kit build --watch src           # build again on every change
+pnpm nx check:all ui-kit                                      # lint, types, spelling, tests and builds
+pnpm --filter @boundaries/ui-kit build --watch src --no-clean # build again on every change
 ```
 
 A consumer loads the built package. To see a change in the harness of the playground, run `pnpm nx dev playground` in one terminal and the second command above in another: the page updates without a reload.

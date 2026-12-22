@@ -7,5 +7,5 @@ export {
   UNDIMMED,
   VISUALLY_HIDDEN,
 } from "./theme.constants";
-export { createPlaygroundTheme } from "./theme";
+export { createRootTheme } from "./theme";
 export { TYPOGRAPHY } from "./typography";

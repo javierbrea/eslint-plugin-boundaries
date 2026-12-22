@@ -219,7 +219,7 @@ const POLICIES = [
 // Syntax guards. The ones that every package of components shares come from support/eslint-config; what follows is what they apply to here
 // -----------------------------------------------------------------------------
 
-// Specs of components, which go through page objects. The specs of helpers render no component of the package, so they query the DOM as they need
+// Specs of components, which go through page objects. The specs of helpers test no component, so they query the DOM as they need
 const COMPONENT_SPECS = {
   files: ["src/**/*.spec.{ts,tsx}"],
   ignores: ["src/helpers/**", "src/testing/**"],

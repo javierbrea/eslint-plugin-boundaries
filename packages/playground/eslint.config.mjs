@@ -345,7 +345,24 @@ const POLICIES = [
     ],
     allow: { to: { module: { origin: "external" } } },
   },
-  // Except a page object, which takes nothing from the main entry of the ui-kit, whatever the layer of its element may import
+  // Except a mock and a file of shared/testing, which take from the ui-kit its test support, and never the page object of a component or a constant. The names are the ones allowed, so a new page object is denied from the start. Only names are checked: a namespace import, a dynamic import and `export *` have none, so they pass
+  {
+    from: [{ file: { categories: "mock" } }, { element: { type: "testing" } }],
+    disallow: {
+      to: UI_KIT_TESTING,
+      dependency: {
+        specifiers: "!(Pom|FixturePom|PomOptions|OWN_CLASS|renderInRoot|get*)",
+      },
+    },
+    message:
+      "A mock or a file of shared/testing takes from @boundaries/ui-kit/testing only the test support, never the page object of a component or a constant",
+  },
+  // A spec or a page object of shared/testing is one like any other, so it takes the page objects and the constants too
+  {
+    from: { file: { categories: ["test", "pom"] } },
+    allow: { to: UI_KIT_TESTING },
+  },
+  // And except a page object, which takes nothing from the main entry of the ui-kit, whatever the layer of its element may import
   {
     from: { file: { categories: "pom" } },
     disallow: { to: UI_KIT },
