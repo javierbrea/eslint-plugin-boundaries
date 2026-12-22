@@ -235,6 +235,31 @@ importers:
         specifier: 3.0.6
         version: 3.0.6
 
+  packages/graph-data:
+    dependencies:
+      '@boundaries/analysis':
+        specifier: workspace:*
+        version: link:../analysis
+      picomatch:
+        specifier: 4.0.7
+        version: 4.0.7
+    devDependencies:
+      '@types/picomatch':
+        specifier: 4.0.3
+        version: 4.0.3
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      eslint-plugin-boundaries:
+        specifier: workspace:@boundaries/eslint-plugin@*
+        version: link:../eslint-plugin
+      tsup:
+        specifier: 8.5.1
+        version: 8.5.1(@swc/core@1.15.43)(jiti@1.21.7)(postcss@8.5.32)(typescript@5.9.3)(yaml@2.9.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/playground:
     dependencies:
       '@boundaries/analysis':
@@ -553,6 +578,9 @@ importers:
       '@boundaries/elements':
         specifier: workspace:*
         version: link:../../packages/elements
+      '@boundaries/graph-data':
+        specifier: workspace:*
+        version: link:../../packages/graph-data
       '@boundaries/policies':
         specifier: workspace:*
         version: link:../../packages/policies

@@ -17,6 +17,7 @@
     "@boundaries/analysis": "workspace:*",
     "@boundaries/config": "workspace:*",
     "@boundaries/elements": "workspace:*",
+    "@boundaries/graph-data": "workspace:*",
     "@boundaries/policies": "workspace:*",
     "esbuild": "0.28.2"
   }

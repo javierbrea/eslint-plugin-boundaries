@@ -4,6 +4,7 @@ paths:
   - "packages/config/**/*.ts"
   - "packages/policies/**/*.ts"
   - "packages/analysis/**/*.ts"
+  - "packages/graph-data/**/*.ts"
   - "packages/elements/**/*.ts"
   - "packages/eslint-plugin/**/*.ts"
   - "support/eslint-config/index.js"

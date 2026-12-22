@@ -1,6 +1,10 @@
 import { analyzeConfig, evaluateProject } from "@boundaries/analysis";
 
-import { QUICK_START_FILES, QUICK_START_SETTINGS } from "./quick-start.js";
+import {
+  QUICK_START_DEPENDENCIES,
+  QUICK_START_FILES,
+  QUICK_START_SETTINGS,
+} from "./quick-start.js";
 
 /** @typedef {import("./index.js").Scenario} Scenario */
 
@@ -56,80 +60,6 @@ const CONFIG_WITH_PROBLEMS = {
     ],
   },
 };
-
-const [HELPER, BUTTON, BUTTON_SPEC, BUTTON_STYLE, CHECKOUT, INDEX] =
-  QUICK_START_FILES;
-
-/**
- * The dependencies of the files of the quick-start example: file and external targets, every syntax, and one dependency for each verdict of the rule.
- * @type {import("@boundaries/analysis").ProjectDependency[]}
- */
-const QUICK_START_DEPENDENCIES = [
-  {
-    from: HELPER,
-    target: { kind: "file", path: BUTTON },
-    syntax: "import",
-    importKind: "value",
-    specifiers: [{ kind: "named", name: "Button" }],
-    source: "../../components/atoms/Button",
-  },
-  {
-    from: BUTTON,
-    target: { kind: "file", path: HELPER },
-    syntax: "import",
-    importKind: "value",
-    specifiers: [{ kind: "default", name: "default", alias: "format" }],
-    source: "../../../helpers/format",
-  },
-  {
-    from: BUTTON,
-    target: { kind: "file", path: BUTTON_STYLE },
-    syntax: "import",
-    importKind: "value",
-    specifiers: [],
-    source: "./Button.css",
-  },
-  {
-    from: BUTTON,
-    target: { kind: "external", name: "react" },
-    syntax: "import",
-    importKind: "value",
-    specifiers: [{ kind: "named", name: "useState" }],
-    source: "react",
-  },
-  {
-    from: CHECKOUT,
-    target: { kind: "file", path: BUTTON },
-    syntax: "export-from",
-    importKind: "type",
-    specifiers: [{ kind: "named", name: "Button", alias: "CheckoutButton" }],
-    source: "../../components/atoms/Button",
-  },
-  {
-    from: CHECKOUT,
-    target: { kind: "file", path: BUTTON_SPEC },
-    syntax: "require",
-    importKind: "value",
-    specifiers: [],
-    source: "../../components/atoms/Button/Button.spec",
-  },
-  {
-    from: CHECKOUT,
-    target: { kind: "external", name: "node:fs" },
-    syntax: "dynamic-import",
-    importKind: "value",
-    specifiers: [],
-    source: "node:fs",
-  },
-  {
-    from: INDEX,
-    target: { kind: "file", path: CHECKOUT },
-    syntax: "import",
-    importKind: "value",
-    specifiers: [{ kind: "namespace", name: "*", alias: "checkout" }],
-    source: "./modules/checkout",
-  },
-];
 
 /**
  * Analyzes a config and evaluates the files and dependencies of the quick-start example against it.

@@ -18,7 +18,7 @@
 - `00-shared.md`, "Views" and "Accessibility".
 - `mockup/index.html`: `renderFocus`, `renderMatrix`, `renderComp` and `renderInspector` are the reference of the three views, which stay as it draws them (decision 37). It is opened through a static server in `mockup/`, since it fetches `data.json`.
 - `packages/graph/AGENTS.md` and the frame as phase 6 merged it: how a view is registered and what it receives.
-- `packages/graph-data/src/index.ts` and its `README.md`: the edges, the metrics and the breakdowns the views read.
+- `packages/graph-data/src/index.ts` and its `README.md`: the nodes, the edges and the metrics of `aggregateProject`, and the breakdowns of `breakDownProject`, which Composition reads.
 - `.agents/rules/playground-components.md`, `playground-testing.md` and `playwright-testing.md`, as far as phase 6 extended them to `packages/graph`.
 - Issue #689 and, when it is merged, the policy summary type of `@boundaries/analysis`: where the name of a policy comes from.
 
@@ -55,13 +55,13 @@ Every change goes through the `implement-change` skill. Each view is a set of el
 ### Focus
 
 - One group in the center, the groups that depend on it at one side and the groups it depends on at the other, each link as thick as its dependencies are many, with the tone of its verdicts: allowed, dashed disallowed, both directions.
-- The center shows its files and its internal dependencies. A control chooses the group, sorted by fan-in plus fan-out as in the mockup, and selecting a neighbor moves the focus to it.
+- The center shows its files and its internal dependencies, the `inside` of its node. A control chooses the group, sorted by fan-in plus fan-out as in the mockup, and selecting a neighbor moves the focus to it.
 - Selecting the center or a neighbor fills the inspector with the node, and selecting a link fills it with the edge.
 - When a side has more groups than fit, the rest are counted ("+ N more"), and every one of them stays reachable in the Matrix and in the inspector.
 
 ### Matrix
 
-- A real table: a row depends on a column, with the count in the cell, a marker for disallowed dependencies and one for both directions, and the internal dependencies on the diagonal.
+- A real table: a row depends on a column, with the count in the cell, a marker for disallowed dependencies and one for both directions, and the internal dependencies (`inside`) on the diagonal.
 - Rows and columns are sorted from the groups that mostly depend on others to the groups that others mostly depend on, as the mockup does, so that a layered architecture fills one side of the diagonal. A line above the table says how to read it.
 - Each cell with dependencies is reachable and activated with the keyboard, has an accessible name that says the two groups and the counts, and fills the inspector with its edge. Row and column headers are table headers.
 - The strength of a cell's background comes from the theme, not from a computed color literal.
@@ -69,13 +69,15 @@ Every change goes through the `implement-change` skill. Each view is a set of el
 ### Composition
 
 - Tabs, one breakdown at a time (decision 37): files by element type, files by captured value, files by file category, and dependencies by deciding policy.
-- Each breakdown is sorted bars with the name and the count. The policy tab also lists the policies that decide nothing.
+- Each breakdown is sorted bars with the name and the count, from `breakDownProject`, which sorts them and takes the same options object as `aggregateProject`. It always counts the external dependencies, also when the frame hides them, and a file with several types or categories counts in the first one only.
+- The policy tab has one bar per policy, also for those that the filters leave with nothing, and one for the dependencies that no policy decided (`policy: null`), which needs a label. It is not the default policy, whose summary has `index: null`, and a selection of that bar cannot become the filter by deciding policy, where `null` is the default. The policies that decide nothing in the whole project, whatever the filters, are `metrics.unusedPolicies` of the graph.
 - A policy is shown by its name when it has one and by its position when it has none (decision 39), through the same helper as the inspector. The label of a policy with no name can add its action and its `from` and `to` names, which its summary carries.
-- A bar is selectable where the selection means something in the inspector: a group fills it with its node, and a policy with the dependencies it decided.
+- A bar is selectable where the selection means something in the inspector: a group fills it with its node, and a policy with the dependencies it decided. The id of a group is the one of its node only when the graph has the grouping of the tab, so with another "group by" in the frame the node comes from a second call to `aggregateProject`.
 
 ### Shared
 
-- Each view reads the aggregation that the frame already computed and never calls an evaluation. A view that is not on screen computes nothing.
+- Each view reads the aggregation that the frame already computed and never calls an evaluation. Composition also calls `breakDownProject`. A view that is not on screen computes nothing.
+- Focus and Matrix show the nodes that are not `expanded`: an expanded one has no edges, and repeats the figures of its children.
 - An empty result (no analysis, every dependency filtered out) has its own message in each view.
 - Colors come from the theme and the tokens only, in both themes.
 - `packages/graph/AGENTS.md` and `README.md` are updated where they list the views.
@@ -114,5 +116,5 @@ git grep -nE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(" -- packages/graph/src
 - **How many neighbors Focus draws per side.** Default: the 16 of the mockup, tuned to the height of the stage.
 - **The Matrix with many groups.** By element, `packages/playground` has 119 groups (`browser-cost.md`), so the table is 119 by 119. Default: the table scrolls inside the stage with sticky headers, with no virtualization; measure its render in the harness and tell the maintainer when it drops frames.
 - **A tab of Composition with no data,** such as captured values in a config that captures none. Default: the tab stays and says that there is nothing to show.
-- **Which captured key the "files by captured value" tab uses.** Default: the key that the "group by" of the frame has, or the first key of the analysis when the "group by" is another one, with a control in the tab to change it.
+- **Which captured key the "files by captured value" tab uses.** `breakDownProject` returns one breakdown per key, in `capturedValues`. Default: the key that the "group by" of the frame has, or the first one of the list when the "group by" is another one, with a control in the tab to change it.
 - **A view that needs the frame to change in a way phase 6 did not foresee.** Default: change the frame in this pull request and say it in the description, rather than working around it in the view.

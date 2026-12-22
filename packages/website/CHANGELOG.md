@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- docs(#690): The Releases page lists `@boundaries/graph-data`, with links to its docs and its changelog.
+
 ### Changed
 
 - chore(#687): The theme and the base components of the playground now live in their own private package, `@boundaries/ui-kit`. Nothing changes for visitors.

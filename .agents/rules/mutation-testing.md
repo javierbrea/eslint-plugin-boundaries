@@ -3,6 +3,7 @@ paths:
   - "packages/config/src/**/*.ts"
   - "packages/policies/src/**/*.ts"
   - "packages/analysis/src/**/*.ts"
+  - "packages/graph-data/src/**/*.ts"
   - "packages/elements/src/**/*.ts"
 ---
 

@@ -6,14 +6,14 @@ Measured on 2026-11-22 in headless Chromium 159 (playwright-core 1.65.1), on one
 
 - The evaluation is the cost that matters, and it grows with the dependencies: about 0.38 s for `packages/playground` (725 files, 2740 dependencies), 4.3 s for ten times that, 16.7 s for forty times. The same trees with no dependency evaluate in 5 ms to 181 ms.
 - Replying with both forms (decision 14) is cheap: it adds 13% to 22% to the transfer of the reply, 3 ms for the real project and 24 ms for ten times it, which is under 1% of the round trip. The descriptions stay shared: after the message, every file and dependency description of the analysis is the same object as in the evaluation.
-- The aggregation is negligible: 0.3 ms for the real project and 27 ms for forty times it.
+- The aggregation is cheap: 0.3 ms for the real project and 27 ms for forty times it, with the simple function of this measurement. `aggregateProject` of `@boundaries/graph-data`, which returns the dependencies behind each node and edge and expands any level, takes about ten times that and also grows with the project: 3 to 4 ms, 40 to 50 ms for ten times it and 150 to 220 ms for forty times, measured in Node.js 24 on 2026-12-22. It runs on the page thread, so a filter change drops frames from about 3600 files.
 - The limit of the Map is the number of edges, not any of these times. By element, the playground alone gives 604 edges, 371 without tests. By element type it gives 97, 65 without tests, at any size.
 - The evaluation never blocks the page, but reading its reply does, on the page thread: 8 ms for the real project, 48 ms for five times it, 110 ms for ten times, 513 ms for forty times.
 
 ## Method
 
 - The worker is the built `packages/playground/dist/evaluation.worker.js`, with its bare imports bundled by esbuild as a host does, not minified. A wrapper times the real handler, from its call until it posts the reply.
-- The sketch is `packages/playground` itself, read as `spike/read-project.mjs` does: one boundaries config (31 element descriptors, 57 policies), 2209 dependencies to files and 531 to external modules, all allowed.
+- The sketch is `packages/playground` at commit `f15f3640`, read as `spike/read-project.mjs` does. The extractions of #695 and #703 moved files out of it, so the numbers are reproduced from that commit (`git archive f15f3640 packages/playground support`, with the `node_modules` of the repository linked), not from the current tree. It has one boundaries config (31 element descriptors, 57 policies), 2209 dependencies to files and 531 to external modules, all allowed.
 - A bigger project is N copies of it under `c1/` to `cN/`, with the patterns of the config prefixed so that the copies classify. One copy gives the same verdicts and edges as the real one.
 - The second form is simulated in the worker from the real `Evaluation`, after the type sketch of `00-shared.md`, "The interface of `@boundaries/analysis`". "Thin" shares the dependency objects; "thick" also builds each dependency again, as the adapter does to add its source.
 - The aggregation is a function modeled on `aggregate` of `mockup/react-flow/src/main.jsx`.
