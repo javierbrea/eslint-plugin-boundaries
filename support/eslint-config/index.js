@@ -514,6 +514,128 @@ export function createAliasMockConfig(files) {
   };
 }
 
+// What a package that is built with `@boundaries/ui-kit` may take from it, as policies of `boundaries/dependencies`
+
+/**
+ * The element types of the presentational layers: they render, they never read the store.
+ */
+export const UI_TYPES = [
+  "ui-helper",
+  "ui-context",
+  "ui-atom",
+  "ui-molecule",
+  "ui-organism",
+  "ui-template",
+  "ui-provider",
+];
+
+// An entry of @boundaries/ui-kit, by its internal path, which is null for the main one. A selector with the source alone matches them all
+const uiKitEntry = (internalPath) => ({
+  module: { origin: "external", source: "@boundaries/ui-kit", internalPath },
+});
+
+const UI_KIT = uiKitEntry(null);
+const UI_KIT_TESTING = uiKitEntry("testing");
+
+/**
+ * The selector of the `./playwright` entry of `@boundaries/ui-kit`, which only the Playwright files import.
+ */
+export const UI_KIT_PLAYWRIGHT = uiKitEntry("playwright");
+
+// The molecules of @boundaries/ui-kit. Add here each new molecule of packages/ui-kit/src/molecules, or the atoms of its consumers can import it
+const UI_KIT_MOLECULES = ["CloseButton", "CopyButton", "Disclosure", "Note"];
+
+// Its providers. Add here each new provider of packages/ui-kit/src/providers, or every ui layer above ui-context can import it
+const UI_KIT_PROVIDERS = ["ThemeRoot"];
+
+// A component and the types named after it, such as NoteProps
+const withTypes = (component) => `${component}*`;
+
+// What the layers may not take from @boundaries/ui-kit. The package has one entry, so the limits that its own layers would set go by name
+const UI_KIT_LIMITS = [
+  {
+    types: ["ui-helper", "ui-context"],
+    // Any name but a constant, a function or a type of the tones, which are all that the helpers of the package export. A component and its types are left out without naming them, so a new one is denied from the start
+    specifiers: "!(+([A-Z_])|[a-z]*|?(State)Tone)",
+    message:
+      "A ui-helper or a ui-context takes from @boundaries/ui-kit only its constants, its functions and the types of its tones, never a component or its types. Render the component in ui/atoms or above, and let the helper return the facts it needs. A new type of a helper of the package is added to UI_KIT_LIMITS in support/eslint-config/index.js",
+  },
+  {
+    types: ["ui-atom"],
+    specifiers: UI_KIT_MOLECULES.map(withTypes),
+    message: `An atom composes no molecule, and these are molecules of @boundaries/ui-kit: ${UI_KIT_MOLECULES.join(", ")}. Move the component to ui/molecules, the sub-layer its imports put it in`,
+  },
+  {
+    types: UI_TYPES.filter((type) => type !== "ui-provider"),
+    specifiers: UI_KIT_PROVIDERS.map(withTypes),
+    message: `Only the app, a module or a ui-provider mounts a provider of @boundaries/ui-kit (${UI_KIT_PROVIDERS.join(", ")}). The other components render inside it`,
+  },
+];
+
+/**
+ * Returns the policies of `boundaries/dependencies` that limit what a package takes from `@boundaries/ui-kit`. They select the importers by the element types (`UI_TYPES`, `module`, `app` and `testing`) and the file categories (`test`, `pom` and `mock`) that the package gives its files. The last policy that matches a dependency wins, so the order of each list matters, and so does its place: `production`, then the policy that lets the test code import any external module, then `testing`.
+ * @returns {{ production: object[], testing: object[] }} The limits of the layers, which deny the entry for the tests to all of them, and those of the test code.
+ */
+export function createUiKitPolicies() {
+  return {
+    production: [
+      // The theme and the components that no domain owns, for the layers that render or style. The limits of UI_KIT_LIMITS match the names of an import, and a namespace import, a dynamic import and `export *` have none and a re-export has only its new ones, so the package is imported by name. The entry for the tests is denied here, before the policy of the test code, which allows it
+      {
+        disallow: { to: UI_KIT },
+        message:
+          "Only a module, a ui layer or the app imports @boundaries/ui-kit, and by name, with import { X } or import type { X }: never as a namespace, with import() or in a re-export",
+      },
+      {
+        from: { element: { type: ["module", ...UI_TYPES, "app"] } },
+        allow: {
+          to: UI_KIT,
+          dependency: { nodeKind: "import", specifiers: "*" },
+        },
+      },
+      ...UI_KIT_LIMITS.map(({ types, specifiers, message }) => ({
+        from: { element: { type: types } },
+        disallow: { to: UI_KIT, dependency: { specifiers } },
+        message,
+      })),
+      {
+        disallow: { to: UI_KIT_TESTING },
+        message:
+          "Only specs, page objects, mocks and shared/testing import @boundaries/ui-kit/testing. Production code imports @boundaries/ui-kit",
+      },
+    ],
+    testing: [
+      // Except a mock and a file of shared/testing, which take from the ui-kit its test support, and never the page object of a component or a constant. The names are the ones allowed, so a new page object is denied from the start. Only names are checked: a namespace import, a dynamic import and `export *` have none, so they pass
+      {
+        from: [
+          { file: { categories: "mock" } },
+          { element: { type: "testing" } },
+        ],
+        disallow: {
+          to: UI_KIT_TESTING,
+          dependency: {
+            specifiers:
+              "!(Pom|FixturePom|PomOptions|OWN_CLASS|renderInRoot|get*)",
+          },
+        },
+        message:
+          "A mock or a file of shared/testing takes from @boundaries/ui-kit/testing only the test support, never the page object of a component or a constant",
+      },
+      // A spec or a page object of shared/testing is one like any other, so it takes the page objects and the constants too
+      {
+        from: { file: { categories: ["test", "pom"] } },
+        allow: { to: UI_KIT_TESTING },
+      },
+      // And except a page object, which takes nothing from the main entry of the ui-kit, whatever the layer of its element may import
+      {
+        from: { file: { categories: "pom" } },
+        disallow: { to: UI_KIT },
+        message:
+          "A page object composes page objects, constants and the testing support, and takes those of the ui-kit from @boundaries/ui-kit/testing. It never imports @boundaries/ui-kit, which holds the components",
+      },
+    ],
+  };
+}
+
 // Rules of the sonarjs recommended config that the "Sonar way comprehensive" profile of the SonarCloud projects does not run
 const SONARJS_RULES_NOT_IN_SONARCLOUD = [
   "argument-type",

@@ -15,7 +15,7 @@ Package-scoped agent instructions for `@boundaries/ui-kit` (Nx project `ui-kit`,
 
 `src/` has one folder per layer, each with one folder per element: `helpers/`, `atoms/`, `molecules/`, `providers/`, and `testing/` for the test support. What each layer imports is lint-enforced with the workspace `eslint-plugin-boundaries`; read `eslint.config.mjs` for the policy in force, and classify a new layer folder there before using it. The conventions for the files of an element and for its tests are the ones of the playground, in `.agents/rules/playground-components.md` and `.agents/rules/playground-testing.md`.
 
-A new component is exported from `src/index.ts` with its props type, and its page object from `src/testing.ts`. The lint of the playground tells the layers of this package apart by name, so a new molecule or provider is added to the lists of `packages/playground/eslint.config.mjs` too.
+A new component is exported from `src/index.ts` with its props type, and its page object from `src/testing.ts`. The lint of a consumer tells the layers of this package apart by name, so a new molecule or provider is added to the lists of `createUiKitPolicies` in `support/eslint-config/index.js` too.
 
 ## Theme
 
