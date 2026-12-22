@@ -30,7 +30,7 @@ const LAYER_TARGETS = {
   shared: [],
   endpoints: [],
   filters: ["endpoints"],
-  groups: ["endpoints"],
+  groups: ["shared", "endpoints"],
   // The graph and the breakdowns are two views of the same project, so neither is built from the other
   graph: ["shared", "endpoints", "filters", "groups"],
   breakdowns: ["shared", "endpoints", "filters", "groups"],

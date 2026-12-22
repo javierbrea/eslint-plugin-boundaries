@@ -1651,6 +1651,32 @@ describe("Graph", () => {
         }
       );
 
+      it("should have a node for each URL when they are by module, and count each one when they are in one group", () => {
+        // Arrange
+        const urls = analyze({
+          files: [CART],
+          dependencies: [
+            onModule(CART, "https://esm.sh/react"),
+            onModule(CART, "https://cdn.example.com/lodash.js"),
+          ],
+        });
+
+        // Act
+        const byModule = aggregateProject(urls, { externals: "by-module" });
+        const grouped = aggregateProject(urls, { externals: "grouped" });
+
+        // Assert
+        expect(describeNodes(urls, byModule)).toStrictEqual([
+          "+ element-type:module: 1 files, 1 children, in 0, out 2, inside []",
+          "= external-module:https://cdn.example.com/lodash.js: 0 files, 0 children, in 1, out 0, inside []",
+          "= external-module:https://esm.sh/react: 0 files, 0 children, in 1, out 0, inside []",
+        ]);
+        expect(describeNodes(urls, grouped)).toStrictEqual([
+          "+ element-type:module: 1 files, 1 children, in 0, out 2, inside []",
+          "+ external-modules: 0 files, 2 children, in 2, out 0, inside []",
+        ]);
+      });
+
       it("should leave the dependencies on hidden modules out of the metrics", () => {
         // Arrange
         const options: GraphOptions = { externals: "hidden" };

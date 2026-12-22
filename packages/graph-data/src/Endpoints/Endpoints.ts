@@ -46,6 +46,12 @@ const MODULE_KINDS: Readonly<
 /** A source that is a path from the folder of the file that has the dependency, and so never the one of a package */
 const RELATIVE_SOURCE = /^\.{1,2}(?:\/|$)/;
 
+/** A source that is an address and not the name of a package: an absolute path, such as `/vite.svg`, or a URL, such as `https://esm.sh/react` or `data:text/css,a{}`. Any other scheme with no `/` after it goes before a name, such as in `node:fs/promises` or `jsr:@std/path` */
+const SOURCE_WITH_NO_PACKAGE = /^(?:data:|(?:[a-z][\d+.a-z-]*:)?\/)/i;
+
+/** What joins a scheme and a scope, such as in `jsr:@std/path` */
+const SCOPE_AFTER_SCHEME = ":@";
+
 /** The path of the root of the project */
 const ROOT_PATH = ".";
 
@@ -108,10 +114,29 @@ function getModuleKind(
 }
 
 /**
+ * Names the module of a source that is not relative.
+ * @param result The result of the dependency.
+ * @param name The name of the target.
+ * @returns The name of the target for an absolute path, for a URL and when the analysis describes no source, and otherwise the name of the module without the path inside it, such as `react` or `jsr:@std/path`.
+ */
+function getModuleName(result: DependencyResult, name: string): string {
+  const { source } = result.dependency;
+  const described = result.description?.to.module.source ?? null;
+
+  if (described === null || SOURCE_WITH_NO_PACKAGE.test(source)) {
+    return name;
+  }
+  // The analysis reads a scope only at the start of a source, so of `jsr:@std/path/posix` it describes `jsr:@std`, which many packages share
+  return described.includes(SCOPE_AFTER_SCHEME)
+    ? source.split("/", 2).join("/")
+    : described;
+}
+
+/**
  * Reads what a dependency points to.
  * @param result The result of the dependency.
  * @param readEndpoint The function that gives the endpoints of the analysis.
- * @returns The endpoint of the file when the target is a file, whatever the origin of its description, and otherwise the one of its module. A module whose statement writes a relative source has the path it points to, whatever its kind, so that the same source in two folders is not the same module. Any other has the source of its description, or its name when there is none.
+ * @returns The endpoint of the file when the target is a file, whatever the origin of its description, and otherwise the one of its module. A module whose statement writes a relative source has the path it points to, whatever its kind, so that the same source in two folders is not the same module. One whose statement writes an absolute path or a URL has the name of its target. Any other has its name without the path inside it, or the name of its target when the analysis describes none.
  */
 function readTarget(
   result: DependencyResult,
@@ -129,7 +154,7 @@ function readTarget(
   // The settings can make a relative source external, and the one of its description is then only `.` or `..`, whatever the rest of it
   const key = RELATIVE_SOURCE.test(source)
     ? resolvePath(from, source)
-    : (description?.module.source ?? target.name);
+    : getModuleName(result, target.name);
 
   return readEndpoint(kind, key, description);
 }

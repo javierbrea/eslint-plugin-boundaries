@@ -11,8 +11,8 @@ The folders under `src/` are elements whose imports `eslint.config.mjs` lint-enf
 ## Hard constraints
 
 - The package runs in browsers (`.agents/rules/browser-code.md`) and keeps no state between calls.
-- `src` imports only types from `@boundaries/analysis`: the host may evaluate elsewhere, such as in a worker, and must not load the evaluation with the graph.
-- Only `Filters` imports `picomatch`, with `windows: false`: without it picomatch reads the platform of the host and, on Windows, takes a `\` of a path as a separator.
+- `src` imports only types from `@boundaries/analysis`, except in its specs: the host may evaluate elsewhere, such as in a worker, and must not load the evaluation with the graph.
+- Only `Filters` imports `picomatch`, with `windows: false`: with options that lack it, picomatch reads the platform of the host and, on Windows, takes a `\` of a path as a separator.
 - A file is identified by its path in `files` of the analysis or in the `target` of a dependency, never by a path of its description, which is relative to `boundaries/root-path`.
 - The results and the policy summaries of the analysis are returned as the same objects, never copied, so that a host finds them by identity.
 - Everything is sorted by code units, never with `localeCompare`, so that every host returns the same order.

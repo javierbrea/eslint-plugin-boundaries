@@ -1,5 +1,6 @@
 import { isExternalEndpoint } from "../Endpoints";
 import type { Endpoint, ExternalEndpoint } from "../Endpoints";
+import { compareCodeUnits } from "../Shared";
 
 import type { GraphGroupBy, GroupLevel } from "./Groups.types";
 
@@ -271,6 +272,5 @@ export function getCapturedKeys(files: readonly Endpoint[]): readonly string[] {
   const keys = files.flatMap(({ description }) =>
     Object.keys(description?.element.captured ?? {})
   );
-  // eslint-disable-next-line sonarjs/no-alphabetical-sort -- With no comparator it sorts by code units, which is the order that does not depend on the locale
-  return [...new Set(keys)].sort();
+  return [...new Set(keys)].sort(compareCodeUnits);
 }

@@ -436,6 +436,13 @@ describe("Endpoints", () => {
           "react",
         ],
         [
+          "a path of an external module with a scheme",
+          dependencyOnModule("npm:react@19/jsx-runtime"),
+          "external-module",
+          "npm:react@19",
+          "npm:react@19",
+        ],
+        [
           "a core module",
           dependencyOnModule("path"),
           "core-module",
@@ -445,6 +452,13 @@ describe("Endpoints", () => {
         [
           "a core module with a name that is not its source",
           dependencyOnModule("fs", { source: "node:fs" }),
+          "core-module",
+          "node:fs",
+          "node:fs",
+        ],
+        [
+          "a path of a core module",
+          dependencyOnModule("node:fs/promises"),
           "core-module",
           "node:fs",
           "node:fs",
@@ -804,6 +818,120 @@ describe("Endpoints", () => {
           expect(identityOf(to)).toEqual(["external-module", key]);
         }
       );
+
+      it.each([
+        [
+          "two URLs",
+          {},
+          ["https://esm.sh/react", "https://cdn.example.com/lodash.js"],
+          "https:",
+        ],
+        [
+          "two URLs with their scheme in capitals",
+          {},
+          ["HTTPS://esm.sh/react", "HTTPS://cdn.example.com/lodash.js"],
+          "HTTPS:",
+        ],
+        [
+          "two URLs with a digit and punctuation in their scheme",
+          {},
+          ["x-1.a+b://assets/logo.js", "x-1.a+b://assets/theme.js"],
+          "x-1.a+b:",
+        ],
+        [
+          "two `data:` URLs",
+          {},
+          ["data:text/javascript,1", "data:text/css,2"],
+          "data:text",
+        ],
+        [
+          "two absolute paths that the config makes external",
+          { "boundaries/flag-as-external": { outsideRootPath: true } },
+          ["/vite.svg", "/icons/cart.svg"],
+          "",
+        ],
+      ])(
+        "should be an external endpoint for each target, with its name, when they are %s, whose descriptions have the same source",
+        (_title, settings, names, source) => {
+          // Arrange
+          const analysis = analyze(
+            names.map((name) => dependencyOnModule(name)),
+            { ...SETTINGS, ...settings }
+          );
+
+          // Act
+          const { links } = readEndpoints(analysis);
+
+          // Assert
+          expect(
+            links.map(({ result }) => result.description?.to.module.source)
+          ).toEqual([source, source]);
+          expect(links.map(({ to }) => identityOf(to))).toEqual(
+            names.map((name) => ["external-module", name])
+          );
+        }
+      );
+
+      it.each([
+        [
+          "a URL",
+          {},
+          "https://esm.sh/react",
+          "https://esm.sh/react@19.2.0/index.mjs",
+        ],
+        [
+          "an absolute path",
+          { "boundaries/flag-as-external": { outsideRootPath: true } },
+          "/vite.svg",
+          "public/vite.svg",
+        ],
+      ])(
+        "should be external, with the name of its target, when its source is %s and its name is another",
+        (_title, settings, source, name) => {
+          // Arrange
+          const analysis = analyze([dependencyOnModule(name, { source })], {
+            ...SETTINGS,
+            ...settings,
+          });
+
+          // Act
+          const {
+            links: [{ to }],
+          } = readEndpoints(analysis);
+
+          // Assert
+          expect(identityOf(to)).toEqual(["external-module", name]);
+        }
+      );
+
+      it("should be one external endpoint for a package with a scheme and a scope, whatever the path inside it, and another for each package of the same scope", () => {
+        // Arrange
+        const analysis = analyze([
+          dependencyOnModule("jsr:@std/path"),
+          dependencyOnModule("https://jsr.io/@std/path/1.1.0/posix/mod.ts", {
+            source: "jsr:@std/path/posix",
+          }),
+          dependencyOnModule("jsr:@std/fs"),
+          dependencyOnModule("npm:@mui/material@7/Button"),
+          dependencyOnModule("npm:@mui/icons-material"),
+        ]);
+
+        // Act
+        const { links } = readEndpoints(analysis);
+
+        // Assert
+        expect(
+          links.map(({ result }) => result.description?.to.module.source)
+        ).toEqual(["jsr:@std", "jsr:@std", "jsr:@std", "npm:@mui", "npm:@mui"]);
+        expect(links.map(({ to }) => identityOf(to))).toEqual([
+          ["external-module", "jsr:@std/path"],
+          ["external-module", "jsr:@std/path"],
+          ["external-module", "jsr:@std/fs"],
+          ["external-module", "npm:@mui/material@7"],
+          ["external-module", "npm:@mui/icons-material"],
+        ]);
+        expect(links[1].to).toBe(links[0].to);
+      });
 
       it("should be one endpoint, whatever the file that imports it and the path inside it", () => {
         // Arrange

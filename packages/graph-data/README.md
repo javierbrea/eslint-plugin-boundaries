@@ -189,7 +189,7 @@ The last entry has `policy: null`: no policy decided the import of `react`.
 
 A module that the analysis describes as local but that is no file, such as a relative import that nothing resolves, is an `unresolved-module`. All of them are in a node of their own, `unresolved-modules`, which expands into them. It is at the first level, or inside `local` by module origin, and `externals` neither hides nor splits it.
 
-An import that nothing resolves is an `external-module` instead when `boundaries/flag-as-external` makes it external, such as every relative one with `outsideRootPath: true`, and then `externals` acts on it. In both cases, the `key` of a module whose import is relative is the path it points to: `./styles.css` in `src/helpers/a/index.js` is `src/helpers/a/styles.css`.
+An import that nothing resolves is an `external-module` instead when `boundaries/flag-as-external` makes it external, such as every relative one with `outsideRootPath: true`, and then `externals` acts on it. In both cases, the `key` of a module whose import is relative is the path it points to: `./styles.css` in `src/helpers/a/index.js` is `src/helpers/a/styles.css`. The `key` of an external module imported with an absolute path or a URL is its whole target, such as `https://esm.sh/react`.
 
 ### Filters
 

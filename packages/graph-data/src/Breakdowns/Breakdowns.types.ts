@@ -17,7 +17,7 @@ export type PolicyBreakdown = DependencySet & {
   readonly policy: PolicySummary | null;
 };
 
-/** What a project is made of, each list from the biggest to the smallest. External dependencies always count */
+/** What a project is made of. Each list goes from the biggest to the smallest, except `capturedValues`, which goes by key. External dependencies always count */
 export type ProjectBreakdowns = {
   /** The files by the first of the types of their element, with one group for those that have none */
   readonly elementTypes: readonly ProjectGroup[];
