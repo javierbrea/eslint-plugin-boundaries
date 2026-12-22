@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - chore(#687): The theme and the base components of the playground now live in their own private package, `@boundaries/ui-kit`. Nothing changes for visitors.
 
+### Fixed
+
+- fix(#691): The rows of the menus of the playground, such as the one of the examples, are as tall as intended on wide pages.
+
 ## [7.4.5] - 2026-11-24
 
 ### Added

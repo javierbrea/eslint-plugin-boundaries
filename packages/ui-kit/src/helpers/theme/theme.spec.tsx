@@ -804,6 +804,7 @@ describe("the widgets of MUI", () => {
         <Menu open anchorEl={anchor}>
           <MenuItem>First</MenuItem>
           <MenuItem selected>Second</MenuItem>
+          <MenuItem dense>Third</MenuItem>
         </Menu>
       );
     }
@@ -860,6 +861,26 @@ describe("the widgets of MUI", () => {
         "font-family": "var(--jsb-font-body)",
       });
     });
+
+    it.each([
+      ["an item", "First"],
+      ["a dense item", "Third"],
+    ])(
+      "should keep the 30 px of %s in a wide page, where MUI takes the minimum height away from the items that are not dense",
+      (_case, itemName) => {
+        // Arrange
+        renderMenu();
+        const item = view.getByRole("menuitem", { name: itemName });
+
+        // Act
+        const always = getStyle(item);
+        const widePage = getStyle(item, OWN_CLASS, "(min-width:600px)");
+
+        // Assert
+        expect(always["min-height"]).toBe("30px");
+        expect(widePage["min-height"]).toBe("30px");
+      }
+    );
 
     it("should highlight an item with the hover of a row, under the pointer and with the keyboard", () => {
       // Arrange
