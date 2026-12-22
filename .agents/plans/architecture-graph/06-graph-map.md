@@ -14,11 +14,11 @@ A new private package, `packages/graph` (`@boundaries/graph`, Nx project `graph`
 
 ## Read first
 
-- `../architecture-graph.md`: decisions 4, 6, 13, 14, 18, 19, 23, 29, 31 to 35 and 39.
+- `../architecture-graph.md`: decisions 4, 6, 13, 14, 18, 19, 23, 29, 31 to 35, 39 and 56 to 60.
 - `00-shared.md`: "How the playground and the graph work together", "Views", "Rendering library", "Cost in a browser" and "Accessibility".
 - `library-research.md`: what React Flow brings (keyboard, ARIA, tokens through CSS) and what it does not (expand and collapse, layout), its bundle size and its DOM cost per edge.
 - `browser-cost.md`: the edge counts of `packages/playground` by type and by element, and the layout times known so far.
-- `mockup/react-flow/src/main.jsx` and `mockup/react-flow/src/template.html`: the model of the Map. `00-shared.md`, "Mockups", says what the maintainer liked and what is still not liked.
+- `mockup/graph/`: the agreed look of the frame and the Map (`00-shared.md`, "Mockups").
 - `packages/graph-data/src/index.ts` and its `README.md`: `aggregateProject`, the aggregation the component calls, its `GraphOptions` and the `ProjectGraph` it returns.
 - `packages/ui-kit/AGENTS.md`, `README.md` and the three entries of `src/`: the theme, the theme root and the components to build the frame with, what a host provides, and the page object base with the test support.
 - `packages/playground/AGENTS.md`: "Host contract", "Layering", "Stack" and "Harness" are the model of this package, whose theme rules are in "Theme" of `packages/ui-kit/AGENTS.md`. Its `eslint.config.mjs`, `package.json`, `project.json`, `tsup.config.js`, `tsup.playwright.config.js`, `jest.config.cjs`, `jest.setup.cjs` and `dev/` are the files to copy from.
@@ -46,6 +46,81 @@ Out:
 - Any change to `packages/website` and the browser specs: phase 8.
 - A force layout (decision 34), a phone layout (decision 32) and opening a project from a file (decision 30).
 - The dagre engine, the synthetic projects and the timing read-outs of the mockup.
+
+## Design
+
+Agreed with the maintainer before any code. `mockup/graph/` is the model of the look, and the sections of "Steps" say what each part has to do.
+
+### Layers
+
+The layers and folder names of the playground, with these domains: `session` (the options, the selection, the last analysis), `frame`, `filters`, `inspector` and `map`. Phase 7 adds one domain per view.
+
+- `shared` imports no domain, and `session` imports no other domain. `filters`, `inspector` and each view import only `session` and `shared`. Only `app` imports `frame` and the views.
+- `@boundaries/graph-data` gives values only to `session`, and types to the rest. `@boundaries/analysis` gives types only.
+
+### Contract
+
+```ts
+export type GraphProps = {
+  readonly evaluation: GraphEvaluation;
+  readonly onOpen?: (target: GraphTarget) => void;
+  readonly guideUrl?: string;
+};
+export type GraphEvaluation =
+  | { readonly status: "current"; readonly analysis: ProjectAnalysis }
+  | { readonly status: "stale" }
+  | { readonly status: "invalid"; readonly problems: readonly GraphConfigProblem[] };
+export type GraphConfigProblem = { readonly title: string; readonly detail?: string };
+export type GraphTarget =
+  | { readonly kind: "file"; readonly path: string }
+  | { readonly kind: "dependency"; readonly ref: DependencyRef };
+```
+
+The component is `Graph`. Without `onOpen`, the rows of the inspector are text and not buttons. The entries are `.`, `./playwright` and `./style.css`, which only imports the stylesheet of React Flow: the host imports it in the chunk that loads the graph, so that the version of React Flow stays in this package.
+
+### State
+
+- The session keeps the last analysis, whether it is out of date, the options, the selection by id and the view. It aggregates again only when the analysis or the options change.
+- The filters, the inspector and the view are mounted only when there is an analysis.
+- A list with every option checked is removed from the options. A new analysis with another list of policies removes the filter by policy, which goes by index, and one without the captured key or a hidden category goes back to the default of that option.
+- Opening a node says whether it opens or closes, and never flips, so that a second press while a layout runs changes nothing.
+
+### Views
+
+A view is `{ id, label, View }` in a list of `app`. `View` takes no props and reads the hooks of `session`, and only the active one is mounted.
+
+### Layout
+
+- One level at a time: each expanded node is laid out on its own and is one box for the level that contains it. An edge goes to the level of the closest node that contains both of its ends, once per pair. With every type of `packages/playground` expanded, ELK took 113 ms this way and 1854 ms over the whole tree at once, in a drawing nine times smaller.
+- It runs only when the ids, the parents, the sizes or the ends of the edges change. The result is always one of done, cancelled, timed out or failed, and never a rejection. `elk-api.js` leaves its promise pending when the script fails to load or the worker is terminated, so the adapter settles by itself.
+- The name of the worker is a constant, as in `spawnWorker`: with a literal in the call, Rspack puts it in the runtime chunk that every page loads.
+- The limit is 20 s and the notice shows above 1000 edges.
+
+### React Flow
+
+Read in its source or seen in Chromium, with 13.0.2:
+
+- Each node carries `width`, `height` and `handles`, or no edge renders in jsdom. Positions are absolute, with no `parentId`.
+- `elevateNodesOnSelect`, `elevateEdgesOnSelect`, `nodesDraggable` and `nodesConnectable` are `false`, and `deleteKeyCode`, `multiSelectionKeyCode`, `selectionKeyCode` and `panActivationKeyCode` are `null`. The last one takes the Space key from the whole page, even while the graph is hidden.
+- The button of a node has the classes `nokey nodrag nopan` and stops the propagation of its click, or it also selects the node. jsdom does not show it: `fireEvent.keyDown` fires no click.
+- Escape on an unselected node selects it, so the Map handles Escape in the capture phase. Space on a focused node must not scroll the page.
+- The change callbacks receive a `Changeset`, read with `toArray()`.
+- Its stylesheet removes the focus outline and brings its own colors: the nodes and the edges take `FOCUS_RING`, and the `--xy-*` variables take the tokens.
+- `minZoom` is under its default of 0.5.
+
+### Tasks
+
+One at a time, except the last one, whose part outside `packages/graph` can run beside 5, 6 or 7.
+
+1. The policies of `@boundaries/ui-kit` shared from `support/eslint-config`, for the playground and the graph.
+2. `OptionMenu` in `@boundaries/ui-kit`: a button that opens a menu of options, of which one or several are checked.
+3. The package, the contract, the session, the frame and the harness.
+4. The layout adapter and its worker.
+5. The filters.
+6. The inspector, with the overview.
+7. The Map, with the keyboard checklist run by hand in the harness.
+8. The project of the size of `packages/playground` for the harness, and the measurements.
+9. The docs and the scripts of the repository.
 
 ## Steps
 
@@ -83,7 +158,7 @@ Every change goes through the `implement-change` skill. The package, its entries
 
 ### The Map
 
-- It opens as decision 35 says: one circle per element type, as big as its files are many, no file category hidden (decision 40), thin translucent edges with no numbers. A group of modules has no files, so its size comes from `childCount`, and a node that is one module has neither, so it needs a size of its own. `getSize`, `CircleNode`, `OpenType`, `DirectEdge` and `focusFlow` of the mockup are the model: each edge is one curve from circle to circle, not the route that ELK returns.
+- It opens as decision 35 says: one circle per element type, as big as its files are many, no file category hidden (decision 40), thin translucent edges with no numbers. A group of modules has no files, so its size comes from `childCount`, and a node that is one module has neither, so it needs a size of its own. `src/MapView.jsx` of the mockup is the model: each edge is one curve from circle to circle, not the route that ELK returns, with the bend that crosses the fewest circles.
 - Selecting a node dims what it does not touch. Every node with `expandable` expands into its children and collapses again, through a button inside the node with an accessible name that can give its `childCount`. The nodes nest at any depth, such as type, element and file, or one level per folder (decision 52), where the mockup has only types and elements.
 - An expanded node stays in `nodes`, before its children, which name it in `parent`. No edge ends at it, and its figures are the ones of its content, so a sum over the nodes leaves it out.
 - Each node and edge has an accessible label that says what it is and its counts, as the `ariaLabel` values of the mockup do.
@@ -92,9 +167,9 @@ Every change goes through the `implement-change` skill. The package, its entries
 
 ### The layout
 
-- An adapter in a `helper` element is the only code that knows the engine: it takes the visible nodes with their sizes and parents and the edges, and returns positions and a way to stop. It nests groups at any depth. `layoutWithElk` of the mockup holds the ELK options to start from.
+- An adapter in a `helper` element is the only code that knows the engine: it takes the visible nodes with their sizes and parents and the edges, and returns positions and a way to stop. It nests groups at any depth. `src/layout.js` of the mockup holds the ELK options.
 - ELK runs in a web worker that the package creates as `spawnWorker` does, so that the bundler of each host finds its script. A new layout stops the one in flight.
-- A layout has a time limit, after which it stops and the Map says so, and a control cancels it while it runs. The previous drawing stays on screen meanwhile.
+- A layout has a time limit, after which it stops and the Map says so, and a control cancels it while it runs. After either one, a control tries again. The previous drawing stays on screen meanwhile.
 - Above the threshold of visible edges, which are the `edges` of the graph, the Map shows a notice that suggests a higher minimum weight (decision 31). The threshold starts at 1000 and is a constant of the package. Measure the layout between 600 and 5000 edges, which `browser-cost.md` leaves unmeasured, and set the value from it.
 
 ### The repository
@@ -112,8 +187,8 @@ Each acceptance criterion of #691:
 
 | Criterion | Check |
 | --- | --- |
-| The Map of an analysis as big as `packages/playground` (725 files, 2740 dependencies), by element type, is laid out in under 1 s and the page keeps responding | In the harness, in Chromium, median of at least 5 runs of the time from the request to the positions, and the longest gap between two frames meanwhile, measured as `useFreezeMeter` of the mockup does; the gap stays near one frame. Both numbers go in the pull request description |
-| Keyboard: move between nodes and edges, select, expand, clear | A spec per action where jsdom can run it, and the checklist run by hand in the harness in both themes: Tab reaches every node and edge, Enter selects, the button of a type expands and collapses it, Escape clears |
+| The Map of an analysis as big as `packages/playground` (725 files, 2740 dependencies), by element type, is laid out in under 1 s and the page keeps responding | In the harness, in Chromium, median of at least 5 runs of the time from the request to the positions, and the longest gap between two frames meanwhile, measured as `useFreezeMeter` of `mockup/react-flow/` does; the gap stays near one frame. Both numbers go in the pull request description |
+| Keyboard: move between nodes and edges, select, expand, clear | A spec per action where jsdom can run it, and the checklist run by hand in the harness in both themes: Tab reaches every node and edge, Enter selects, the button of a type expands and collapses it, Escape clears, and what has the focus is visible |
 | Both themes from the design tokens, no color of its own | No color literal under `packages/graph/src`, with the command below the table, and the screenshots of both themes |
 | Unit tests and `check:all` | The command above, with coverage at 100% outside barrels, page objects, mocks and test support, as in the playground |
 
@@ -139,12 +214,7 @@ Also checked:
 
 ## Open points
 
-- **The name of the component and of its props.** Default: `Graph`, as `Playground` in its package, with the names the design step gives the props.
-- **The third status when #688 is not merged.** Default: `{ status: "invalid"; problems }`, each problem with a title and a detail as text, after the sketch of `engine-cut.md` ("What the playground emits"), and a hand-off to phase 8 to match it with what the playground emits.
-- **Where the names of the ui-kit molecules live.** `UI_KIT_MOLECULES` and `UI_KIT_PROVIDERS` are constants of `packages/playground/eslint.config.mjs`, and a second consumer needs them. Default: move them to `support/eslint-config`, with the policies built from them when the layers of both packages have the same names.
-- **The React Flow stylesheet.** The playground exports no CSS file and adds no global style, and React Flow ships `dist/style.css`. Default: the host imports the stylesheet inside the chunk that loads the graph, the README says so as part of the host contract, and the harness does the same.
-- **The script of the ELK worker.** `elkjs` ships it as `elkjs/lib/elk-worker.min.js`, used with `elkjs/lib/elk-api.js` on the page. Default: a `*.worker.ts` file of the adapter element that imports it, built as a separate entry as `evaluation.worker` is in `packages/playground/tsup.config.js`, with `elkjs` external. Check it in the harness and with the bundler of the website before settling.
-- **The time limit of a layout.** Default: the 30 s of the mockup, lowered if the measurement between 600 and 5000 edges supports it.
-- **What jsdom can test of the Map.** Whether React Flow renders nodes and handles keys in jsdom was not tried. Default: try it with the `ResizeObserver` support that the playground has in `src/shared/testing/resizeObserver`; what cannot run there is covered by a browser spec in phase 8 and listed in the hand-off.
-- **The analysis of the size of `packages/playground` for the harness.** `spike/read-project.mjs` reads the package but writes the shape of the mockup. Default: a script under `packages/graph/dev/` that reads it and calls `@boundaries/analysis`, generating the fixture on demand, with nothing of the plan referenced. Since #695 and #703, the current tree has fewer files than the 725 of the acceptance criterion, so the script reads the commit that `browser-cost.md` ("Method") names.
-- **What is still not liked of the mockup.** The drawing is tall and narrow, and the arrow heads are hard to see from far. Default: try the ELK direction and spacing options and a larger marker, and show the result to the maintainer in the pull request.
+- **The third status when #688 is not merged.** The one of "Contract", with a hand-off to phase 8 to match it with what the playground emits.
+- **The color of an edge with nothing decided**, neither allowed nor disallowed. Default: the muted tone of the mockup, shown in the pull request.
+- **The cost of the DOM above 1500 edges** was not measured. Default: measure it in task 8, and render only what is on screen only if frames drop, because it takes nodes out of the order of Tab.
+- **The analysis of the size of `packages/playground` for the harness.** Default: a script under `packages/graph/dev/` that reads it and calls `@boundaries/analysis`, generating the fixture on demand, with nothing of the plan referenced. Since #695 and #703, the current tree has fewer files than the 725 of the acceptance criterion, so the script reads the commit that `browser-cost.md` ("Method") names.

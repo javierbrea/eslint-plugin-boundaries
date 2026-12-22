@@ -147,7 +147,11 @@ export function evaluateProject(analysis: ConfigAnalysis, project: Pick<Project,
 
 ### Mockups
 
-Both are under `mockup/` and read `mockup/data.json`, the real dependencies of `packages/playground` with 19 invented violations marked `inv: 1`. They are models of the look and the behavior, not code to carry over.
+They are under `mockup/`, and are models of the look and the behavior, not code to carry over. The two first ones read `mockup/data.json`, the real dependencies of `packages/playground` with 19 invented violations marked `inv: 1`.
+
+#### The mockup of phase 6: the frame and the Map
+
+`mockup/graph/` is the look that the maintainer agreed on 2026-12-22 (decisions 56 to 60). It runs the built `@boundaries/ui-kit`, `@boundaries/analysis` and `@boundaries/graph-data`, over the examples of the playground and over `packages/playground` with 19 invented violations that its own config disallows. `read-project.mjs` reads the package, `make-data.mjs` writes the data and `build.mjs` the page, into `dist/` (git-ignored); the head of each one says how to run it. The other three views are empty tabs in it.
 
 #### The first mockup: the four views
 

@@ -1,0 +1,16 @@
+/* The page around the graph, standing in for the website, and the controls of the mockup */
+html, body { height: 100%; }
+body { margin: 0; background: var(--jsb-paper); color: var(--jsb-ink); font: 14px/1.45 var(--jsb-font-body); }
+#app { height: 100%; min-height: 620px; display: flex; flex-direction: column; box-sizing: border-box; padding: 12px 16px 16px; }
+.wait { margin: auto; color: var(--jsb-muted); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 6px 10px; border: 1px dashed var(--jsb-line-strong); border-radius: 6px; font-size: 13px; color: var(--jsb-muted); }
+.controls b { color: var(--jsb-warn); font-weight: 600; }
+.controls label { display: inline-flex; align-items: center; gap: 6px; }
+.controls select, .controls button { font: inherit; color: var(--jsb-ink); background: var(--jsb-card); border: 1px solid var(--jsb-line-strong); border-radius: 6px; padding: 4px 8px; max-width: 100%; }
+.controls button { cursor: pointer; }
+.controls :focus-visible { outline: 2px solid var(--jsb-accent); outline-offset: 2px; }
+.controls .read { margin-left: auto; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.host { display: flex; gap: 4px; margin-top: 12px; }
+.host span { padding: 8px 16px; font: 600 14px var(--jsb-font-display); color: var(--jsb-muted); border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.host [aria-current] { color: var(--jsb-ink); background: var(--jsb-card); border-color: var(--jsb-line-strong); margin-bottom: -1px; position: relative; z-index: 1; }
+.stage { flex: 1; min-height: 0; border: 1px solid var(--jsb-line-strong); border-radius: 0 8px 8px 8px; overflow: hidden; background: var(--jsb-card); }

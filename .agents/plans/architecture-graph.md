@@ -1,6 +1,6 @@
 # Architecture graph plan
 
-**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704, so phase 6 is the next one of the graph. Phases 4 and 10 can start at any time, both into `release`. The others wait for their blockers.
+**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704, so phase 6 is the next one of the graph: its look was agreed on 2026-12-22 over `mockup/graph/`, and its design is in its file. Phases 4 and 10 can start at any time, both into `release`. The others wait for their blockers.
 
 ## Where it lives
 
@@ -20,7 +20,7 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | `architecture-graph/engine-cut.md` | Working on phase 4: what the playground emits, and whether a real project fits the input of `@boundaries/analysis` |
 | `architecture-graph/library-research.md` | Choosing or using the library of the Map: what was measured of Cytoscape.js, React Flow and Sigma |
 | `architecture-graph/browser-cost.md` | Sizing anything by the size of a project: what the evaluation, its reply and the aggregation cost in a browser |
-| `architecture-graph/mockup/` | Looking at or changing the mockups: `index.html`, the four views with Cytoscape.js and Sigma, and `react-flow/`, the Map with React Flow and ELK; both read `data.json` |
+| `architecture-graph/mockup/` | Looking at or changing the mockups: `graph/`, the frame and the Map as agreed for phase 6; `index.html`, the four views with Cytoscape.js and Sigma, and `react-flow/`, the first Map with React Flow and ELK, which both read `data.json` |
 | `architecture-graph/spike/` | Reading a real project again, or measuring it: the two scripts that produced the data of the mockup, `graph-libraries/`, the benchmarks of `library-research.md`, and `browser-cost/`, the scripts of `browser-cost.md` |
 
 ## Phases
@@ -48,7 +48,7 @@ The numbers are the ones the maintainer agreed on 2026-11-22, so phase 10, added
 
 ## Decisions
 
-Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (12 to 48; 41 to 43 at the start of phase 2, 44 to 48 during it and its review, recorded in #695), and 2026-12-22 (49 to 52 at the start of phase 5, 53 to 55 after its review, recorded in #704). They have no public link: the issues of phase 1 record the ones their readers need.
+Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (12 to 48; 41 to 43 at the start of phase 2, 44 to 48 during it and its review, recorded in #695), and 2026-12-22 (49 to 52 at the start of phase 5, 53 to 55 after its review, recorded in #704; 56 to 60 at the start of phase 6, over its mockup). They have no public link: the issues of phase 1 record the ones their readers need.
 
 1. The graph is first drawn on the website, over the sketch that the user edits in the playground. The local app is out of this plan.
 2. `@boundaries/analysis` evaluates a whole project: it takes the config as an object, the files and the dependencies, and returns the descriptions and the verdicts. It is extracted from the playground from the start, so that no later refactor is needed.
@@ -105,6 +105,11 @@ Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (
 53. The modules that nothing resolves are in a group of their own, `unresolved-modules`, apart from the files with no type, so that a group of files never shows a dependency back that does not exist. A module imported with a relative path, unresolved or flagged as external, is named by the path it points to.
 54. An expanded group with no files leaves the graph when the minimum weight drops its last edge, as any node with no files and no edges does.
 55. A changed id of a node is a MAJOR of `@boundaries/graph-data`, because a host keeps the ids of the expanded nodes.
+56. The Map goes from left to right.
+57. With nothing selected, the inspector shows an overview: the disallowed edges, the pairs that depend on each other, the policies that decide nothing, the unknown files and the legend.
+58. The filters at first sight are the "group by", the verdict, the external modules, the minimum weight and the path. The others are behind "More filters".
+59. Grouped by element, the Map draws the elements side by side, not inside their type.
+60. Opening a node takes the view to it, and closing it keeps the zoom. The Map fits whole again only when the project, the "group by" or a filter changes.
 
 ## Open questions
 
