@@ -117,7 +117,7 @@ export function evaluateProject(analysis: ConfigAnalysis, project: Pick<Project,
 - A dependency is read only through a node whose selector is a built-in selector of its syntax and its import kind, with the `name` and `kind` of that node (decision 47); the analysis describes and evaluates through a `Policies` instance of `@boundaries/policies` per normalized settings object, freed with the analysis (decision 46).
 - The engine of the playground is an adapter. It parses the text, calls `analyzeConfig` and `evaluateProject` with `getFiles(sketch)` and each dependency plus its source, and maps the output back to the `Evaluation` the panes read: paths to ranges (the default at the options when `default` is not written), one ranged `PolicyRef` per policy built once per config text, and `config-unparsed` when the text does not parse, which it analyzes as an empty config. `E/engine.types.ts` re-exports the description types and `SkipReason` of the package with their names and shapes (decision 42), and `E/index.ts` did not change, so no page code did.
 
-`@boundaries/graph-data` takes the `ProjectAnalysis` (decision 14); `engine-cut.md`, "Input of `@boundaries/graph-data`", lists what it reads of it.
+`@boundaries/graph-data` takes the `ProjectAnalysis` (decision 14). `packages/graph-data/src/index.ts` is its interface, and its `README.md` explains the options, the figures of a node and what each metric counts.
 
 ### How the playground and the graph work together
 
@@ -138,7 +138,7 @@ export function evaluateProject(analysis: ConfigAnalysis, project: Pick<Project,
 
 - Group by: element type, element, captured value, file category, module origin, folder.
 - Filters: verdict, deciding policy, kind, syntax, relationship, externals, file category, minimum weight, path glob. The file categories are the ones the config defines; the graph has no notion of a test file and hides nothing at start (decision 40).
-- Metrics: groups that depend on each other, fan-in and fan-out, policies that decide nothing, unclassified files.
+- Metrics: groups that depend on each other, fan-in and fan-out, policies that decide nothing, files that match no element and no category (decision 51), ignored files.
 - A selection lists the real dependencies behind a node or an edge.
 - The Map opens as a summary: one circle per element type, thin edges with no numbers, and the detail on demand by selecting or expanding (decision 35).
 - The four views stay, as the first mockup draws them (decision 37). The Map has the layered layout only in its first version (decision 34). Composition draws sorted bars, one breakdown at a time behind tabs: files by type, by captured value and by category, and dependencies by deciding policy.
@@ -176,7 +176,7 @@ React Flow (`@xyflow/react`) renders the Map, with its attribution visible (deci
 
 ### Cost in a browser
 
-`browser-cost.md` holds the measurement. For `packages/playground`, 725 files and 2740 dependencies, the evaluation in the worker takes about 0.4 s and grows with the dependencies; replying with both forms adds 3 ms, and the aggregation takes 0.3 ms. A sketch of the website, with tens of files, is far under that. What limits the Map is the number of edges that the layout has to place.
+`browser-cost.md` holds the measurement. For `packages/playground`, 725 files and 2740 dependencies, the evaluation in the worker takes about 0.4 s and grows with the dependencies; replying with both forms adds 3 ms, and `aggregateProject` takes about 3 ms, measured in Node.js. A sketch of the website, with tens of files, is far under that. What limits the Map is the number of edges that the layout has to place.
 
 ### Accessibility
 

@@ -19,7 +19,7 @@ A new private package, `packages/graph` (`@boundaries/graph`, Nx project `graph`
 - `library-research.md`: what React Flow brings (keyboard, ARIA, tokens through CSS) and what it does not (expand and collapse, layout), its bundle size and its DOM cost per edge.
 - `browser-cost.md`: the edge counts of `packages/playground` by type and by element, and the layout times known so far.
 - `mockup/react-flow/src/main.jsx` and `mockup/react-flow/src/template.html`: the model of the Map. `00-shared.md`, "Mockups", says what the maintainer liked and what is still not liked.
-- `packages/graph-data/src/index.ts` and its `README.md`, which phase 5 creates: the aggregation the component calls.
+- `packages/graph-data/src/index.ts` and its `README.md`: `aggregateProject`, the aggregation the component calls, its `GraphOptions` and the `ProjectGraph` it returns.
 - `packages/ui-kit/AGENTS.md`, `README.md` and the three entries of `src/`: the theme, the theme root and the components to build the frame with, what a host provides, and the page object base with the test support.
 - `packages/playground/AGENTS.md`: "Host contract", "Layering", "Stack" and "Harness" are the model of this package, whose theme rules are in "Theme" of `packages/ui-kit/AGENTS.md`. Its `eslint.config.mjs`, `package.json`, `project.json`, `tsup.config.js`, `tsup.playwright.config.js`, `jest.config.cjs`, `jest.setup.cjs` and `dev/` are the files to copy from.
 - `packages/playground/src/domains/evaluation/helpers/evaluator/spawnWorker.ts` and its TSDoc: how a package creates a worker that the bundler of each host finds.
@@ -71,25 +71,31 @@ Every change goes through the `implement-change` skill. The package, its entries
 ### The frame
 
 - The switch of views is drawn from a list of registered views, so that phase 7 adds three entries and no frame code.
-- The "group by" and every filter of `00-shared.md` ("Views") are controls of the frame, and their state is the options of `@boundaries/graph-data`. A change aggregates again and never asks for an evaluation.
+- The "group by" and every filter of `00-shared.md` ("Views") are controls of the frame, and their state is the `GraphOptions` of `@boundaries/graph-data`, which holds the ids of the expanded nodes too. A change aggregates again and never asks for an evaluation.
+- The captured keys that the "group by" offers are the `capturedKeys` of the graph. The externals start `grouped` (decision 49).
+- A group with `key: null` has no text of its own: the frame says what is missing, by its `kind`. The ignored files are in that group, and `metrics.ignoredFiles` tells them apart. `external-modules` and `unresolved-modules` also have `key: null`, and their `kind` is their name.
+- The control of the path glob says that it matches whole paths: `src/domains/session` alone matches nothing, and `src/domains/session/**` matches the folder.
+- The filter by deciding policy takes indexes, with `null` for the default. The dependencies that no policy decided have no value in it: they are kept only when the filter is not set.
+- A control collapses every expanded node. The one inside a node is not enough: with a minimum weight above 1, an expanded group with no files, such as the external modules, leaves the graph when none of its edges reaches the minimum (decision 54), and its id stays in `expanded`.
 - The metrics of the aggregation are on screen at all times.
 - The inspector lists the dependencies behind the selected node or edge, each with its verdict and its deciding policy, shown by its name when it has one and by its position when it has none (decision 39). Activating a row calls the callback of the host. The list is complete, so that it is the keyboard and screen reader reading of what the Map draws (decision 33).
 - The frame and the inspector are `@boundaries/ui-kit` and MUI components, not the plain HTML of the mockups. A domain-free component that the ui-kit lacks is added there, not in this package.
 
 ### The Map
 
-- It opens as decision 35 says: one circle per element type, as big as its files are many, no file category hidden (decision 40), thin translucent edges with no numbers. `getSize`, `CircleNode`, `OpenType`, `DirectEdge` and `focusFlow` of the mockup are the model: each edge is one curve from circle to circle, not the route that ELK returns.
-- Selecting a node dims what it does not touch. A type expands into its elements and collapses again, through a button inside the node with an accessible name.
+- It opens as decision 35 says: one circle per element type, as big as its files are many, no file category hidden (decision 40), thin translucent edges with no numbers. A group of modules has no files, so its size comes from `childCount`, and a node that is one module has neither, so it needs a size of its own. `getSize`, `CircleNode`, `OpenType`, `DirectEdge` and `focusFlow` of the mockup are the model: each edge is one curve from circle to circle, not the route that ELK returns.
+- Selecting a node dims what it does not touch. Every node with `expandable` expands into its children and collapses again, through a button inside the node with an accessible name that can give its `childCount`. The nodes nest at any depth, such as type, element and file, or one level per folder (decision 52), where the mockup has only types and elements.
+- An expanded node stays in `nodes`, before its children, which name it in `parent`. No edge ends at it, and its figures are the ones of its content, so a sum over the nodes leaves it out.
 - Each node and edge has an accessible label that says what it is and its counts, as the `ariaLabel` values of the mockup do.
 - The React Flow attribution stays visible (decision 18): no option hides it.
 - Colors come from the theme of `@boundaries/ui-kit` and the tokens only: teal allowed, dashed vermilion disallowed, orange for both directions, in both themes.
 
 ### The layout
 
-- An adapter in a `helper` element is the only code that knows the engine: it takes the visible nodes with their sizes and the edges, and returns positions and a way to stop. `layoutWithElk` of the mockup holds the ELK options to start from.
+- An adapter in a `helper` element is the only code that knows the engine: it takes the visible nodes with their sizes and parents and the edges, and returns positions and a way to stop. It nests groups at any depth. `layoutWithElk` of the mockup holds the ELK options to start from.
 - ELK runs in a web worker that the package creates as `spawnWorker` does, so that the bundler of each host finds its script. A new layout stops the one in flight.
 - A layout has a time limit, after which it stops and the Map says so, and a control cancels it while it runs. The previous drawing stays on screen meanwhile.
-- Above the threshold of visible edges the Map shows a notice that suggests a higher minimum weight (decision 31). The threshold starts at 1000 and is a constant of the package. Measure the layout between 600 and 5000 edges, which `browser-cost.md` leaves unmeasured, and set the value from it.
+- Above the threshold of visible edges, which are the `edges` of the graph, the Map shows a notice that suggests a higher minimum weight (decision 31). The threshold starts at 1000 and is a constant of the package. Measure the layout between 600 and 5000 edges, which `browser-cost.md` leaves unmeasured, and set the value from it.
 
 ### The repository
 

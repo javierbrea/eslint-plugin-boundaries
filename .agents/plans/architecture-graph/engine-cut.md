@@ -1,6 +1,6 @@
 # The cut of the engine: `@boundaries/analysis`
 
-What phases 4 and 5 read of the cut that phase 2 made (#695). Read from the code on 2026-11-22; decisions 13, 14, 16 and 29 of the index. "The package" below is `@boundaries/analysis`. Paths are relative to `packages/playground/` unless they start with another package; `E/` is `src/domains/evaluation/helpers/engine/`, the adapter over the package.
+What phase 4 reads of the cut that phase 2 made (#695). Read from the code on 2026-11-22; decisions 13, 14, 16 and 29 of the index. "The package" below is `@boundaries/analysis`. Paths are relative to `packages/playground/` unless they start with another package; `E/` is `src/domains/evaluation/helpers/engine/`, the adapter over the package.
 
 ## Does a real project fit?
 
@@ -31,7 +31,3 @@ Decisions 13 and 14 of the index.
 - When the config text does not parse there is no analysis of it: the playground emits a third status with the detail of the error (decision 29), such as `{ status: "invalid"; problems }`, whose exact shape the phase that adds the prop settles.
 
 Of what the mockup reads from `data.json`, the analysis holds everything except the text of each policy, which `spike/compact.mjs` makes from the normalized policy and the playground slices from the config text by range. The label of a policy in the graph can be built from its index, its action and its `from` and `to` names, with no text. The mockup uses none of the element type, file category and rule summaries.
-
-## Input of `@boundaries/graph-data`
-
-The `ProjectAnalysis` type of the package (decision 14). What it reads of it: of each file, the element (`types`, `path`, `captured`, `parents`, `isUnknown`) and the file categories; of each dependency, its `ref`, its `target`, `syntax` and `importKind`, the module `origin` and `source` of its target, its `kind`, `nodeKind` and `relationship`, and its verdict with the index of the deciding policy; of each policy, `index`, `action`, `from`, `to`, `decided` and `disallowed`.
