@@ -1,6 +1,7 @@
 import { CACHE_KEY, ROOT_CLASS } from "@/helpers/theme";
 
 import { OWN_CLASS } from "./emittedStyle.constants";
+import type { ContainerStyle } from "./emittedStyle.types";
 
 /**
  * Lists the CSS rules that the components inserted in the document. Their Emotion style elements are in the head of the page and not in the root element, so the rules remain after the components unmount.
@@ -84,4 +85,37 @@ export function getStyle(
   });
 
   return declarations;
+}
+
+/**
+ * Tells whether a rule is a container query. jsdom parses it, and has no `CSSContainerRule` in its window to compare it with.
+ * @param rule The rule.
+ * @returns Whether it is.
+ */
+function isContainerRule(rule: CSSRule): rule is CSSContainerRule {
+  return rule.cssText.startsWith("@container");
+}
+
+/**
+ * Reads what the container queries declare for an element, which jsdom keeps but never applies.
+ * @param element The element.
+ * @returns One per query that names a class of the element, in the order they were inserted.
+ */
+export function getContainerStyles(element: HTMLElement): ContainerStyle[] {
+  return getInsertedRules()
+    .filter(isContainerRule)
+    .flatMap((container) =>
+      Array.from(container.cssRules)
+        .filter((rule) => rule instanceof CSSStyleRule)
+        .filter(({ selectorText }) => element.matches(selectorText))
+        .map(({ style }) => ({
+          condition: container.conditionText,
+          style: Object.fromEntries(
+            Array.from(style).map((property) => [
+              property,
+              style.getPropertyValue(property),
+            ])
+          ),
+        }))
+    );
 }

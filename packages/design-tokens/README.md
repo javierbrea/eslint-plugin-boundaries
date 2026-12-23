@@ -1,6 +1,6 @@
 # @boundaries/design-tokens
 
-The design tokens and the self-hosted fonts of JS Boundaries. It is private: the [website](../website) and the dev harness of the [playground](../playground) load it with `workspace:`, so that both render with the same colors, typefaces and radii, in both themes.
+The design tokens and the self-hosted fonts of JS Boundaries. It is private: the [website](../website) and the dev harnesses of the [playground](../playground) and the [graph](../graph) load it with `workspace:`, so that all of them render with the same colors, typefaces and radii, in both themes.
 
 ## Contents
 
@@ -36,7 +36,7 @@ export default {
 };
 ```
 
-With Vite, as the harness of the playground does:
+With Vite, as the harnesses of the playground and the graph do:
 
 ```js
 // vite.config.js

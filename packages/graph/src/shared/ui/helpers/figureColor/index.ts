@@ -1,0 +1,1 @@
+export { getFigureColor } from "./figureColor";

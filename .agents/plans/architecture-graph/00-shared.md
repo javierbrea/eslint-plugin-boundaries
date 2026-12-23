@@ -125,7 +125,7 @@ export function evaluateProject(analysis: ConfigAnalysis, project: Pick<Project,
 - The host composes both. On the website, the playground stays mounted and hidden while the graph is on screen, so that the session and the worker are kept.
 - The playground gets an input to open a file or a dependency, so that a selection in the graph leads back to the editor.
 - The switch between both is a row of tabs that the host draws above them (decision 28).
-- When the config text does not parse, the playground emits a third status with the detail of the error, and the graph says why it draws nothing (decision 29).
+- When the config text does not parse, the playground emits a third status with the detail of the error, and the graph says why it draws nothing (decision 29). The graph takes it as `{ status: "invalid", problems }`, where each problem has a `title` and an optional `detail` (`GraphEvaluation` in `packages/graph/src/contract/`).
 
 ### Views
 
@@ -143,40 +143,33 @@ export function evaluateProject(analysis: ConfigAnalysis, project: Pick<Project,
 - The Map opens as a summary: one circle per element type, thin edges with no numbers, and the detail on demand by selecting or expanding (decision 35).
 - The four views stay, as the first mockup draws them (decision 37). The Map has the layered layout only in its first version (decision 34). Composition draws sorted bars, one breakdown at a time behind tabs: files by type, by captured value and by category, and dependencies by deciding policy.
 - A policy is shown by its name when it has one, and by its position when it has none. The name is a new optional property of a policy of `boundaries/dependencies` (decision 39).
-- A graph too big for the layered layout starts collapsed by element type, its layout has a time limit and can be cancelled, and a notice suggests a higher minimum weight (decision 31). The notice shows above 1000 visible edges, a starting value that the phase of the Map tunes.
+- A graph too big for the layered layout starts collapsed by element type, its layout has a time limit and can be cancelled, and a notice suggests a higher minimum weight (decision 31). The notice shows above 1000 visible edges and a layout stops after 20 s (`EDGE_NOTICE_THRESHOLD` and `LAYOUT_TIME_LIMIT` of `packages/graph`), both checked against measurements ("Cost in a browser").
 
 ### Mockups
 
-Both are under `mockup/` and read `mockup/data.json`, the real dependencies of `packages/playground` with 19 invented violations marked `inv: 1`. They are models of the look and the behavior, not code to carry over.
+`mockup/index.html` has the four views and is a model of the look and the behavior of the three that are left, not code to carry over. It is a page fragment that fetches `mockup/data.json`, the real dependencies of `packages/playground` with 19 invented violations marked `inv: 1`, so it is opened through a static server (such as `python3 -m http.server` in `mockup/`), not from the file system. The maintainer saw it on 2026-11-20 and liked it, and Focus, Matrix and Composition stay as it draws them (decision 37).
 
-#### The first mockup: the four views
-
-`mockup/index.html` is a page fragment that fetches `mockup/data.json`, so it is opened through a static server (such as `python3 -m http.server` in `mockup/`), not from the file system. The maintainer saw it on 2026-11-20 and liked it; no view was confirmed or dropped yet.
-
-- It has the four views, the two placements of the switch, and the map with Cytoscape.js (layered with dagre, or force, and elements nested in their type) and with Sigma (force only).
+- Its Map, with Cytoscape.js and Sigma, and its frame, filters and inspector, in plain HTML, are superseded by `packages/graph`, built after a second mockup whose look the maintainer agreed on 2026-12-22 (decisions 56 to 60).
 - It was never seen rendered by the session that wrote it: only the syntax of its script was checked.
-- Missing: the filters by deciding policy, relationship and path glob, the "module origin" grouping, and expanding a type into its elements with a click (it is done by changing "Group by").
-- React Flow is not in it: it needs React and its stylesheet, which a single page cannot load. Comparing it needs the Vite harness of the playground or a separate build.
-- Its frame, filters and inspector are plain HTML, not the MUI components of the playground.
-
-#### The React Flow mockup: the Map
-
-`mockup/react-flow/` draws the Map with React Flow and ELK, over the same `data.json`. `node build.mjs <folder with node_modules>` writes `dist/` (git-ignored): the page with its script inlined, the ELK worker and the data. The packages are the ones of `spike/graph-libraries/package.json`.
-
-- Its look is the one of decision 35, in its second version: the first one drew boxes, every file and numbered edges along the routes of ELK, and the maintainer found it too hard to read.
-- A type is one circle, or a group with its elements when expanded. The edges are aggregated between whatever is visible and drawn as one curve from circle to circle; the routes that ELK can return are not used.
-- It shows the time of each layout and the longest time the page did not respond meanwhile, and it can switch to dagre on the page thread and to synthetic projects of 600 and 5000 links to compare. A layout in the worker can be cancelled and stops after 30 s.
-- Seen rendered on 2026-11-22 in headless Chromium, in both themes: 18 nodes and 65 edges were laid out in about 160 ms; with every type expanded, 137 nodes and 371 edges in about 0.5 s, with no frame of the page longer than 17 ms.
-- Not liked yet: the drawing is tall and narrow, so the names are small until the user zooms, and the arrow heads are hard to see from far.
-- Missing: the filters other than the minimum weight and the tests, the other "group by" values, externals, and the views other than the Map.
 
 ### Rendering library
 
-React Flow (`@xyflow/react`) renders the Map, with its attribution visible (decision 18). Its nodes are React components styled with the tokens, and it brings keyboard and ARIA support. ELK (`elkjs`) computes the layered layout in a web worker, behind an adapter, and each edge is one curve between two circles, not the route that ELK returns (decision 35; decision 19 which also holds the conditions of its license). `mockup/react-flow/` shows both.
+React Flow (`@xyflow/react`) renders the Map, with its attribution visible (decision 18). Its nodes are React components styled with the tokens, and it brings keyboard and ARIA support. ELK (`elkjs`) computes the layered layout in a web worker, behind an adapter, and each edge is one curve between two circles, not the route that ELK returns (decision 35; decision 19 which also holds the conditions of its license). Both are in `packages/graph/src/domains/map/`.
 
 ### Cost in a browser
 
-`browser-cost.md` holds the measurement. For `packages/playground`, 725 files and 2740 dependencies, the evaluation in the worker takes about 0.4 s and grows with the dependencies; replying with both forms adds 3 ms, and `aggregateProject` takes about 3 ms, measured in Node.js. A sketch of the website, with tens of files, is far under that. What limits the Map is the number of edges that the layout has to place.
+`browser-cost.md` holds the measurement. For `packages/playground`, 725 files and 2740 dependencies, the evaluation in the worker takes about 0.4 s and grows with the dependencies; replying with both forms adds 3 ms, and `aggregateProject` takes about 3 ms, measured in Node.js. A sketch of the website, with tens of files, is far under that. What limits the Map is how many edges can be read, and not the layout. Measured on 2026-12-22 in the harness of `packages/graph`, built for production, in headless Chromium on an Apple M1 Pro, over the same 725 files (medians of 7 runs):
+
+| What is open | Circles | Edges | From the request to the positions | From the request to the drawing |
+| --- | --- | --- | --- | --- |
+| Nothing, by element type | 19 | 113 | 178 ms | 208 ms |
+| Every type | 142 | 848 | 225 ms | 323 ms |
+| 118 groups more | 745 | 2510 | 574 ms | 896 ms |
+
+- During the layout the page keeps drawing: the longest gap between two frames is 17 ms, and 33 ms in the worst run with 2510 edges. Drawing the result then holds the page for 67 ms with 848 edges and 283 ms with 2510.
+- The Map renders everything, also what is out of sight, so that Tab reaches it. With 2510 edges a frame takes 18 ms while moving and 34 ms while zooming.
+- The groups still read with 848 edges and not with 2510, which is why the notice shows above 1000.
+- A synthetic graph with every node on one level is the hardest case for ELK: 0.8 s with 1000 edges, 7 s with 5000 and 20 s with 10,000.
 
 ### Accessibility
 
@@ -201,7 +194,7 @@ Each item is an acceptance criterion of the issue of the phase named.
 - The extraction of `@boundaries/analysis` changes no behavior of the playground: its unit suite and the e2e suite of the website (`test/website-e2e`) pass with no assertion changed other than the imports (phase 2). The same holds for `@boundaries/ui-kit` (phase 3).
 - With no `onEvaluationChange` prop, the playground behaves as today, and replying with both forms adds under 1% to the round trip of the evaluation of `packages/playground`, as `browser-cost.md` measured it (phase 4).
 - `@boundaries/graph-data` imports no React and no browser API, and runs in Node.js (phase 5).
-- The Map of an analysis as big as `packages/playground`, 725 files and 2740 dependencies, is laid out by element type in under 1 s and never blocks the page; above 1000 visible edges it shows the notice of decision 31 (phase 6).
+- The Map of an analysis as big as `packages/playground`, 725 files and 2740 dependencies, is laid out by element type in under 1 s and never blocks the page; above 1000 visible edges it shows the notice of decision 31 (phase 6, done).
 - The Map is operable with the keyboard, and every dependency that a view draws can be reached in the matrix or in the lists of the inspector (phases 6 and 7).
 - The code of the graph, React Flow and the ELK worker load only when the graph is opened, not with the home page or with the playground (phase 8).
 - The example that the playground opens with is drawn, a disallowed dependency of the sketch shows as one in the graph, and selecting it leads to its file in the editor (phase 8).

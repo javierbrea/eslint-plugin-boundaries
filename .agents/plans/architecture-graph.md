@@ -1,6 +1,6 @@
 # Architecture graph plan
 
-**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704, so phase 6 is the next one of the graph. Phases 4 and 10 can start at any time, both into `release`. The others wait for their blockers.
+**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704. Phase 6 is implemented in #706, so phase 7 is the next one of the graph once it merges. Phases 4 and 10 can start at any time, both into `release`. Phase 8 waits for phases 4 and 6, and phase 9 for the views and the website.
 
 ## Where it lives
 
@@ -12,7 +12,6 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | --- | --- |
 | `architecture-graph/00-shared.md` | Working on any phase: the design of the graph, its acceptance and what the mockups are |
 | `architecture-graph/04-playground-emits-evaluation.md` | Working on phase 4, #688 |
-| `architecture-graph/06-graph-map.md` | Working on phase 6, #691 |
 | `architecture-graph/07-graph-views.md` | Working on phase 7, #692 |
 | `architecture-graph/08-website-graph.md` | Working on phase 8, #693 |
 | `architecture-graph/09-docs-and-closing.md` | Working on phase 9, #694 |
@@ -20,7 +19,7 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | `architecture-graph/engine-cut.md` | Working on phase 4: what the playground emits, and whether a real project fits the input of `@boundaries/analysis` |
 | `architecture-graph/library-research.md` | Choosing or using the library of the Map: what was measured of Cytoscape.js, React Flow and Sigma |
 | `architecture-graph/browser-cost.md` | Sizing anything by the size of a project: what the evaluation, its reply and the aggregation cost in a browser |
-| `architecture-graph/mockup/` | Looking at or changing the mockups: `index.html`, the four views with Cytoscape.js and Sigma, and `react-flow/`, the Map with React Flow and ELK; both read `data.json` |
+| `architecture-graph/mockup/` | Working on phase 7: `index.html`, the four views as the maintainer saw them on 2026-11-20, and the `data.json` it reads |
 | `architecture-graph/spike/` | Reading a real project again, or measuring it: the two scripts that produced the data of the mockup, `graph-libraries/`, the benchmarks of `library-research.md`, and `browser-cost/`, the scripts of `browser-cost.md` |
 
 ## Phases
@@ -32,7 +31,7 @@ The plan is committed on the integration branch `feat/architecture-graph`, throu
 | 3. Extract `@boundaries/ui-kit` | #687 | `refactor/687/ui-kit-package` | nothing | `release` | `refactor(ui-kit): extract the theme and the ui-kit from the playground` | #703 |
 | 4. The playground talks to the graph: `onEvaluationChange`, both forms in the reply of the worker, the input that opens a target | #688 | `feat/688/playground-emits-evaluation` | 2, 3 | `release` | `feat(playground): emit the evaluation and open a target` | none |
 | 5. `@boundaries/graph-data` | #690 | `feat/690/graph-data` | 2 | `feat/architecture-graph` | `feat(graph-data): aggregate an evaluated project into a graph` | #704 |
-| 6. `@boundaries/graph`: the frame, the filters, the inspector and the Map | #691 | `feat/691/graph-map` | 3, 5 | `feat/architecture-graph` | `feat(graph): add the graph component with the Map` | none |
+| 6. `@boundaries/graph`: the frame, the filters, the inspector and the Map | #691 | `feat/691/graph-map` | 3, 5 | `feat/architecture-graph` | `feat(graph): add the graph component with the Map` | #706 |
 | 7. The Focus, Matrix and Composition views, in one pull request | #692 | `feat/692/graph-views` | 6 | `feat/architecture-graph` | `feat(graph): add the Focus, Matrix and Composition views` | none |
 | 8. The graph on the website | #693 | `feat/693/website-graph` | 4, 6 | `feat/architecture-graph` | `feat(website): add the architecture graph to the playground page` | none |
 | 9. Docs and closing: the guide, a screenshot of the graph in the playground section of the home page, the graph in the README, the plan removed | #694 | `docs/694/architecture-graph` | 7, 8 | `feat/architecture-graph` | `docs(website): document the architecture graph` | none |
@@ -48,7 +47,7 @@ The numbers are the ones the maintainer agreed on 2026-11-22, so phase 10, added
 
 ## Decisions
 
-Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (12 to 48; 41 to 43 at the start of phase 2, 44 to 48 during it and its review, recorded in #695), and 2026-12-22 (49 to 52 at the start of phase 5, 53 to 55 after its review, recorded in #704). They have no public link: the issues of phase 1 record the ones their readers need.
+Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (12 to 48; 41 to 43 at the start of phase 2, 44 to 48 during it and its review, recorded in #695), and 2026-12-22 (49 to 52 at the start of phase 5, 53 to 55 after its review, recorded in #704; 56 to 60 at the start of phase 6, over its mockup). They have no public link: the issues of phase 1 record the ones their readers need.
 
 1. The graph is first drawn on the website, over the sketch that the user edits in the playground. The local app is out of this plan.
 2. `@boundaries/analysis` evaluates a whole project: it takes the config as an object, the files and the dependencies, and returns the descriptions and the verdicts. It is extracted from the playground from the start, so that no later refactor is needed.
@@ -105,6 +104,11 @@ Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (
 53. The modules that nothing resolves are in a group of their own, `unresolved-modules`, apart from the files with no type, so that a group of files never shows a dependency back that does not exist. A module imported with a relative path, unresolved or flagged as external, is named by the path it points to.
 54. An expanded group with no files leaves the graph when the minimum weight drops its last edge, as any node with no files and no edges does.
 55. A changed id of a node is a MAJOR of `@boundaries/graph-data`, because a host keeps the ids of the expanded nodes.
+56. The Map goes from left to right.
+57. With nothing selected, the inspector shows an overview: the disallowed edges, the pairs that depend on each other, the policies that decide nothing, the unknown files and the legend.
+58. The filters at first sight are the "group by", the verdict, the external modules, the minimum weight and the path. The others are behind "More filters".
+59. Grouped by element, the Map draws the elements side by side, not inside their type.
+60. Opening a node takes the view to it, and closing it keeps the zoom. The Map fits whole again only when the project, the "group by" or a filter changes.
 
 ## Open questions
 

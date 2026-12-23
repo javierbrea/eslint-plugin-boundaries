@@ -19,6 +19,16 @@
         },
         "^build"
       ]
+    },
+    "check:types": {
+      // The type check covers eslint.config.js, and the shared config that it imports
+      "dependsOn": [
+        {
+          "target": "eslint:config",
+          "projects": ["eslint-config"]
+        },
+        "^build"
+      ]
     }
   },
   "implicitDependencies": [

@@ -140,6 +140,9 @@ dist-playwright
 # E2E performance fixture (generated)
 test/eslint-plugin-e2e/test/fixtures/performance/
 
+# Project of the graph harness (generated)
+packages/graph/dev/fixtures/
+
 # Browser e2e results (Playwright)
 test/browser-e2e/test-results/
 test/website-e2e/test-results/

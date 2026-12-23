@@ -41,6 +41,9 @@ const DARK_BACKDROP = "rgba(0, 0, 0, 0.55)";
 /** Shadow of the dialogs, the only one that is not a token */
 const DIALOG_SHADOW = "0 30px 80px -30px rgba(0, 0, 0, 0.5)";
 
+/** Minimum height of an item of a menu, at any width of the page */
+const MENU_ITEM_MIN_HEIGHT = 30;
+
 /**
  * Look of the MUI widgets that the panes use, from the approved mockup: a pane that renders one of them needs no styles of its own. Values are `var(--jsb-*)` strings, so they follow the host's theme through CSS only, and nothing reads the palette at runtime.
  */
@@ -272,7 +275,9 @@ const WIDGETS: Components<Omit<Theme, "components">> = {
     styleOverrides: {
       root: ({ theme }) => ({
         ...theme.typography.body1,
-        minHeight: 30,
+        minHeight: MENU_ITEM_MIN_HEIGHT,
+        // MUI takes the minimum height away from an item that is not dense from this width of the page up
+        [theme.breakpoints.up("sm")]: { minHeight: MENU_ITEM_MIN_HEIGHT },
         padding: "0 10px",
         borderRadius: 4,
         // The item that the pointer or the arrows are on
