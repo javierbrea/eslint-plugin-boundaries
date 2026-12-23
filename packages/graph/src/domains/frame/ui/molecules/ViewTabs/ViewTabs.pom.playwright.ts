@@ -1,6 +1,8 @@
 import { Pom } from "@boundaries/ui-kit/playwright";
 import type { Locator } from "@playwright/test";
 
+import { SettingsMenuPom } from "@/domains/frame/ui/atoms/SettingsMenu/SettingsMenu.pom.playwright";
+
 import { GUIDE_LINK_LABEL, VIEW_TABS_TEST_ID } from "./ViewTabs.constants";
 
 /** Page object of the view tabs, in a browser */
@@ -53,6 +55,14 @@ export class ViewTabsPom extends Pom {
    */
   get guideHref(): Promise<string | null> {
     return this.readAttribute("href", this.guideLink);
+  }
+
+  /**
+   * The settings of the graph, at the end of the row.
+   * @returns The page object of the settings.
+   */
+  get settings(): SettingsMenuPom {
+    return this.childPom(SettingsMenuPom);
   }
 
   /**

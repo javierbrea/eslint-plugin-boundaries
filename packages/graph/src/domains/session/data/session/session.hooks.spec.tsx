@@ -10,6 +10,7 @@ import {
 
 import {
   useAnalysis,
+  useAnimations,
   useGraph,
   useGraphOptions,
   useIsStale,
@@ -219,6 +220,35 @@ describe("Session hooks", () => {
     });
   });
 
+  describe("useAnimations", () => {
+    it("should be auto until the user chooses", () => {
+      // Arrange
+      const { result } = renderHookInSession(useAnimations);
+
+      // Act
+      const animations = result.current;
+
+      // Assert
+      expect(animations).toBe("auto");
+    });
+
+    it.each(["on", "off"] as const)(
+      "should be %s when the user chooses it, and auto again after it",
+      (chosen) => {
+        // Arrange
+        const { result, results, actions } = renderHookInSession(useAnimations);
+
+        // Act
+        actions.setAnimations(chosen);
+        actions.setAnimations("auto");
+
+        // Assert
+        expect(results).toEqual(["auto", chosen, "auto"]);
+        expect(result.current).toBe("auto");
+      }
+    );
+  });
+
   describe("useIsStale", () => {
     it("should say that a current analysis is up to date", () => {
       // Arrange
@@ -252,6 +282,7 @@ describe("Session hooks", () => {
       actions.setExpanded(NODE_ID, true);
       actions.select({ kind: "node", id: NODE_ID });
       actions.showView("matrix");
+      actions.setAnimations("off");
 
       // Assert
       expect(results).toHaveLength(1);

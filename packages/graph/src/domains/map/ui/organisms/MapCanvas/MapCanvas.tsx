@@ -8,6 +8,7 @@ import {
 import type { StateTone } from "@boundaries/ui-kit";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { Controls, ReactFlow } from "@xyflow/react";
 import type {
   EdgeChangeset,
@@ -36,6 +37,7 @@ import {
   getEdgeOpacity,
   getLabelScale,
   getMapFocus,
+  getMapMotion,
   getRingScale,
   getTouched,
   isFarZoom,
@@ -51,6 +53,7 @@ import {
   markNodes,
 } from "./flowElements";
 import {
+  ANIMATED_FADE_ATTRIBUTE,
   ARIA_LABELS,
   BOX_CLASS,
   CLEAR_FILTERS_LABEL,
@@ -138,11 +141,14 @@ const Drawing = styled("div")({
   [`& ${EDGE}.${TOUCHED_CLASS}, & ${EDGE}:hover, & ${EDGE}:focus-visible`]: {
     "--lit-opacity": 1,
   },
-  // What the selection does not touch fades, except the boxes, which hold what it touches, and what has the focus. It fades at once: a transition gives each node and each edge an animation and a layer of its own, and a large Map then takes several times longer to show a selection
+  // What the selection does not touch fades, except the boxes, which hold what it touches, and what has the focus
   [`&[${FOCUSED_ATTRIBUTE}] ${NODE}:not(.${TOUCHED_CLASS}):not(.${BOX_CLASS}):not(:focus-within)`]:
     { opacity: 0.2 },
   [`&[${FOCUSED_ATTRIBUTE}] ${EDGE}:not(.${TOUCHED_CLASS}):not(:focus-visible)`]:
     { opacity: 0.06 },
+  // It depends on nothing of the selection, so that what faded also comes back little by little. Only the opacity of the whole node or edge changes so: a line under the pointer is lit at once
+  [`&[${ANIMATED_FADE_ATTRIBUTE}] ${NODE}, &[${ANIMATED_FADE_ATTRIBUTE}] ${EDGE}`]:
+    { transition: DIMMED.transition },
 });
 
 // It only holds the arrow heads, which the edges draw
@@ -195,6 +201,7 @@ function isOutOfSight(element: DOMRect, canvas: DOMRect): boolean {
  * @param props.expandedIds The ids of the nodes that the user has opened.
  * @param props.isDimmed Whether what is drawn is out of date, or about to be replaced.
  * @param props.isEmpty Whether the graph has nothing to draw.
+ * @param props.animations What the user chose about the animations.
  * @param props.onSelect Called when the user selects a node or an edge, or nothing.
  * @param props.onToggle Called when the user opens or closes a node.
  * @param props.onClearFilters Called when the user removes the filters that leave nothing to draw. Without it no filter is set.
@@ -208,6 +215,7 @@ export function MapCanvas({
   expandedIds,
   isDimmed,
   isEmpty,
+  animations,
   onSelect,
   onToggle,
   onClearFilters,
@@ -231,6 +239,14 @@ export function MapCanvas({
 
   const drawn = drawing ?? NO_DRAWING;
   const { graph, placement } = drawn;
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)"
+  );
+  const { isFadeAnimated, isMoveAnimated } = getMapMotion(
+    graph,
+    animations,
+    prefersReducedMotion
+  );
   const selectedId =
     selection?.kind === "node"
       ? selection.node.id
@@ -345,10 +361,12 @@ export function MapCanvas({
       <Drawing
         {...{
           [FOCUSED_ATTRIBUTE]: touched.nodes.size > 0 ? "" : undefined,
+          [ANIMATED_FADE_ATTRIBUTE]: isFadeAnimated ? "" : undefined,
           [FAR_ATTRIBUTE]: isFar ? "" : undefined,
         }}
         style={{
-          ...(isDimmed ? DIMMED : UNDIMMED),
+          opacity: (isDimmed ? DIMMED : UNDIMMED).opacity,
+          transition: isMoveAnimated ? DIMMED.transition : undefined,
           ...({
             "--label-scale": labelScale,
             "--ring-scale": ringScale,
@@ -417,7 +435,11 @@ export function MapCanvas({
           <Controls showInteractive={false} position="bottom-left" />
           <DrawListener onDraw={checkFocus} />
           {flow === null ? null : (
-            <ViewPlacer flow={flow} mapFocus={mapFocus} />
+            <ViewPlacer
+              flow={flow}
+              mapFocus={mapFocus}
+              isAnimated={isMoveAnimated}
+            />
           )}
         </ReactFlow>
       </Drawing>

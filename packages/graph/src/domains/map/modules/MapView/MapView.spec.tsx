@@ -694,6 +694,31 @@ describe("MapView", () => {
     });
   });
 
+  describe("the animations", () => {
+    it("should follow the setting of the session, without another layout and without moving the view", async () => {
+      // Arrange
+      const { map, actions } = await renderMap();
+      map.canvas.zoom("Zoom in");
+      const { view, transitions: auto } = map.canvas;
+
+      // Act
+      actions.setAnimations("on");
+      await wait();
+      const { view: viewOn, transitions: on } = map.canvas;
+      // The view would go to its place at once with this one, and only later with the other
+      actions.setAnimations("off");
+      await wait();
+
+      // Assert
+      // The user of the specs asked for less motion. There are 6 nodes and 7 edges
+      expect(auto).toEqual(new Array(13).fill(""));
+      expect(on).toEqual(new Array(13).fill("opacity 120ms ease-out"));
+      expect(map.canvas.transitions).toEqual(auto);
+      expect([viewOn, map.canvas.view]).toEqual([view, view]);
+      expect(countLayouts()).toBe(1);
+    });
+  });
+
   describe("a graph with too many edges", () => {
     it("should say so once it is drawn, and hide the smallest edges with its button", async () => {
       // Arrange

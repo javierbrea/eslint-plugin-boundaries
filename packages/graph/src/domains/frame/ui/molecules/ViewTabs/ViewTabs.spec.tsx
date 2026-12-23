@@ -13,14 +13,17 @@ const FOCUS = { id: "focus", label: "Focus" };
 /**
  * Renders the tabs of three views, with the first one selected.
  * @param changes What differs from it.
- * @returns The page object of the tabs, the spy that receives the view that is chosen, and the function that changes the props.
+ * @returns The page object of the tabs, the spies that receive the view and the setting of the animations that are chosen, and the function that changes the props.
  */
 function renderTabs(changes: Partial<ViewTabsProps> = {}): {
   tabs: ViewTabsPom;
   onSelect: jest.Mock<void, [string]>;
+  onAnimationsChange: jest.Mock<void, [ViewTabsProps["animations"]]>;
   change: (next: Partial<ViewTabsProps>) => void;
 } {
   const onSelect: jest.Mock<void, [string]> = jest.fn();
+  const onAnimationsChange: jest.Mock<void, [ViewTabsProps["animations"]]> =
+    jest.fn();
 
   /**
    * Draws the tabs in the root element of a component.
@@ -36,6 +39,8 @@ function renderTabs(changes: Partial<ViewTabsProps> = {}): {
           onSelect={onSelect}
           panelId="panel"
           isStale={false}
+          animations="auto"
+          onAnimationsChange={onAnimationsChange}
           {...props}
         />
       </ThemeRoot>
@@ -47,6 +52,7 @@ function renderTabs(changes: Partial<ViewTabsProps> = {}): {
   return {
     tabs: new ViewTabsPom(),
     onSelect,
+    onAnimationsChange,
     change: (next) => rerender(draw({ ...changes, ...next })),
   };
 }
@@ -176,7 +182,7 @@ describe("ViewTabs", () => {
     });
 
     it.each([
-      ["at the end of the row", undefined, []],
+      ["before the settings", undefined, []],
       ["next to the link to the guide", "/docs/graph", ["Graph guide"]],
     ])("should be %s, out of the list of tabs", (_place, guideUrl, after) => {
       // Arrange
@@ -190,7 +196,9 @@ describe("ViewTabs", () => {
         "MapMatrixFocus",
         "Out of date: the project has changed",
         ...after,
+        "",
       ]);
+      expect(tabs.isSettingsLast).toBe(true);
       expect(isNamedList).toBe(true);
     });
 
@@ -211,7 +219,7 @@ describe("ViewTabs", () => {
   });
 
   describe("the guide", () => {
-    it("should link to the guide at the end of the row, in the same page", () => {
+    it("should link to the guide after the mark and before the settings, in the same page", () => {
       // Arrange
       const { tabs } = renderTabs({ guideUrl: "/docs/guides/graph" });
 
@@ -222,7 +230,7 @@ describe("ViewTabs", () => {
       expect(guideHref).toBe("/docs/guides/graph");
       expect(guideTarget).toBeNull();
       expect(guideIcon.isRendered).toBe(true);
-      expect(rowTexts.at(-1)).toBe("Graph guide");
+      expect(rowTexts).toEqual(["MapMatrixFocus", "", "Graph guide", ""]);
       expect(tabs.isNamedList).toBe(true);
     });
 
@@ -236,6 +244,53 @@ describe("ViewTabs", () => {
       // Assert
       expect(hasGuideLink).toBe(false);
       expect(guideIcon.isRendered).toBe(false);
+    });
+  });
+
+  describe("the settings", () => {
+    it.each([
+      ["with the link to the guide", "/docs/graph"],
+      ["without the link to the guide", undefined],
+    ])("should end the row %s, out of the list of tabs", (_case, guideUrl) => {
+      // Arrange
+      const { tabs } = renderTabs({ guideUrl });
+
+      // Act
+      const { isSettingsLast, isNamedList, hasGuideLink } = tabs;
+
+      // Assert
+      expect(isSettingsLast).toBe(true);
+      expect(isNamedList).toBe(true);
+      expect(hasGuideLink).toBe(guideUrl !== undefined);
+    });
+
+    it("should be apart from what is before them, and as wide with any room", () => {
+      // Arrange
+      const { tabs } = renderTabs();
+
+      // Act
+      const { settingsPlace } = tabs;
+
+      // Assert
+      expect(settingsPlace).toEqual({ flexShrink: "0", marginLeft: "12px" });
+    });
+
+    it("should show the choice about the animations and tell another one", () => {
+      // Arrange
+      const { tabs, onAnimationsChange, onSelect } = renderTabs({
+        animations: "on",
+      });
+      const { settings } = tabs;
+      settings.open();
+      const { checkedLabels } = settings;
+
+      // Act
+      settings.pick("Off");
+
+      // Assert
+      expect(checkedLabels).toEqual(["On"]);
+      expect(onAnimationsChange.mock.calls).toEqual([["off"]]);
+      expect(onSelect).not.toHaveBeenCalled();
     });
   });
 });

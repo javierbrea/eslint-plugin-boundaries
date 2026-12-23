@@ -1,6 +1,6 @@
 import type { IconName } from "./Icon.types";
 
-/** Paths of the icons in a 16×16 view box, as the approved mockup draws them. `collapse` and `chevron-down` draw the same path. */
+/** Paths of the icons in a 16×16 view box, as the approved mockup draws them. The mockup has no `gear`. `collapse` and `chevron-down` draw the same path. */
 export const ICON_PATHS: Readonly<Record<IconName, string>> = {
   check: "M3 8.5l3.2 3L13 4.5",
   cross: "M4 4l8 8M12 4l-8 8",
@@ -17,4 +17,5 @@ export const ICON_PATHS: Readonly<Record<IconName, string>> = {
   collapse: "M4 6l4 4 4-4",
   help: "M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z M6.1 6.1a2 2 0 0 1 3.9.5c0 1.4-2 1.6-2 3 M8 11.9v.01",
   info: "M8 7.5v4 M8 4.5v.01 M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z",
+  gear: "M6.5 3.2L6.7 1.1L9.3 1.1L9.5 3.2L11.3 4.3L13.3 3.4L14.6 5.7L12.9 7L12.9 9L14.6 10.3L13.3 12.6L11.3 11.7L9.5 12.8L9.3 14.9L6.7 14.9L6.5 12.8L4.7 11.7L2.7 12.6L1.4 10.3L3.1 9L3.1 7L1.4 5.7L2.7 3.4L4.7 4.3z M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
 };

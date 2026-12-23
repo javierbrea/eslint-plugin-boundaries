@@ -181,6 +181,14 @@ export class MapCanvasPom extends Pom {
   }
 
   /**
+   * How the whole drawing goes from faded to opaque, and back.
+   * @returns The computed `transition`, which is empty when it changes at once.
+   */
+  get dimTransition(): string {
+    return getComputedStyle(this.drawing).transition;
+  }
+
+  /**
    * How the nodes and the edges go from one style to another, such as when they fade.
    * @returns The computed `transition` of each one, in the order of the document, which is empty when nothing changes it.
    */

@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - chore(#687): The theme and the base components of the playground now live in their own private package, `@boundaries/ui-kit`. Nothing changes for visitors.
 - chore(#691): `@boundaries/ui-kit` has a menu of options and a field that waits for the user to stop typing, and the texts of `@boundaries/design-tokens` name the graph, which is not on the site yet. Nothing changes for visitors.
+- chore(#707): `@boundaries/ui-kit` has a gear icon, which changes nothing for visitors.
 
 ### Fixed
 

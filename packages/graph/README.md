@@ -4,6 +4,8 @@ A React component that draws the architecture of a project evaluated against a b
 
 The Map draws a circle for each group of files, larger with more files, and a line for the dependencies between two groups, thicker with more of them. A dashed line has a dependency that the config does not allow. The user opens a group to see what it contains, selects a group or a line to read its details, and filters what is drawn. It works with the keyboard too: Tab goes through the groups and the lines, Enter and Space select, and Escape clears the selection.
 
+The settings menu, whose button is a gear at the end of the row of tabs, says when the Map animates its changes: always, never, or, with `Auto`, while the user does not ask the system for less motion, and without the fade of a selection in a large Map.
+
 ## Usage
 
 A host evaluates the project with [`@boundaries/analysis`](../analysis) and passes to the component what it knows about the evaluation, each time it changes:

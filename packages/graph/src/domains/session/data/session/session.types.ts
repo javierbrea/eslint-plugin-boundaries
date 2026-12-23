@@ -14,6 +14,7 @@ import type {
   GraphSelection,
   SelectedItem,
 } from "@/domains/session/helpers/selection";
+import type { AnimationsSetting } from "@/domains/session/helpers/settings";
 
 /** What the provider keeps between renders */
 export type SessionState = {
@@ -31,6 +32,8 @@ export type SessionState = {
   readonly toggledNode: ToggledNode | null;
   /** The id of the view that the user has chosen, or `null` until then */
   readonly viewId: string | null;
+  /** When the graph animates what changes. It is not one of the options, because it changes nothing of what the graph shows */
+  readonly animations: AnimationsSetting;
 };
 
 /** Asks the host to open a file or a dependency */
@@ -57,7 +60,7 @@ export type SessionContent =
 /** What the hooks read */
 export type Session = Pick<
   SessionState,
-  "options" | "toggledNode" | "viewId"
+  "animations" | "options" | "toggledNode" | "viewId"
 > & {
   /** What there is to show */
   readonly content: SessionContent;
@@ -77,4 +80,6 @@ export type SessionActions = {
   readonly select: (selection: GraphSelection | null) => void;
   /** Shows a view */
   readonly showView: (viewId: string) => void;
+  /** Chooses when the graph animates what changes */
+  readonly setAnimations: (animations: AnimationsSetting) => void;
 };

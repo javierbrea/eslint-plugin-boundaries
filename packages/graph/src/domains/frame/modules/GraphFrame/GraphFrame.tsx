@@ -6,6 +6,7 @@ import { MetricsBar } from "@/domains/frame/ui/molecules/MetricsBar";
 import { ViewTabs } from "@/domains/frame/ui/molecules/ViewTabs";
 import { FrameLayout } from "@/domains/frame/ui/templates/FrameLayout";
 import {
+  useAnimations,
   useIsStale,
   useSessionActions,
   useSessionContent,
@@ -16,7 +17,7 @@ import { GRAPH_FRAME_TEST_ID } from "./GraphFrame.constants";
 import type { GraphFrameProps } from "./GraphFrame.types";
 
 /**
- * The frame of the graph: the tabs of the views, the filters, the view on screen, the inspector and the metrics. While there is no graph, because the project is being evaluated for the first time or its config cannot be read, it says so in the place of the view and mounts nothing that reads the graph.
+ * The frame of the graph: the tabs of the views with the settings, the filters, the view on screen, the inspector and the metrics. While there is no graph, because the project is being evaluated for the first time or its config cannot be read, it says so in the place of the view and mounts nothing that reads the graph.
  * @param props GraphFrame props.
  * @param props.views The views that the user can choose.
  * @param props.filters The filters.
@@ -33,7 +34,8 @@ export function GraphFrame({
   const content = useSessionContent();
   const isStale = useIsStale();
   const viewId = useViewId();
-  const { showView } = useSessionActions();
+  const animations = useAnimations();
+  const { showView, setAnimations } = useSessionActions();
   const panelId = useId();
 
   const isReady = content.status === "ready";
@@ -50,6 +52,8 @@ export function GraphFrame({
         // While the project loads there is nothing on screen to be out of date
         isStale={content.status !== "loading" && isStale}
         guideUrl={guideUrl}
+        animations={animations}
+        onAnimationsChange={setAnimations}
       />
     ),
     viewLabel: label,

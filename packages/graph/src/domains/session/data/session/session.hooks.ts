@@ -5,6 +5,7 @@ import type { Context } from "react";
 
 import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 import type { SelectedItem } from "@/domains/session/helpers/selection";
+import type { AnimationsSetting } from "@/domains/session/helpers/settings";
 
 import type {
   OpenTarget,
@@ -115,6 +116,14 @@ export function useToggledNode(): ToggledNode | null {
  */
 export function useViewId(): string | null {
   return useSession().viewId;
+}
+
+/**
+ * Reads when the graph animates what changes.
+ * @returns The setting, which is `auto` until the user chooses another.
+ */
+export function useAnimations(): AnimationsSetting {
+  return useSession().animations;
 }
 
 /**

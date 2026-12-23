@@ -14,7 +14,8 @@ export type IconName =
   | "reset"
   | "collapse"
   | "info"
-  | "help";
+  | "help"
+  | "gear";
 
 /** Props of the `Icon` component. */
 export type IconProps = {

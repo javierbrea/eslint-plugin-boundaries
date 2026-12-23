@@ -5,6 +5,7 @@ import type {
   GraphSelection,
   SelectedItem,
 } from "@/domains/session/helpers/selection";
+import type { AnimationsSetting } from "@/domains/session/helpers/settings";
 
 /** Props of {@link MapCanvas} */
 export type MapCanvasProps = {
@@ -18,6 +19,8 @@ export type MapCanvasProps = {
   isDimmed: boolean;
   /** Whether the graph has nothing to draw */
   isEmpty: boolean;
+  /** What the user chose about the animations */
+  animations: AnimationsSetting;
   /** Called when the user selects a node or an edge of the drawing, or nothing with `null` */
   onSelect: (selection: GraphSelection | null) => void;
   /** Called with the id of a node and whether to open it. It must be the same function in every render, or each node is drawn again */

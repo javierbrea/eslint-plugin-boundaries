@@ -16,6 +16,7 @@ export const INITIAL_STATE: SessionState = {
   selection: null,
   toggledNode: null,
   viewId: null,
+  animations: "auto",
 };
 
 /**

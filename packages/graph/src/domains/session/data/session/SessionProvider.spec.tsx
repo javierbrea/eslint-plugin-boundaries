@@ -14,6 +14,7 @@ import {
 } from "@/shared/testing/analyses";
 
 import {
+  useAnimations,
   useGraphOptions,
   useIsStale,
   useOpenTarget,
@@ -335,6 +336,56 @@ describe("SessionProvider", () => {
 
       // Assert
       expect(aggregateProject).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("the animations", () => {
+    /**
+     * Renders what a session shows and when it animates it.
+     * @returns The render.
+     */
+    function renderAnimated() {
+      return renderHookInSession(() => ({
+        ...useShown(),
+        animations: useAnimations(),
+      }));
+    }
+
+    it("should change nothing of what is shown, nor aggregate it again", () => {
+      // Arrange
+      const { result, actions } = renderAnimated();
+      const { content, options } = result.current;
+      jest.mocked(aggregateProject).mockClear();
+
+      // Act
+      actions.setAnimations("off");
+
+      // Assert
+      expect(result.current.animations).toBe("off");
+      expect(result.current.content).toBe(content);
+      expect(result.current.options).toBe(options);
+      expect(aggregateProject).not.toHaveBeenCalled();
+    });
+
+    it.each<[string, GraphEvaluation]>([
+      ["a stale evaluation", STALE],
+      ["an invalid config", INVALID],
+      [
+        "a new analysis",
+        { status: "current", analysis: OTHER_POLICIES_ANALYSIS },
+      ],
+    ])("should stay as the user chose with %s", (_case, evaluation) => {
+      // Arrange
+      const { result, actions, receive } = renderAnimated();
+      actions.setAnimations("on");
+      const { content, isStale } = result.current;
+
+      // Act
+      receive(evaluation);
+
+      // Assert
+      expect(result.current).not.toMatchObject({ content, isStale });
+      expect(result.current.animations).toBe("on");
     });
   });
 
