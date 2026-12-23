@@ -5,6 +5,7 @@ import { getLeastWeight } from "@/domains/map/ui/helpers/mapDrawing";
 import { LayoutStatus } from "@/domains/map/ui/molecules/LayoutStatus";
 import { MapCanvas } from "@/domains/map/ui/organisms/MapCanvas";
 import {
+  useAnimations,
   useGraph,
   useGraphOptions,
   useIsStale,
@@ -35,6 +36,7 @@ function MapViewContent(): ReactNode {
   const options = useGraphOptions();
   const selection = useSelection();
   const isStale = useIsStale();
+  const animations = useAnimations();
   const { drawing, phase, cancel, retry } = useLayout(graph, useToggledNode());
   const { changeOptions, select, setExpanded } = useSessionActions();
   // The edges are hard to read once they are drawn. Before, there is a layout to talk about
@@ -61,6 +63,7 @@ function MapViewContent(): ReactNode {
       expandedIds={options.expanded ?? NO_IDS}
       isDimmed={isStale || phase === "placing"}
       isEmpty={graph.nodes.length === 0}
+      animations={animations}
       // The drawing may be older than the graph, which then does not have all that can be pressed
       onSelect={(pressed) =>
         select(findSelection(graph, pressed) === null ? null : pressed)

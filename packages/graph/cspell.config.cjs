@@ -7,6 +7,8 @@ module.exports = createConfig({
   // Names of the libraries the graph uses and of the bundler of the website, and the words of ARIA and of React Flow
   words: [
     "elkjs",
+    "haspopup",
+    "menuitemradio",
     "nodrag",
     "nokey",
     "nopan",

@@ -9,7 +9,9 @@ import {
   createEdge,
   createNode,
 } from "@/domains/map/ui/helpers/mapDrawing/mapDrawing.mock";
+import type { ToggledNode } from "@/domains/session/helpers/graphOptions";
 import type { SelectedItem } from "@/domains/session/helpers/selection";
+import type { AnimationsSetting } from "@/domains/session/helpers/settings";
 
 import { MapCanvas } from "./MapCanvas";
 import { MapCanvasPom } from "./MapCanvas.pom";
@@ -42,9 +44,13 @@ const PROPS: MapCanvasProps = {
   expandedIds: ["a"],
   isDimmed: false,
   isEmpty: false,
+  animations: "auto",
   onSelect: () => {},
   onToggle: () => {},
 };
+
+/** How what fades little by little does it */
+const FADE = "opacity 120ms ease-out";
 
 /** What a spec gets from the canvas that it renders */
 type Rendered = {
@@ -129,6 +135,61 @@ function listenToPage(signal: AbortSignal): string[] {
 
   document.addEventListener("keydown", ({ key }) => keys.push(key), { signal });
   return keys;
+}
+
+/**
+ * Says whether the user asked for less motion. Without it, a spec has a user who did and never changes it.
+ * @param startsReduced Whether the user asked for it from the start.
+ * @returns Changes it while the canvas is on screen, as the settings of the system do.
+ */
+function mockMotion(startsReduced: boolean): (isReduced: boolean) => void {
+  const listeners = new Set<() => void>();
+  let isReduced = startsReduced;
+
+  jest.spyOn(window, "matchMedia").mockImplementation(
+    (query) =>
+      ({
+        get matches() {
+          return query === "(prefers-reduced-motion: reduce)" && isReduced;
+        },
+        media: query,
+        // The theme of MUI listens with the old methods
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: (_type: string, listener: () => void) => {
+          listeners.add(listener);
+        },
+        removeEventListener: (_type: string, listener: () => void) => {
+          listeners.delete(listener);
+        },
+      }) as unknown as MediaQueryList
+  );
+  return (next) => {
+    isReduced = next;
+    act(() => listeners.forEach((listener) => listener()));
+  };
+}
+
+/**
+ * Builds a drawing of 24 nodes, where some depend on others.
+ * @param edgeCount How many edges it has.
+ * @param toggledNode The node that the user opened or closed.
+ * @returns The drawing.
+ */
+function createLargeDrawing(
+  edgeCount: number,
+  toggledNode: ToggledNode | null = null
+): MapDrawing {
+  const ids = Array.from({ length: 24 }, (_, index) => `n${index}`);
+  const edges = ids.flatMap((from) =>
+    ids.filter((to) => to !== from).map((to) => createEdge(from, to))
+  );
+
+  return createDrawing(
+    ids.map((id) => createNode(id)),
+    edges.slice(0, edgeCount),
+    toggledNode
+  );
 }
 
 describe("MapCanvas", () => {
@@ -254,6 +315,36 @@ describe("MapCanvas", () => {
       // Assert
       expect(isDimmed).toBe(true);
     });
+
+    it.each<[AnimationsSetting, "allowed" | "reduced", string]>([
+      ["auto", "allowed", FADE],
+      ["auto", "reduced", ""],
+      ["on", "allowed", FADE],
+      ["on", "reduced", FADE],
+      ["off", "allowed", ""],
+      ["off", "reduced", ""],
+    ])(
+      "should fade when it is out of date, and come back, as the setting %s says with motion %s",
+      async (animations, motion, transition) => {
+        // Arrange
+        mockMotion(motion === "reduced");
+        const { canvas, update } = await renderCanvas({
+          animations,
+          isDimmed: true,
+        });
+        const { isDimmed, dimTransition } = canvas;
+
+        // Act
+        update({ animations, isDimmed: false });
+
+        // Assert
+        expect([isDimmed, canvas.isDimmed]).toEqual([true, false]);
+        expect([dimTransition, canvas.dimTransition]).toEqual([
+          transition,
+          transition,
+        ]);
+      }
+    );
 
     it("should not repeat the id of an arrow head in another Map of the page", async () => {
       // Arrange
@@ -497,7 +588,7 @@ describe("MapCanvas", () => {
       ]);
     });
 
-    it("should fade at once, with no animation of each node and each edge", async () => {
+    it("should fade at once when the user asked for less motion, with no animation of each node and each edge", async () => {
       // Arrange
       const { canvas } = await renderCanvas({ selection: selectNode("d") });
 
@@ -506,6 +597,87 @@ describe("MapCanvas", () => {
 
       // Assert
       expect(transitions).toEqual(["", "", "", "", "", ""]);
+    });
+
+    it("should fade little by little when the user did not ask for less motion, and come back so when it is cleared", async () => {
+      // Arrange
+      mockMotion(false);
+      const { canvas, update } = await renderCanvas({
+        selection: selectNode("d"),
+      });
+      const { transitions: selected } = canvas;
+      const { opacity } = canvas.node(B);
+
+      // Act
+      update({ selection: null });
+
+      // Assert
+      expect(opacity).toBe("0.2");
+      expect(canvas.node(B).opacity).toBe("");
+      expect(selected).toEqual([FADE, FADE, FADE, FADE, FADE, FADE]);
+      expect(canvas.transitions).toEqual(selected);
+    });
+
+    it("should follow what the user asks of the system while the Map is on screen", async () => {
+      // Arrange
+      const setReduced = mockMotion(true);
+      const { canvas } = await renderCanvas({ selection: selectNode("d") });
+      const reduced = [...canvas.transitions, canvas.dimTransition];
+
+      // Act
+      setReduced(false);
+      const allowed = [...canvas.transitions, canvas.dimTransition];
+      setReduced(true);
+
+      // Assert
+      expect(reduced).toEqual(["", "", "", "", "", "", ""]);
+      expect(allowed).toEqual([FADE, FADE, FADE, FADE, FADE, FADE, FADE]);
+      expect([...canvas.transitions, canvas.dimTransition]).toEqual(reduced);
+    });
+
+    it.each<[AnimationsSetting, "allowed" | "reduced", string]>([
+      ["off", "allowed", ""],
+      ["off", "reduced", ""],
+      ["on", "allowed", FADE],
+      ["on", "reduced", FADE],
+    ])(
+      "should fade as the setting %s says, with motion %s",
+      async (animations, motion, transition) => {
+        // Arrange
+        mockMotion(motion === "reduced");
+        const { canvas } = await renderCanvas({
+          animations,
+          selection: selectNode("d"),
+        });
+
+        // Act
+        const { transitions } = canvas;
+
+        // Assert
+        expect(transitions).toEqual(new Array(6).fill(transition));
+      }
+    );
+
+    it("should fade at once in a drawing with more than 500 nodes and edges, unless the setting is on", async () => {
+      // Arrange
+      mockMotion(false);
+      const { canvas, update } = await renderCanvas({
+        drawing: createLargeDrawing(476),
+      });
+      const { transitions: most } = canvas;
+
+      // Act
+      const drawing = createLargeDrawing(477);
+      update({ drawing });
+      const { transitions: above, dimTransition } = canvas;
+      update({ drawing, animations: "on" });
+
+      // Assert
+      expect(most).toEqual(new Array(500).fill(FADE));
+      expect(above).toEqual(new Array(501).fill(""));
+      // Fading the whole Map is one animation, whatever its size
+      expect(dimTransition).toBe(FADE);
+      expect(canvas.transitions).toEqual(new Array(501).fill(FADE));
     });
 
     it("should mark the edge, and fade what is not at its ends", async () => {
@@ -692,8 +864,7 @@ describe("MapCanvas", () => {
 
     it("should keep its scales while React Flow has no zoom, as in a canvas that it has not measured again", async () => {
       // Arrange
-      const media = window.matchMedia("");
-      jest.spyOn(window, "matchMedia").mockReturnValue(media);
+      mockMotion(false);
       const onError = jest.spyOn(console, "error");
       const { canvas, update } = await renderCanvas();
       // The clock of the animation is not the one of the fake timers. jsdom gives the canvas a rectangle of 0 by 0, which leaves the animation with no zoom
@@ -713,8 +884,7 @@ describe("MapCanvas", () => {
 
     it("should go little by little, unless the user asked for less motion", async () => {
       // Arrange
-      const media = window.matchMedia("");
-      jest.spyOn(window, "matchMedia").mockReturnValue(media);
+      mockMotion(false);
       jest
         .spyOn(Element.prototype, "getBoundingClientRect")
         .mockReturnValue(new DOMRect(0, 0, 1000, 600));
@@ -737,6 +907,51 @@ describe("MapCanvas", () => {
       expect(next).toBe(start);
       expect(between).toBeLessThan(386);
     });
+
+    it.each<
+      [
+        setting: AnimationsSetting,
+        motion: "allowed" | "reduced",
+        size: number,
+        isAnimated: boolean,
+      ]
+    >([
+      ["on", "reduced", 500, true],
+      ["on", "allowed", 501, true],
+      ["off", "allowed", 500, false],
+      ["auto", "allowed", 500, true],
+      ["auto", "allowed", 501, true],
+      ["auto", "reduced", 500, false],
+    ])(
+      "should go to another place as the setting %s says, with motion %s and %d nodes and edges: little by little is %s",
+      async (animations, motion, size, isAnimated) => {
+        // Arrange
+        mockMotion(motion === "reduced");
+        jest
+          .spyOn(Element.prototype, "getBoundingClientRect")
+          .mockReturnValue(new DOMRect(0, 0, 1000, 600));
+        const edgeCount = size - 24;
+        const { canvas, update } = await renderCanvas({
+          animations,
+          drawing: createLargeDrawing(edgeCount),
+        });
+        const { view: start } = canvas;
+
+        // Act
+        update({
+          drawing: createLargeDrawing(edgeCount, {
+            id: "n0",
+            isExpanded: false,
+          }),
+        });
+        const { view: next } = canvas;
+
+        // Assert
+        // Little by little, the view is still where it was: the clock of the animation has not run yet
+        expect(next.x === start.x).toBe(isAnimated);
+        expect(next.zoom).toBeCloseTo(start.zoom);
+      }
+    );
 
     it("should have buttons that change the zoom, and none that locks the Map", async () => {
       // Arrange

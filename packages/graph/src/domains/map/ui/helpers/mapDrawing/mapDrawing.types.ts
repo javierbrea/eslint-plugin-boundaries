@@ -68,6 +68,14 @@ export type MapFocus =
       readonly y: number;
     };
 
+/** What of the Map changes little by little, and not at once */
+export type MapMotion = {
+  /** The fade of what the selection does not touch */
+  readonly isFadeAnimated: boolean;
+  /** The movement of the view, and the fade of the whole Map while it is out of date or about to be replaced */
+  readonly isMoveAnimated: boolean;
+};
+
 /** What the circle of a node looks like: a node that is about files, a node of modules outside the project, or the files that have nothing of what the graph is grouped by */
 export type NodeLook = "files" | "modules" | "none";
 

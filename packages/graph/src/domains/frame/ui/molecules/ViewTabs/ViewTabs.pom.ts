@@ -1,11 +1,34 @@
 import { IconPom, Pom, getContainerStyles } from "@boundaries/ui-kit/testing";
 import { act, fireEvent } from "@testing-library/react";
 
+import { SettingsMenuPom } from "@/domains/frame/ui/atoms/SettingsMenu/SettingsMenu.pom";
+
 import {
   GUIDE_LINK_LABEL,
   VIEW_TABS_LABEL,
   VIEW_TABS_TEST_ID,
 } from "./ViewTabs.constants";
+
+/** Page object of the link to the guide, a part of the row: the page object of the row builds it, so it is not exported. It has no test id: it finds the link by its name, so that what it holds is never taken from another part of the row */
+class GuideLinkPom extends Pom {
+  protected readonly defaultTestId = "";
+
+  /** @inheritdoc */
+  protected findRoot(): HTMLElement {
+    return this.pickMatch(
+      this.searchBase.queryAllByRole("link", { name: GUIDE_LINK_LABEL }),
+      `the role "link" named ${GUIDE_LINK_LABEL}`
+    );
+  }
+
+  /**
+   * The icon of the link.
+   * @returns The page object of the icon.
+   */
+  get icon(): IconPom {
+    return this.childPom(IconPom);
+  }
+}
 
 /** Page object of the view tabs */
 export class ViewTabsPom extends Pom {
@@ -65,7 +88,7 @@ export class ViewTabsPom extends Pom {
 
   /**
    * Whether assistive technology reads the tabs as one named list, which holds all of them and nothing else.
-   * @returns True when the list with the name of the views holds every tab and no link.
+   * @returns True when the list with the name of the views holds every tab, and neither the link nor the button of the settings.
    */
   get isNamedList(): boolean {
     const [list] = this.scope.queryAllByRole("tablist", {
@@ -75,7 +98,8 @@ export class ViewTabsPom extends Pom {
     return (
       list !== undefined &&
       this.tabs.every((tab) => list.contains(tab)) &&
-      this.guideLinks.every((link) => !list.contains(link))
+      this.guideLinks.every((link) => !list.contains(link)) &&
+      !this.settings.isInside(list)
     );
   }
 
@@ -165,7 +189,7 @@ export class ViewTabsPom extends Pom {
 
   /**
    * What the row says, from its start to its end.
-   * @returns The text of each of its parts: the tabs, the mark and the link when there is one.
+   * @returns The text of each of its parts: the tabs, the mark, the link when there is one, and the button of the settings, which has an icon and no text.
    */
   get rowTexts(): string[] {
     return Array.from(this.root.children, (part) => part.textContent);
@@ -197,10 +221,38 @@ export class ViewTabsPom extends Pom {
 
   /**
    * The icon of the link to the guide.
-   * @returns The page object of the icon.
+   * @returns The page object of the icon, which is not rendered when there is no link.
    */
   get guideIcon(): IconPom {
-    return this.childPom(IconPom);
+    return this.childPom(GuideLinkPom).icon;
+  }
+
+  /**
+   * The settings of the graph, at the end of the row.
+   * @returns The page object of the settings.
+   */
+  get settings(): SettingsMenuPom {
+    return this.childPom(SettingsMenuPom);
+  }
+
+  /**
+   * Whether the button of the settings is what ends the row.
+   * @returns True when the last part of the row holds it.
+   */
+  get isSettingsLast(): boolean {
+    return this.settings.isInside(this.root.lastElementChild);
+  }
+
+  /**
+   * How the row places the button of the settings.
+   * @returns The computed `flex-shrink` and `margin-left` of the part of the row that ends it.
+   */
+  get settingsPlace(): Record<"flexShrink" | "marginLeft", string> {
+    const { flexShrink, marginLeft } = getComputedStyle(
+      this.root.lastElementChild as HTMLElement
+    );
+
+    return { flexShrink, marginLeft };
   }
 
   /**

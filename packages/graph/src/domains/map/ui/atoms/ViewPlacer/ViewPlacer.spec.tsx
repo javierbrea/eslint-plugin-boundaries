@@ -24,8 +24,10 @@ type Rendered = {
   readonly fitBounds: jest.Mock;
   /** The calls to center on a point */
   readonly setCenter: jest.Mock;
-  /** Asks for another place */
-  readonly place: (mapFocus: MapFocus | null) => void;
+  /** Asks for another place, and in the same render says whether the view is animated when it is given */
+  readonly place: (mapFocus: MapFocus | null, isAnimated?: boolean) => void;
+  /** Says whether the view is animated, with the place that there is */
+  readonly setAnimated: (isAnimated: boolean) => void;
   /** Hides or shows what contains the canvas. React Flow measures it then, unless the spec says that it is late */
   readonly setHidden: (isHidden: boolean, isLate?: boolean) => void;
 };
@@ -37,22 +39,17 @@ function measure(): void {
   });
 }
 
-/** Says that the user did not ask for less motion */
-function allowMotion(): void {
-  const media = window.matchMedia("");
-
-  jest.spyOn(window, "matchMedia").mockReturnValue(media);
-}
-
 /**
  * Renders the placer inside React Flow.
  * @param firstFocus The first place.
  * @param startsHidden Whether what contains the canvas starts hidden.
+ * @param startsAnimated Whether the view starts animated.
  * @returns The calls that move the view, and what a spec changes.
  */
 function renderPlacer(
   firstFocus: MapFocus | null,
-  startsHidden = false
+  startsHidden = false,
+  startsAnimated = true
 ): Rendered {
   const flow = {
     fitBounds: jest.fn(),
@@ -61,10 +58,11 @@ function renderPlacer(
   };
   let mapFocus = firstFocus;
   let isHidden = startsHidden;
+  let isAnimated = startsAnimated;
   const draw = (): ReactNode => (
     <div hidden={isHidden}>
       <ReactFlow>
-        <ViewPlacer flow={flow} mapFocus={mapFocus} />
+        <ViewPlacer flow={flow} mapFocus={mapFocus} isAnimated={isAnimated} />
       </ReactFlow>
     </div>
   );
@@ -73,8 +71,13 @@ function renderPlacer(
   return {
     fitBounds: flow.fitBounds,
     setCenter: flow.setCenter,
-    place: (next) => {
+    place: (next, isNextAnimated = isAnimated) => {
       mapFocus = next;
+      isAnimated = isNextAnimated;
+      rerender(draw());
+    },
+    setAnimated: (next) => {
+      isAnimated = next;
       rerender(draw());
     },
     setHidden: (next, isLate = false) => {
@@ -90,7 +93,6 @@ function renderPlacer(
 describe("ViewPlacer", () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    allowMotion();
   });
 
   afterEach(() => {
@@ -127,10 +129,9 @@ describe("ViewPlacer", () => {
       ]);
     });
 
-    it("should go at once to every place when the user asked for less motion", () => {
+    it("should go at once to every place when it is not animated", () => {
       // Arrange
-      jest.restoreAllMocks();
-      const { fitBounds, place } = renderPlacer(AREA);
+      const { fitBounds, place } = renderPlacer(AREA, false, false);
 
       // Act
       place(OTHER_AREA);
@@ -141,6 +142,52 @@ describe("ViewPlacer", () => {
         duration: 0,
       });
     });
+
+    it.each([
+      ["stops being animated", true, 0],
+      ["starts to be animated", false, 250],
+    ])(
+      "should leave the view where it is when it %s, and go so to the next place",
+      (_case, startsAnimated, duration) => {
+        // Arrange
+        const { fitBounds, setCenter, place, setAnimated } = renderPlacer(
+          AREA,
+          false,
+          startsAnimated
+        );
+
+        // Act
+        setAnimated(!startsAnimated);
+        const { length: callsBefore } = fitBounds.mock.calls;
+        place(OTHER_AREA);
+
+        // Assert
+        expect(callsBefore).toBe(1);
+        expect(fitBounds.mock.calls.slice(1)).toEqual([
+          [OTHER_AREA.area, { padding: 0, duration }],
+        ]);
+        expect(setCenter).not.toHaveBeenCalled();
+      }
+    );
+
+    it.each([
+      ["stops being animated", true, 0],
+      ["starts to be animated", false, 250],
+    ])(
+      "should go to a place as the same render says when it %s with it",
+      (_case, startsAnimated, duration) => {
+        // Arrange
+        const { fitBounds, place } = renderPlacer(AREA, false, startsAnimated);
+
+        // Act
+        place(OTHER_AREA, !startsAnimated);
+
+        // Assert
+        expect(fitBounds.mock.calls.slice(1)).toEqual([
+          [OTHER_AREA.area, { padding: 0, duration }],
+        ]);
+      }
+    );
 
     it("should leave the view where it is when there is nothing to show, and when the size changes", () => {
       // Arrange

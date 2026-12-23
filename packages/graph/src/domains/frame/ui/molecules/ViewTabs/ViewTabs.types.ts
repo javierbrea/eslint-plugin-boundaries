@@ -1,3 +1,5 @@
+import type { AnimationsSetting } from "@/domains/session/helpers/settings";
+
 /** A view that the user can choose */
 export type ViewTab = {
   /** Identifies the view among the others */
@@ -20,4 +22,8 @@ export type ViewTabsProps = {
   readonly isStale: boolean;
   /** URL of the guide of the graph; without it there is no link to it */
   readonly guideUrl?: string;
+  /** When the graph animates what changes, which the settings show */
+  readonly animations: AnimationsSetting;
+  /** Called with the choice of the user about the animations when it is not the current one */
+  readonly onAnimationsChange: (animations: AnimationsSetting) => void;
 };

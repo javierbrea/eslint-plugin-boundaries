@@ -5,6 +5,7 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import type { ReactNode } from "react";
 
+import { SettingsMenu } from "@/domains/frame/ui/atoms/SettingsMenu";
 import { NARROW_FRAME } from "@/domains/frame/ui/helpers/frameContainer";
 
 import {
@@ -56,8 +57,11 @@ const GuideLink = styled(Link)(({ theme }) => ({
   "&:hover": { color: "var(--jsb-accent)", textDecoration: "none" },
 }));
 
+// The button is out of the list of tabs too, and it is always whole, whatever the tabs leave
+const Settings = styled("div")({ flex: "none", marginLeft: 12 });
+
 /**
- * The views that the user can choose, as tabs, and at the end of the row the mark that says that what is on screen under them is out of date, which assistive technology announces when it appears, and the link to the guide. The arrows move the focus between the tabs, and Enter or the space bar chooses the one with the focus, so that moving through them does not draw each view.
+ * The views that the user can choose, as tabs, and at the end of the row the mark that says that what is on screen under them is out of date, which assistive technology announces when it appears, the link to the guide, and the button of the settings, which is always the last. The arrows move the focus between the tabs, and Enter or the space bar chooses the one with the focus, so that moving through them does not draw each view.
  * @param props ViewTabs props.
  * @param props.views The views, in order.
  * @param props.selected The id of the view on screen.
@@ -65,6 +69,8 @@ const GuideLink = styled(Link)(({ theme }) => ({
  * @param props.panelId The id of the element that holds the view on screen.
  * @param props.isStale Whether what is on screen under the tabs is out of date.
  * @param props.guideUrl URL of the guide of the graph; without it there is no link to it.
+ * @param props.animations When the graph animates what changes.
+ * @param props.onAnimationsChange Called with the choice of the user about the animations when it is not the current one.
  * @returns The row of tabs.
  */
 export function ViewTabs({
@@ -74,6 +80,8 @@ export function ViewTabs({
   panelId,
   isStale,
   guideUrl,
+  animations,
+  onAnimationsChange,
 }: Readonly<ViewTabsProps>): ReactNode {
   return (
     <Row data-testid={VIEW_TABS_TEST_ID}>
@@ -111,6 +119,12 @@ export function ViewTabs({
           <Icon name="arrow" />
         </GuideLink>
       )}
+      <Settings>
+        <SettingsMenu
+          animations={animations}
+          onAnimationsChange={onAnimationsChange}
+        />
+      </Settings>
     </Row>
   );
 }

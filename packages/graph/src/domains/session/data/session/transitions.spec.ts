@@ -28,6 +28,7 @@ const IN_USE: SessionState = {
   selection: { kind: "node", id: NODE_ID },
   toggledNode: { id: NODE_ID, isExpanded: true },
   viewId: "map",
+  animations: "off",
 };
 
 describe("Transitions", () => {

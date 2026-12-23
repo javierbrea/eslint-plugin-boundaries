@@ -7,12 +7,14 @@ export type {
   MapDrawing,
   MapFocus,
   MapGraph,
+  MapMotion,
   MapPlacement,
   MapTouched,
   NodeLook,
   NodeSize,
 } from "./mapDrawing.types";
 export { getMapFocus } from "./mapFocus";
+export { getMapMotion } from "./mapMotion";
 export { getLabelScale, getRingScale, isFarZoom } from "./mapScale";
 export { getLayoutGraph, getNodeSizes } from "./nodeSizes";
 export {

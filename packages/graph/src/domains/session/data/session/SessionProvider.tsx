@@ -42,7 +42,15 @@ export function SessionProvider({
     setState((current) => receiveEvaluation(current, evaluation));
   }
 
-  const { analysis, problems, options, selection, toggledNode, viewId } = state;
+  const {
+    analysis,
+    problems,
+    options,
+    selection,
+    toggledNode,
+    viewId,
+    animations,
+  } = state;
   const isStale = evaluation.status === "stale";
 
   const graph = useMemo(
@@ -76,8 +84,16 @@ export function SessionProvider({
   const openTarget = onOpen === undefined ? undefined : openLast;
 
   const session = useMemo<Session>(
-    () => ({ content, isStale, openTarget, options, toggledNode, viewId }),
-    [content, isStale, openTarget, options, toggledNode, viewId]
+    () => ({
+      content,
+      isStale,
+      openTarget,
+      options,
+      toggledNode,
+      viewId,
+      animations,
+    }),
+    [content, isStale, openTarget, options, toggledNode, viewId, animations]
   );
 
   const [actions] = useState<SessionActions>(() => ({
@@ -88,6 +104,8 @@ export function SessionProvider({
     select: (selected) =>
       setState((current) => ({ ...current, selection: selected })),
     showView: (id) => setState((current) => ({ ...current, viewId: id })),
+    setAnimations: (chosen) =>
+      setState((current) => ({ ...current, animations: chosen })),
   }));
 
   return (

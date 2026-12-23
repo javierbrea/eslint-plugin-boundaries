@@ -8,4 +8,6 @@ export type ViewPlacerProps = {
   flow: Pick<ReactFlowInstance, "fitBounds" | "getZoom" | "setCenter">;
   /** Where the view goes, or `null` when there is nothing to show. The view goes there each time that it is another object, and only then */
   mapFocus: MapFocus | null;
+  /** Whether the view goes little by little to the next place. Changing it moves nothing */
+  isAnimated: boolean;
 };

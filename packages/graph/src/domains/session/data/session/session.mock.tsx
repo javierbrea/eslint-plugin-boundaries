@@ -51,6 +51,7 @@ function actOn(actions: SessionActions): SessionActions {
       act(() => actions.setExpanded(id, isExpanded)),
     select: (selection) => act(() => actions.select(selection)),
     showView: (viewId) => act(() => actions.showView(viewId)),
+    setAnimations: (animations) => act(() => actions.setAnimations(animations)),
   };
 }
 

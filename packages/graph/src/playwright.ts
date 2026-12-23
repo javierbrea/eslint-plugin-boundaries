@@ -3,6 +3,7 @@ export { GraphPom } from "@/app/Graph.pom.playwright";
 export { FiltersBarPom } from "@/domains/filters/modules/FiltersBar/FiltersBar.pom.playwright";
 export { GroupByPickerPom } from "@/domains/filters/ui/molecules/GroupByPicker/GroupByPicker.pom.playwright";
 export { FiltersLayoutPom } from "@/domains/filters/ui/templates/FiltersLayout/FiltersLayout.pom.playwright";
+export { SettingsMenuPom } from "@/domains/frame/ui/atoms/SettingsMenu/SettingsMenu.pom.playwright";
 export { ViewTabsPom } from "@/domains/frame/ui/molecules/ViewTabs/ViewTabs.pom.playwright";
 export { InspectorPanePom } from "@/domains/inspector/modules/InspectorPane/InspectorPane.pom.playwright";
 export { InspectorButtonPom } from "@/domains/inspector/ui/atoms/InspectorButton/InspectorButton.pom.playwright";

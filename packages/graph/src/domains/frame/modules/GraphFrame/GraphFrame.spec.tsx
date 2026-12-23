@@ -1,3 +1,4 @@
+import { ThemeRoot } from "@boundaries/ui-kit";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 
@@ -61,7 +62,9 @@ function renderFrame(
   changes: Partial<GraphFrameProps> = {}
 ): SessionRender & { frame: GraphFramePom } {
   const session = renderInSession(
-    <GraphFrame views={[MAP, MATRIX]} {...changes} />,
+    <ThemeRoot>
+      <GraphFrame views={[MAP, MATRIX]} {...changes} />
+    </ThemeRoot>,
     { evaluation }
   );
 
@@ -152,6 +155,44 @@ describe("GraphFrame", () => {
 
       // Assert
       expect(guideHref).toBe("/docs/graph");
+    });
+  });
+
+  describe("the settings", () => {
+    it("should keep in the session what the user picks, and leave the view mounted", async () => {
+      // Arrange
+      const { frame, session } = renderFrame();
+      const { settings } = frame.tabs;
+      const { animations } = session.current;
+      settings.open();
+
+      // Act
+      settings.pick("Off");
+      await settings.waitUntilClosed();
+      settings.open();
+
+      // Assert
+      expect(animations).toBe("auto");
+      expect(session.current.animations).toBe("off");
+      expect(settings.checkedLabels).toEqual(["Off"]);
+      expect(events).toEqual(["Map mounted"]);
+    });
+
+    it.each([
+      ["the project is evaluated for the first time", STALE],
+      ["the config is invalid", INVALID],
+    ])("should be there while %s", (_case, first) => {
+      // Arrange
+      const { frame, session } = renderFrame(first);
+      const { settings } = frame.tabs;
+
+      // Act
+      settings.open();
+      settings.pick("On");
+
+      // Assert
+      expect(frame.note.isRendered).toBe(true);
+      expect(session.current.animations).toBe("on");
     });
   });
 

@@ -1,6 +1,6 @@
 # Architecture graph plan
 
-**Status (2026-12-22):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704. Phase 6 is implemented in #706, so phase 7 is the next one of the graph once it merges. Phases 4 and 10 can start at any time, both into `release`. Phase 8 waits for phases 4 and 6, and phase 9 for the views and the website.
+**Status (2026-12-23):** phase 1 is done, and phase 2 is merged into `release` as #695 and released on 2026-11-25 with `eslint-plugin` 7.4.5: `@boundaries/analysis` 1.0.0 and `@boundaries/policies` 1.1.0 are on npm. The milestone [architecture-graph](https://github.com/javierbrea/eslint-plugin-boundaries/milestone/49) holds the tracking issue #685 and one issue per phase, #686 to #694. Phase 3 is merged into `release` as #703, and from there into this branch; it is not released yet. Phase 5 is merged into this branch as #704. Phase 6 is merged into this branch as #706, so phase 7 is the next one of the graph. The setting of the animations (#707) is in this branch too, from a pull request of its own that belongs to no phase. Phases 4 and 10 can start at any time, both into `release`. Phase 8 waits for phases 4 and 6, and phase 9 for the views and the website.
 
 ## Where it lives
 
@@ -47,7 +47,7 @@ The numbers are the ones the maintainer agreed on 2026-11-22, so phase 10, added
 
 ## Decisions
 
-Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (12 to 48; 41 to 43 at the start of phase 2, 44 to 48 during it and its review, recorded in #695), and 2026-12-22 (49 to 52 at the start of phase 5, 53 to 55 after its review, recorded in #704; 56 to 60 at the start of phase 6, over its mockup). They have no public link: the issues of phase 1 record the ones their readers need.
+Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (12 to 48; 41 to 43 at the start of phase 2, 44 to 48 during it and its review, recorded in #695), 2026-12-22 (49 to 52 at the start of phase 5, 53 to 55 after its review, recorded in #704; 56 to 60 at the start of phase 6, over its mockup), and 2026-12-23 (61, recorded in #707). They have no public link: the issues of phase 1 record the ones their readers need.
 
 1. The graph is first drawn on the website, over the sketch that the user edits in the playground. The local app is out of this plan.
 2. `@boundaries/analysis` evaluates a whole project: it takes the config as an object, the files and the dependencies, and returns the descriptions and the verdicts. It is extracted from the playground from the start, so that no later refactor is needed.
@@ -109,6 +109,7 @@ Taken by the maintainer in the sessions of 2026-11-20 (1 to 11) and 2026-11-22 (
 58. The filters at first sight are the "group by", the verdict, the external modules, the minimum weight and the path. The others are behind "More filters".
 59. Grouped by element, the Map draws the elements side by side, not inside their type.
 60. Opening a node takes the view to it, and closing it keeps the zoom. The Map fits whole again only when the project, the "group by" or a filter changes.
+61. The user chooses when the graph animates what changes, in a settings menu at the end of the row of tabs: `Auto`, `On` or `Off`. `Auto` follows the reduced motion of the user and fades a selection little by little only up to 500 nodes and edges. The choice lasts while the graph is mounted.
 
 ## Open questions
 

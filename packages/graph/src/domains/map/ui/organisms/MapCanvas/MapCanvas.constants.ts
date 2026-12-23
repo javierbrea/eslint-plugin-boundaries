@@ -9,6 +9,9 @@ export const MAP_LABEL = "Map of the project";
 /** The attribute of the drawing while something is selected, which dims what the selection does not touch */
 export const FOCUSED_ATTRIBUTE = "data-focused";
 
+/** The attribute of the drawing while its nodes and its edges fade little by little, whether something is selected or not, so that they also come back so */
+export const ANIMATED_FADE_ATTRIBUTE = "data-animated-fade";
+
 /** The classes of the nodes and the edges, for the styles of the canvas: what the selection touches, and a node that is a box with its children inside */
 export const TOUCHED_CLASS = "is-touched";
 export const BOX_CLASS = "is-box";

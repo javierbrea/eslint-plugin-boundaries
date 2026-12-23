@@ -7,6 +7,7 @@ export type { SessionProviderProps } from "./SessionProvider.types";
 export { SessionProvider } from "./SessionProvider";
 export {
   useAnalysis,
+  useAnimations,
   useGraph,
   useGraphOptions,
   useIsStale,

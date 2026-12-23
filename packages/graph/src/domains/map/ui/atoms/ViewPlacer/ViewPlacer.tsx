@@ -10,14 +10,6 @@ import type { ViewPlacerProps } from "./ViewPlacer.types";
 const MOVE_DURATION = 250;
 
 /**
- * Says whether the user asked for a page that does not move.
- * @returns Whether the system or the browser is set so.
- */
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-/**
  * Says whether the canvas has a size, and React Flow knows one. It keeps the last size while the canvas is hidden, so the canvas is asked too.
  * @param stores The stores of React Flow.
  * @param stores.optionsStore The one that has the canvas, once React Flow has started.
@@ -55,18 +47,26 @@ function moveView(
 }
 
 /**
- * Takes the view of React Flow to each new place, little by little unless it is the first one or the user asked for less motion. While the canvas has no size, as in a part of the page that is hidden, nothing can be placed in it: the last place waits, and the view is there as soon as the canvas has a size. The canvas has to take its size in one step, because the first one that is not 0 is the one that the view is placed for. It goes inside React Flow, whose stores have that size, and it draws nothing.
+ * Takes the view of React Flow to each new place, little by little when it is animated, except to the first one. While the canvas has no size, as in a part of the page that is hidden, nothing can be placed in it: the last place waits, and the view is there as soon as the canvas has a size. The canvas has to take its size in one step, because the first one that is not 0 is the one that the view is placed for. It goes inside React Flow, whose stores have that size, and it draws nothing.
  * @param props ViewPlacer props.
  * @param props.flow What moves the view.
  * @param props.mapFocus Where the view goes, or `null` when there is nothing to show.
+ * @param props.isAnimated Whether the view goes little by little to the next place. Changing it moves nothing.
  * @returns Nothing to draw.
  */
 export function ViewPlacer({
   flow,
   mapFocus,
+  isAnimated,
 }: Readonly<ViewPlacerProps>): null {
   const stores = useReactFlowStoreApi();
   const hasViewRef = useRef(false);
+
+  // The effect that places the view reads it from a reference, because it would move the view again if it depended on it. This one goes first, so that a place that comes with another value uses that one
+  const isAnimatedRef = useRef(isAnimated);
+  useEffect(() => {
+    isAnimatedRef.current = isAnimated;
+  }, [isAnimated]);
 
   useEffect(() => {
     if (mapFocus === null) {
@@ -78,7 +78,7 @@ export function ViewPlacer({
       moveView(
         flow,
         mapFocus,
-        hasViewRef.current && !prefersReducedMotion() ? MOVE_DURATION : 0
+        hasViewRef.current && isAnimatedRef.current ? MOVE_DURATION : 0
       );
       hasViewRef.current = true;
       return undefined;
