@@ -16,7 +16,7 @@ import {
 } from "./SettingsMenu.constants";
 import type { SettingsMenuProps } from "./SettingsMenu.types";
 
-// Its text starts where the one of the items does
+// Its text starts where the column of the check of the items does
 const Heading = styled("div")(({ theme }) => ({
   padding: "8px 10px",
   color: "var(--jsb-muted)",

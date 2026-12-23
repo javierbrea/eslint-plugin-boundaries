@@ -60,11 +60,12 @@ describe("SettingsMenu", () => {
       const { settings } = renderSettings();
 
       // Act
-      const { popup, isExpanded, isOpen } = settings;
+      const { popup, isExpanded, controlledId, isOpen } = settings;
 
       // Assert
       expect(popup).toBe("menu");
       expect(isExpanded).toBe(false);
+      expect(controlledId).toBeNull();
       expect(isOpen).toBe(false);
     });
 

@@ -270,12 +270,20 @@ export class SettingsMenuPom extends Pom {
   }
 
   /**
+   * The id of the element that the button controls.
+   * @returns The `aria-controls` attribute, or null when it has none.
+   */
+  get controlledId(): string | null {
+    return this.root.getAttribute("aria-controls");
+  }
+
+  /**
    * Whether the element that the button says it controls is the open menu.
    * @returns True when the list is inside that element.
    * @throws When the menu is not open.
    */
   get isControllingMenu(): boolean {
-    return this.list.isWithin(this.root.getAttribute("aria-controls"));
+    return this.list.isWithin(this.controlledId);
   }
 
   /**

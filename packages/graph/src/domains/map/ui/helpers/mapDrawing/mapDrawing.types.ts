@@ -72,7 +72,7 @@ export type MapFocus =
 export type MapMotion = {
   /** The fade of what the selection does not touch */
   readonly isFadeAnimated: boolean;
-  /** The movement of the view, and the fade of the whole Map while it is out of date */
+  /** The movement of the view, and the fade of the whole Map while it is out of date or about to be replaced */
   readonly isMoveAnimated: boolean;
 };
 
