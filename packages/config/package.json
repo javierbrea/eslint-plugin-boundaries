@@ -62,7 +62,7 @@
   },
   "dependencies": {
     "@boundaries/elements": "workspace:*",
-    "ajv": "6.15.0"
+    "ajv": "6.15.1"
   },
   "engines": {
     "node": ">=18.18"
