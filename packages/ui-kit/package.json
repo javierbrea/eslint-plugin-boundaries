@@ -57,14 +57,14 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@babel/core": "7.29.13",
-    "@babel/preset-react": "7.29.7",
+    "@babel/core": "7.29.21",
+    "@babel/preset-react": "7.29.17",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@mui/material": "9.5.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint-plugin-boundaries": "workspace:@boundaries/eslint-plugin@*",
     "jest-environment-jsdom": "30.5.2",
